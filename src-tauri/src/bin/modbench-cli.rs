@@ -1486,6 +1486,7 @@ async fn scan(cfg: &ConnectionConfig, from: u8, to: u8) -> Result<Vec<modbus::Sc
             from,
             to,
             Duration::from_millis(cfg.timeout_ms),
+            &[],
             &cancel,
             |_| {},
         )
@@ -1665,7 +1666,7 @@ async fn run(cli: Cli) -> Result<(), String> {
                 stop_at_first: first,
             };
             let cancel = std::sync::atomic::AtomicBool::new(false);
-            let hits = modbus::scan_serial(&scan, &cancel, |p| {
+            let hits = modbus::scan_serial(&scan, &[], &cancel, |p| {
                 if !json {
                     eprint!(
                         "\r{} 8{:?}{} unit {:>3}  ({}/{})   ",

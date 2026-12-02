@@ -1211,10 +1211,30 @@ mod tests {
         // The unit ID scan finds exactly the simulated devices.
         let cancel = AtomicBool::new(false);
         let hits = one
-            .scan_units(1, 8, Duration::from_millis(100), &cancel, |_| {})
+            .scan_units(1, 8, Duration::from_millis(100), &[], &cancel, |_| {})
             .await;
         let units: Vec<_> = hits.iter().map(|h| h.unit).collect();
         assert_eq!(units, [1, 5]);
+        assert!(hits.iter().all(|h| h.probable.is_none()));
+
+        // With maps, each device found is checked against them.
+        let other = mbmap::parse(b"@mbmap=1\n@vendor=Other\n@model=X-9\nname,area,address,type,access\nA,holding,0,uint16,R\n")
+            .map
+            .unwrap();
+        let maps = [("pm1".to_string(), map()), ("x9".to_string(), other)];
+        let hits = one
+            .scan_units(1, 5, Duration::from_millis(100), &maps, &cancel, |_| {})
+            .await;
+        let pm1 = hits[0].probable.as_ref().unwrap();
+        assert_eq!(pm1.identity.as_deref(), Some("ACME PM-1 1.0"));
+        assert_eq!(pm1.matches.len(), 1);
+        assert_eq!(pm1.matches[0].path, "pm1");
+        assert_eq!(
+            pm1.matches[0].matched,
+            ["vendor ACME", "product PM-1", "3 references"]
+        );
+        // Unit 5 holds another value where PM-1 has its reference.
+        assert!(hits[1].probable.as_ref().unwrap().matches.is_empty());
 
         // A device added while running answers at once.
         list.lock()

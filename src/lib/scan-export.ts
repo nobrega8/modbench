@@ -9,6 +9,7 @@ import type {
   AddressScan,
   NetHit,
   NetScan,
+  Probable,
   ScanHit,
   SerialHit,
   SerialScan,
@@ -39,6 +40,12 @@ function file(
   return lines.join("\n") + "\n";
 }
 
+/** What the device says it is (FC43), and the map that fits it best. */
+function probableCells(p: Probable | null | undefined): [string, string] {
+  const best = p?.matches[0];
+  return [p?.identity ?? "", best ? `${best.vendor} ${best.model}` : ""];
+}
+
 /** Unit ID scan: one row per unit ID, answered, silent or not asked. */
 export function unitScanCsv(
   hits: ScanHit[],
@@ -47,19 +54,20 @@ export function unitScanCsv(
   sep: Separator,
   now = Date.now(),
 ): string {
-  const byUnit = new Map(hits.map((h) => [h.unit, h.response]));
+  const byUnit = new Map(hits.map((h) => [h.unit, h]));
   const rows: (string | number)[][] = [];
   for (let unit = scan.from; unit <= scan.to; unit++) {
-    const answer = byUnit.get(unit);
+    const hit = byUnit.get(unit);
     const asked = reach.stoppedAt === null || unit <= reach.stoppedAt;
     rows.push([
       unit,
-      answer !== undefined
+      hit !== undefined
         ? "answered"
         : asked
           ? "no answer"
           : "not asked (scan stopped)",
-      answer ?? "",
+      hit?.response ?? "",
+      ...probableCells(hit?.probable),
     ]);
   }
   return file(
@@ -71,7 +79,7 @@ export function unitScanCsv(
       ["request", "read 1 holding register at address 0 (FC03)"],
       ["found", hits.length],
     ],
-    ["unit_id", "status", "response"],
+    ["unit_id", "status", "response", "identity", "probable_device"],
     rows,
     sep,
     now,
@@ -103,7 +111,16 @@ export function serialScanCsv(
       ["result", reach.stopped ? "stopped before the end" : "complete"],
       ["found", hits.length],
     ],
-    ["baud_rate", "parity", "data_bits", "stop_bits", "unit_id", "response"],
+    [
+      "baud_rate",
+      "parity",
+      "data_bits",
+      "stop_bits",
+      "unit_id",
+      "response",
+      "identity",
+      "probable_device",
+    ],
     hits.length
       ? hits.map((h) => [
           h.baudrate,
@@ -112,8 +129,9 @@ export function serialScanCsv(
           h.stop_bits,
           h.unit,
           h.response,
+          ...probableCells(h.probable),
         ])
-      : [["", "", "", "", "", "no setting answered"]],
+      : [["", "", "", "", "", "no setting answered", "", ""]],
     sep,
     now,
   );

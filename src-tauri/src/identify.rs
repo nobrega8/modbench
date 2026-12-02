@@ -25,7 +25,7 @@ fn trimmed(bytes: &[u8]) -> String {
 
 /// The access level (1 basic, 2 regular, 3 extended) that includes every
 /// object the fields name.
-fn level(identify: &Identify) -> u8 {
+pub(crate) fn level(identify: &Identify) -> u8 {
     let highest = identify
         .fields
         .iter()
