@@ -1130,9 +1130,11 @@ class Bench {
 
   /**
    * Asks every unit ID from `from` to `to` whether a device answers, over the
-   * connection settings above. Reads one register per unit ID.
+   * connection settings above. Reads one register per unit ID. With
+   * `identify`, also asks each device found what it is and names the maps
+   * that fit (issue #218).
    */
-  async scan(from: number, to: number, timeoutMs: number) {
+  async scan(from: number, to: number, timeoutMs: number, identify = false) {
     if (this.running || this.scanning) return;
     this.scanning = true;
     this.scanHits = null;
@@ -1147,7 +1149,12 @@ class Bench {
         return;
       }
       this.status = null;
-      this.scanHits = await api.scanUnits(from, to, timeoutMs);
+      this.scanHits = await api.scanUnits(
+        from,
+        to,
+        timeoutMs,
+        identify ? this.mapPaths() : [],
+      );
       this.lastUnitScan = {
         from,
         to,
@@ -1166,10 +1173,12 @@ class Bench {
 
   /**
    * Tries combinations of baud rate, parity and stop bits on the serial port
-   * of step 1, asking each unit ID for one register. Reads only.
+   * of step 1, asking each unit ID for one register. Reads only. With
+   * `identify`, as in `scan`.
    */
   async scanSerial(
     scan: Omit<SerialScan, "port" | "data_bits">,
+    identify = false,
   ): Promise<void> {
     if (this.running || this.scanning) return;
     this.scanning = true;
@@ -1185,7 +1194,10 @@ class Bench {
         port: this.serialPort,
         data_bits: this.dataBits,
       };
-      this.serialHits = await api.scanSerial(full);
+      this.serialHits = await api.scanSerial(
+        full,
+        identify ? this.mapPaths() : [],
+      );
       this.lastSerialScan = { scan: full, stopped: this.cancelled };
     } catch (e) {
       this.scanError = errorText(e);
@@ -1327,11 +1339,16 @@ class Bench {
    */
   async findMaps(): Promise<MapSearch> {
     if (this.scanning) throw new Error(t("state.scanrunning"));
+    return this.withLink(() => api.findMaps(this.mapPaths()));
+  }
+
+  /** The files of the library's maps and of the maps open now. */
+  private mapPaths(): string[] {
     const paths = [
       ...this.library.filter((e) => !e.error).map((e) => e.path),
       ...this.maps.map((m) => m.path).filter((p) => !p.startsWith("modbench:")),
     ];
-    return this.withLink(() => api.findMaps([...new Set(paths)]));
+    return [...new Set(paths)];
   }
 
   /**

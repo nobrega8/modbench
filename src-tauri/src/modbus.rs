@@ -14,6 +14,8 @@ use tokio_modbus::{ExceptionCode, Request, Response, Slave};
 use tokio_serial::SerialPortBuilderExt;
 
 use crate::ascii;
+use crate::fingerprint::Probable;
+use crate::mbmap::DeviceMap;
 use crate::planner::Area;
 use crate::tap::{Direction, RawSink, Tap};
 use crate::udp::UdpStream;
@@ -520,6 +522,8 @@ pub struct SerialHit {
     pub stop_bits: u8,
     pub unit: u8,
     pub response: String,
+    /// What the device is, probably (see `fingerprint`).
+    pub probable: Option<Probable>,
 }
 
 /// Where a serial scan is, for a progress bar.
@@ -537,10 +541,12 @@ pub struct SerialProgress {
 /// Looks for the line settings of a serial device: opens the port with each
 /// combination of baud rate, parity and stop bits and asks each unit ID for
 /// one register. Only a frame with a valid CRC counts, so line noise at a
-/// wrong baud rate is not taken for a device. Fails only when the port
+/// wrong baud rate is not taken for a device. Each device that answers is
+/// checked against `maps` (none: not checked). Fails only when the port
 /// cannot be opened.
 pub async fn scan_serial(
     scan: &SerialScan,
+    maps: &[(String, DeviceMap)],
     cancel: &AtomicBool,
     progress: impl Fn(&SerialProgress),
 ) -> Result<Vec<SerialHit>, ModbusError> {
@@ -584,6 +590,7 @@ pub async fn scan_serial(
             done += 1;
             if let Some(response) = session.probe(unit, scan.area, scan.address).await {
                 found = true;
+                let probable = session.fingerprint(unit, maps).await;
                 hits.push(SerialHit {
                     baudrate,
                     parity,
@@ -591,6 +598,7 @@ pub async fn scan_serial(
                     stop_bits,
                     unit,
                     response,
+                    probable,
                 });
             }
         }
@@ -608,6 +616,8 @@ pub struct ScanHit {
     pub unit: u8,
     /// What came back: a normal response, or the exception the device raised.
     pub response: String,
+    /// What the device is, probably (see `fingerprint`).
+    pub probable: Option<Probable>,
 }
 
 /// What an address scan looks at.
@@ -1228,12 +1238,15 @@ impl Session {
     /// holding register. Any answer counts, including a Modbus exception:
     /// it still proves a device is there. Unit IDs that stay silent are
     /// skipped after `wait`. The session's own unit ID and timeout are
-    /// restored afterwards. `progress` gets each unit ID before it is asked.
+    /// restored afterwards. Each unit ID that answers is checked against
+    /// `maps` (none: not checked). `progress` gets each unit ID before it
+    /// is asked.
     pub async fn scan_units(
         &mut self,
         from: u8,
         to: u8,
         wait: Duration,
+        maps: &[(String, DeviceMap)],
         cancel: &AtomicBool,
         progress: impl Fn(u8),
     ) -> Vec<ScanHit> {
@@ -1246,7 +1259,12 @@ impl Session {
             }
             progress(id);
             if let Some(response) = self.probe(id, Area::Holding, 0).await {
-                hits.push(ScanHit { unit: id, response });
+                let probable = self.fingerprint(id, maps).await;
+                hits.push(ScanHit {
+                    unit: id,
+                    response,
+                    probable,
+                });
             }
         }
         self.timeout = timeout;
@@ -1270,6 +1288,26 @@ impl Session {
         self.ctx.set_slave(Slave(own));
         self.unit = own;
         answer
+    }
+
+    /// Guesses which device answers at `unit` from its identification and
+    /// the maps (see `fingerprint`); `None` without maps or when nothing was
+    /// learnt. The session's own unit ID is kept.
+    pub async fn fingerprint(
+        &mut self,
+        unit: u8,
+        maps: &[(String, DeviceMap)],
+    ) -> Option<Probable> {
+        if maps.is_empty() {
+            return None;
+        }
+        let own = self.unit;
+        self.ctx.set_slave(Slave(unit));
+        self.unit = unit;
+        let found = Box::pin(crate::fingerprint::fingerprint(self, maps)).await;
+        self.ctx.set_slave(Slave(own));
+        self.unit = own;
+        found
     }
 
     /// Reads the device's identification objects (FC43 / MEI 14). `level`

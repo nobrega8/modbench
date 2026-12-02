@@ -16,6 +16,24 @@ describe("scan exports", () => {
         {
           unit: 2,
           response: "responds with exception 0x02 (illegal data address)",
+          probable: null,
+        },
+        {
+          unit: 3,
+          response: "responds",
+          probable: {
+            identity: "ACME PM-1 1.0",
+            matches: [
+              {
+                path: "/lib/acme/pm-1.mbmap",
+                vendor: "ACME",
+                model: "PM-1",
+                score: 5,
+                matched: ["vendor ACME", "product PM-1"],
+                warnings: [],
+              },
+            ],
+          },
         },
       ],
       { from: 1, to: 4, timeout_ms: 300, connection: "192.168.1.10:502" },
@@ -31,13 +49,13 @@ describe("scan exports", () => {
         "unit IDs,1-4",
         "wait_ms,300",
         "request,read 1 holding register at address 0 (FC03)",
-        "found,1",
+        "found,2",
         "",
-        "unit_id,status,response",
-        "1,no answer,",
-        "2,answered,responds with exception 0x02 (illegal data address)",
-        "3,no answer,",
-        "4,not asked (scan stopped),",
+        "unit_id,status,response,identity,probable_device",
+        "1,no answer,,,",
+        "2,answered,responds with exception 0x02 (illegal data address),,",
+        "3,answered,responds,ACME PM-1 1.0,ACME PM-1",
+        "4,not asked (scan stopped),,,",
         "",
       ].join("\n"),
     );
@@ -66,7 +84,7 @@ describe("scan exports", () => {
     expect(serial).toContain("baud rates;9600 19200");
     expect(serial).toContain("result;complete");
     expect(serial.trimEnd().split("\n").at(-1)).toBe(
-      ";;;;;no setting answered",
+      ";;;;;no setting answered;;",
     );
 
     const addresses = addressScanCsv(

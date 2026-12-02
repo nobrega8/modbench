@@ -196,3 +196,14 @@ reconnect, and goes on where it stopped.
    Serial settings tab visible.}
 
 \ui{Use} next to a unit ID that answered puts it in step 1.
+
+With \ui{Identify devices} (on by default), each device that answers is also
+asked what it is: Read Device Identification (FC43), Report Server ID (FC17)
+when a library map describes its answer, and the identity registers of the
+maps (model, firmware and reference values). The result shows next to the
+device as \emph{Probably \textless vendor model\textgreater}, from the library
+map that fits best; hover it to see what matched and the other maps that fit.
+\ui{Open map} opens that map. A device that names itself but fits no map shows
+what it reported. To save requests, the identity registers are only read for
+the maps of the vendor the device names, when it names one. The exported CSV
+has the \texttt{identity} and \texttt{probable\_device} columns.

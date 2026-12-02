@@ -7,12 +7,14 @@
   import ExportCsv from "./ExportCsv.svelte";
   import IntInput from "./IntInput.svelte";
   import SerialScan from "./SerialScan.svelte";
+  import ProbableDevice from "./ProbableDevice.svelte";
 
   let { onclose }: { onclose: () => void } = $props();
 
   let from = $state(1);
   let to = $state(247);
   let timeout = $state(300);
+  let identify = $state(true);
   let mode = $state<"units" | "serial">("units");
   const serial = $derived(bench.transport === "rtu" && mode === "serial");
 
@@ -110,6 +112,10 @@
           onchange={(n) => (timeout = n)}
         />
       </label>
+      <label class="check stop" title={t("scanpanel.identify_hint")}
+        ><input type="checkbox" bind:checked={identify} disabled={busy} />
+        {t("scanpanel.identify")}</label
+      >
       {#if busy}
         <button class="btn" onclick={() => bench.cancelScan()}
           >{t("test.stop")}</button
@@ -121,7 +127,7 @@
         <button
           class="btn accent"
           disabled={bench.running || from > to}
-          onclick={() => bench.scan(from, to, timeout)}
+          onclick={() => bench.scan(from, to, timeout, identify)}
           >{t("scanpanel.scan")}</button
         >
       {/if}
@@ -165,6 +171,7 @@
                 >{t("mapexplorer.unit_unit", { unit: hit.unit })}</span
               >
               <span class="dim">{hit.response}</span>
+              <ProbableDevice probable={hit.probable} />
               <button
                 class="btn"
                 disabled={bench.unitId === hit.unit}
@@ -217,6 +224,10 @@
     flex-wrap: wrap;
     gap: 10px 14px;
     align-items: flex-end;
+  }
+
+  .stop {
+    height: 30px;
   }
 
   .bar {

@@ -514,6 +514,8 @@ export interface SerialHit {
   stop_bits: number;
   unit: number;
   response: string;
+  /** What the device probably is, when maps were given. */
+  probable: Probable | null;
 }
 
 export interface SerialProgress {
@@ -529,6 +531,16 @@ export interface SerialProgress {
 export interface ScanHit {
   unit: number;
   response: string;
+  /** What the device probably is, when maps were given. */
+  probable: Probable | null;
+}
+
+/** What a scan found out about a device that answered (fingerprint.rs). */
+export interface Probable {
+  /** Vendor, product code and revision from FC43. */
+  identity: string | null;
+  /** The maps that fit, best first. */
+  matches: MapMatch[];
 }
 
 /** A Modbus TCP scan of a range of addresses (netscan.rs). */
