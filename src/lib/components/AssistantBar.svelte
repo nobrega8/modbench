@@ -14,26 +14,23 @@
 {#if assistant.clients > 0 || assistant.paused}
   <section class="bar" class:paused={assistant.paused} role="status">
     <div class="row">
-      <strong
-        >{assistant.paused
-          ? t("assistant.paused")
-          : t("assistant.connected")}</strong
-      >
+      <strong>
+        {assistant.paused ? t("assistant.paused") : t("assistant.connected")}
+      </strong>
       <span class="grow"></span>
-      <button class="btn" onclick={() => (open = !open)} aria-expanded={open}
-        >{t("assistant.activity")}</button
-      >
+      <button class="btn" onclick={() => (open = !open)} aria-expanded={open}>
+        {t("assistant.activity")}
+      </button>
       <button
         class="btn"
         class:accent={!assistant.paused}
         onclick={() => assistant.setPaused(!assistant.paused)}
-        >{assistant.paused
-          ? t("assistant.resume")
-          : t("assistant.pause")}</button
       >
-      <button class="btn" onclick={() => assistant.disconnect()}
-        >{t("assistant.disconnect")}</button
-      >
+        {assistant.paused ? t("assistant.resume") : t("assistant.pause")}
+      </button>
+      <button class="btn" onclick={() => assistant.disconnect()}>
+        {t("assistant.disconnect")}
+      </button>
     </div>
     {#if open}
       <ul>

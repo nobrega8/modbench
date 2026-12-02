@@ -423,15 +423,19 @@
         aria-selected={list}
         class:on={list}
         title={t("registergrid.one_row_per_value")}
-        onclick={() => setLayout("list")}>{t("registergrid.list")}</button
+        onclick={() => setLayout("list")}
       >
+        {t("registergrid.list")}
+      </button>
       <button
         role="tab"
         aria-selected={!list}
         class:on={!list}
         title={t("registergrid.ten_values_per_row")}
-        onclick={() => setLayout("grid")}>{t("registergrid.grid")}</button
+        onclick={() => setLayout("grid")}
       >
+        {t("registergrid.grid")}
+      </button>
     </div>
   {/if}
   <span class="spacer"></span>
@@ -440,24 +444,24 @@
     canTake={!!read}
     differences={snap ? different.size : null}
   />
-  <button class="btn" disabled={!read} onclick={() => bench.copyReadToWrite()}
-    >{t("registergrid.copy_data_to_write")}</button
-  >
+  <button class="btn" disabled={!read} onclick={() => bench.copyReadToWrite()}>
+    {t("registergrid.copy_data_to_write")}
+  </button>
 </div>
 
 {#if read && access}
   <div class="status">
-    <span class="access" class:writable={access.writable}
-      ><span class="glyph" aria-hidden="true"
-        >{access.writable ? "✎" : "🔒︎"}</span
-      >{access.text}</span
-    >
+    <span class="access" class:writable={access.writable}>
+      <span class="glyph" aria-hidden="true">
+        {access.writable ? "✎" : "🔒︎"}
+      </span>{access.text}
+    </span>
     {#if selectedCell}
-      <span class="picked" aria-live="polite"
-        >{t("registergrid.selected")}
+      <span class="picked" aria-live="polite">
+        {t("registergrid.selected")}
         <strong class="mono">{addr(read.address + selectedCell.offset)}</strong>
-        = <strong class="mono">{selectedCell.text}</strong></span
-      >
+        = <strong class="mono">{selectedCell.text}</strong>
+      </span>
     {/if}
   </div>
 {/if}
@@ -498,8 +502,10 @@
               address: addr(r.address + i),
               state: on ? t("registergrid.on") : t("registergrid.off"),
             })}
-            onclick={() => flip(r.address + i, bit, !on)}>{on ? 1 : 0}</button
+            onclick={() => flip(r.address + i, bit, !on)}
           >
+            {on ? 1 : 0}
+          </button>
         {/each}
         <span
           class="cell hexcell"
@@ -521,8 +527,10 @@
                 label: t("registergrid.copy_address"),
                 action: () => copy(addr(r.address + i)),
               },
-            ])}>{hex(w)}</span
+            ])}
         >
+          {hex(w)}
+        </span>
       {/each}
     </div>
   </div>
@@ -539,9 +547,9 @@
         <tr>
           <th class="addr">{t("req.address")}</th>
           <th class="val">{t("maptable.value")}</th>
-          {#if r.data.kind === "registers"}<th class="hex"
-              >{t("maptable.raw")}</th
-            >{/if}
+          {#if r.data.kind === "registers"}<th class="hex">
+              {t("maptable.raw")}
+            </th>{/if}
           {#if snap}<th class="val">{t("maptable.snapshot")}</th>{/if}
         </tr>
       </thead>
@@ -560,23 +568,26 @@
               contextMenu.show(e, cellMenu(c));
             }}
           >
-            <td class="addr mono"
-              ><span class="mark" aria-hidden="true"
-                >{selected === c.offset ? "▸" : ""}</span
-              >{addr(r.address + c.offset)}{#if c.span > 1}<span class="dim"
-                  >–{addr(r.address + c.offset + c.span - 1)}</span
-                >{/if}</td
-            >
-            <td class="val"
-              ><span class="cell" class:changed={c.changed}>{c.text}</span></td
-            >
-            {#if r.data.kind === "registers"}<td class="hex mono"
-                >{rawHex(c)}</td
-              >{/if}
-            {#if snap}<td class="snapcell mono"
-                >{#if different.has(c.offset)}<span class="ne">≠</span
-                  >{/if}{snapCellText(c)}</td
-              >{/if}
+            <td class="addr mono">
+              <span class="mark" aria-hidden="true">
+                {selected === c.offset ? "▸" : ""}
+              </span>{addr(r.address + c.offset)}{#if c.span > 1}<span
+                  class="dim"
+                >
+                  –{addr(r.address + c.offset + c.span - 1)}
+                </span>{/if}
+            </td>
+            <td class="val">
+              <span class="cell" class:changed={c.changed}>{c.text}</span>
+            </td>
+            {#if r.data.kind === "registers"}<td class="hex mono">
+                {rawHex(c)}
+              </td>{/if}
+            {#if snap}<td class="snapcell mono">
+                {#if different.has(c.offset)}<span class="ne">
+                    ≠
+                  </span>{/if}{snapCellText(c)}
+              </td>{/if}
           </tr>
         {/each}
       </tbody>
@@ -616,8 +627,10 @@
               snapshot: different.has(c.offset)
                 ? t("registergrid.snapshot_text", { text: snapCellText(c) })
                 : "",
-            })}>{c.text}</span
+            })}
           >
+            {c.text}
+          </span>
         {/each}
         {#if row.length * row[0].span < PER_ROW}
           <span style:grid-column="span {PER_ROW - row.length * row[0].span}"

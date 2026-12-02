@@ -8,32 +8,32 @@
   <section class="banner live" role="status">
     <div class="text">
       <strong>{t("demobanner.demo_simulated_device")}</strong>
-      <span
-        >{t("demobanner.no_hardware_is_connected", {
+      <span>
+        {t("demobanner.no_hardware_is_connected", {
           port: bench.tcpPort,
-        })}</span
-      >
+        })}
+      </span>
       <ol>
         <li>
-          <button class="link" onclick={() => (bench.tab = "map")}
-            >{t("tab.map")}</button
-          >{t("demobanner.the_values_by_name")}
+          <button class="link" onclick={() => (bench.tab = "map")}>
+            {t("tab.map")}
+          </button>{t("demobanner.the_values_by_name")}
         </li>
         <li>
-          <button class="link" onclick={() => (bench.tab = "chart")}
-            >{t("tab.chart")}</button
-          >{t("demobanner.voltage_l1_over_time")}
+          <button class="link" onclick={() => (bench.tab = "chart")}>
+            {t("tab.chart")}
+          </button>{t("demobanner.voltage_l1_over_time")}
         </li>
         <li>
-          <button class="link" onclick={() => (bench.tab = "raw")}
-            >{t("tab.raw")}</button
-          >{t("demobanner.the_frames_on_the")}
+          <button class="link" onclick={() => (bench.tab = "raw")}>
+            {t("tab.raw")}
+          </button>{t("demobanner.the_frames_on_the")}
         </li>
       </ol>
     </div>
-    <button class="btn accent" onclick={() => demo.exit()}
-      >{t("demobanner.leave_demo")}</button
-    >
+    <button class="btn accent" onclick={() => demo.exit()}>
+      {t("demobanner.leave_demo")}
+    </button>
   </section>
 {:else if (demo.offered && !demo.dismissed) || demo.error}
   <section class="banner" aria-label={t("demobanner.demo")}>
@@ -50,21 +50,22 @@
       class="btn accent"
       disabled={demo.starting}
       onclick={() => demo.start()}
-      >{demo.starting
-        ? t("demobanner.starting")
-        : t("settingsview.start_demo")}</button
     >
+      {demo.starting ? t("demobanner.starting") : t("settingsview.start_demo")}
+    </button>
     <button
       class="btn"
       onclick={() => {
         demo.error = null;
         demo.dismiss(false);
-      }}>{t("demobanner.not_now")}</button
+      }}
     >
+      {t("demobanner.not_now")}
+    </button>
     {#if !demo.error}
-      <button class="btn" onclick={() => demo.dismiss(true)}
-        >{t("demobanner.don_t_ask_again")}</button
-      >
+      <button class="btn" onclick={() => demo.dismiss(true)}>
+        {t("demobanner.don_t_ask_again")}
+      </button>
     {/if}
   </section>
 {/if}

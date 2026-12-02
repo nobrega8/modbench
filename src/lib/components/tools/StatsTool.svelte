@@ -39,9 +39,13 @@
 <div class="row">
   <span><strong>{b.total}</strong> {t("statstool.requests")}</span>
   <span class="spacer"></span>
-  <button class="btn" disabled={!b.total} onclick={() => bench.resetBreakdown()}
-    >{t("settings.reset")}</button
+  <button
+    class="btn"
+    disabled={!b.total}
+    onclick={() => bench.resetBreakdown()}
   >
+    {t("settings.reset")}
+  </button>
 </div>
 
 {#if !b.total}
@@ -55,10 +59,10 @@
           <tr class:ok={name === "OK"}>
             <td class="name">{name}</td>
             <td class="meter">
-              <span class="track"
-                ><span class:fail={name !== "OK"} style:width="{share(n)}%"
-                ></span></span
-              >
+              <span class="track">
+                <span class:fail={name !== "OK"} style:width="{share(n)}%"
+                ></span>
+              </span>
             </td>
             <td class="num mono">{n}</td>
             <td class="num mono dim">{pct(n)}</td>
@@ -112,13 +116,13 @@
     {:else}
       <div class="row suggest">
         <span class="mono"><strong>{suggested}</strong> ms</span>
-        <span class="dim"
-          >{t("statstool.4_the_slowest_answer", {
+        <span class="dim">
+          {t("statstool.4_the_slowest_answer", {
             slowest: ms(times.max),
             floor: TIMEOUT_FLOOR_MS,
             current: bench.timeoutMs,
-          })}</span
-        >
+          })}
+        </span>
         <span class="spacer"></span>
         <button
           class="btn"
@@ -127,8 +131,9 @@
             ? t("time.locked")
             : t("statstool.put_it_in_step")}
           onclick={() => (bench.timeoutMs = suggested)}
-          >{t("statstool.use_in_step_1")}</button
         >
+          {t("statstool.use_in_step_1")}
+        </button>
       </div>
     {/if}
   </section>

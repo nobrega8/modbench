@@ -117,14 +117,17 @@
           ? undefined
           : t("simgenerators.load_a_map_first")}
         onclick={() => (draft.mode = "register")}
-        >{t("simgenerators.map_register")}</button
       >
+        {t("simgenerators.map_register")}
+      </button>
       <button
         role="radio"
         aria-checked={draft.mode === "address"}
         class:on={draft.mode === "address"}
-        onclick={() => (draft.mode = "address")}>{t("req.address")}</button
+        onclick={() => (draft.mode = "address")}
       >
+        {t("req.address")}
+      </button>
     </div>
     {#if draft.mode === "register"}
       <Select
@@ -158,18 +161,18 @@
     <h2 class="key">{t("simgenerators.generators")}</h2>
     <span class="dim">{t("simgenerators.values_that_change_on")}</span>
     <span class="spacer"></span>
-    <button class="btn" disabled={editing === "new"} onclick={add}
-      >{t("simgenerators.add_generator")}</button
-    >
+    <button class="btn" disabled={editing === "new"} onclick={add}>
+      {t("simgenerators.add_generator")}
+    </button>
   </div>
 
   {#if sim.generators.length}
     <table class="data">
       <thead>
         <tr>
-          <th>{t("maptable.value")}</th><th>{t("simgenerators.kind")}</th><th
-            >{t("simgenerators.changes")}</th
-          ><th class="num">{t("simgenerators.every")}</th><th></th>
+          <th>{t("maptable.value")}</th><th>{t("simgenerators.kind")}</th><th>
+            {t("simgenerators.changes")}
+          </th><th class="num">{t("simgenerators.every")}</th><th></th>
         </tr>
       </thead>
       <tbody>
@@ -187,12 +190,12 @@
             </td>
             <td class="num mono">{g.every_ms} ms</td>
             <td class="act">
-              <button class="btn ghost small" onclick={() => edit(i)}
-                >{t("libraryview.edit")}</button
-              >
-              <button class="btn ghost small" onclick={() => remove(i)}
-                >{t("maptable.remove")}</button
-              >
+              <button class="btn ghost small" onclick={() => edit(i)}>
+                {t("libraryview.edit")}
+              </button>
+              <button class="btn ghost small" onclick={() => remove(i)}>
+                {t("maptable.remove")}
+              </button>
             </td>
           </tr>
         {/each}
@@ -228,8 +231,10 @@
                 role="radio"
                 aria-checked={draft.kind === k.id}
                 class:on={draft.kind === k.id}
-                onclick={() => (draft.kind = k.id)}>{k.label}</button
+                onclick={() => (draft.kind = k.id)}
               >
+                {k.label}
+              </button>
             {/each}
           </div>
         </div>
@@ -316,8 +321,9 @@
               />
             </label>
             <label class="field">
-              <span>{t("simgenerators.highest")}{unit ? ` (${unit})` : ""}</span
-              >
+              <span>
+                {t("simgenerators.highest")}{unit ? ` (${unit})` : ""}
+              </span>
               <input
                 class="input num"
                 type="number"
@@ -344,14 +350,12 @@
       </p>
 
       <div class="row actions">
-        <button class="btn accent" onclick={save}
-          >{editing === "new"
-            ? t("computedform.add")
-            : t("simgenerators.save")}</button
-        >
-        <button class="btn" onclick={() => (editing = null)}
-          >{t("computedform.cancel")}</button
-        >
+        <button class="btn accent" onclick={save}>
+          {editing === "new" ? t("computedform.add") : t("simgenerators.save")}
+        </button>
+        <button class="btn" onclick={() => (editing = null)}>
+          {t("computedform.cancel")}
+        </button>
       </div>
     </div>
   {/if}

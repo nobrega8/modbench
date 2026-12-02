@@ -38,8 +38,10 @@
     class="status {known}"
     role="img"
     aria-label={statusText(known)}
-    title={statusText(known)}><Icon name={known} {size} /></span
+    title={statusText(known)}
   >
+    <Icon name={known} {size} />
+  </span>
 {/if}
 
 <style>

@@ -49,9 +49,9 @@
   <div class="body">
     <span class="lcd">
       {#each cells as c (c.label)}
-        <span class="cell" aria-label="{c.label}: {c.value} ms"
-          ><span class="k">{c.label}</span><DigitRoll text={c.value} /></span
-        >
+        <span class="cell" aria-label="{c.label}: {c.value} ms">
+          <span class="k">{c.label}</span><DigitRoll text={c.value} />
+        </span>
       {/each}
     </span>
     <button
@@ -76,8 +76,9 @@
                 : t("time.click"),
         })}
         onclick={() => onuse?.(suggested)}
-        >{t("time.use", { ms: suggested })}</button
       >
+        {t("time.use", { ms: suggested })}
+      </button>
     {/if}
   </div>
 </div>

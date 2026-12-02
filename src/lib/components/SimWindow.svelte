@@ -16,15 +16,15 @@
 
 <div class="app">
   <header class="topbar" class:mac data-tauri-drag-region>
-    <span class="brand" data-tauri-drag-region
-      ><img src="/favicon.png" alt="" width="20" height="20" />{t(
+    <span class="brand" data-tauri-drag-region>
+      <img src="/favicon.png" alt="" width="20" height="20" />{t(
         "tools.simulator",
-      )}</span
-    >
+      )}
+    </span>
     {#if sim.running !== null}
-      <span class="live" data-tauri-drag-region
-        ><span class="dot"></span>{whereText(sim.running)}</span
-      >
+      <span class="live" data-tauri-drag-region>
+        <span class="dot"></span>{whereText(sim.running)}
+      </span>
     {/if}
     <div class="drag" data-tauri-drag-region></div>
     {#if !mac}<WindowControls />{/if}

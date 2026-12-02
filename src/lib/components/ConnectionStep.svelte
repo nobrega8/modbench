@@ -84,15 +84,19 @@
           aria-selected={serial}
           class:on={serial}
           disabled={locked}
-          onclick={() => setSerial(true)}>{t("conn.serial")}</button
+          onclick={() => setSerial(true)}
         >
+          {t("conn.serial")}
+        </button>
         <button
           role="tab"
           aria-selected={!serial}
           class:on={!serial}
           disabled={locked}
-          onclick={() => setSerial(false)}>{t("conn.ethernet")}</button
+          onclick={() => setSerial(false)}
         >
+          {t("conn.ethernet")}
+        </button>
       </div>
     </div>
     {#if serial}
@@ -244,8 +248,9 @@
                     aria-label={t("conn.browse")}
                     disabled={locked}
                     onclick={() => pickPem(f.field)}
-                    ><Icon name="folder" size={14} /></button
                   >
+                    <Icon name="folder" size={14} />
+                  </button>
                 </span>
               </label>
             {/each}

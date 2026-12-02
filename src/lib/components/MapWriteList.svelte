@@ -282,23 +282,27 @@
 </script>
 
 <div class="toolbar">
-  <span class="count"
-    >{t("mapwritelist.writable_registers_in_model", {
+  <span class="count">
+    {t("mapwritelist.writable_registers_in_model", {
       model: open.map.meta.model,
       count: total,
-    })}</span
-  >
+    })}
+  </span>
   <span class="spacer"></span>
   <button
     class="btn"
     title={t("mapwritelist.save_the_values_last")}
-    onclick={saveTemplate}>{t("mapwritelist.save_template")}</button
+    onclick={saveTemplate}
   >
+    {t("mapwritelist.save_template")}
+  </button>
   <button
     class="btn"
     title={t("mapwritelist.write_the_values_of")}
-    onclick={loadTemplate}>{t("mapwritelist.load_template")}</button
+    onclick={loadTemplate}
   >
+    {t("mapwritelist.load_template")}
+  </button>
   <input
     class="input search"
     type="search"
@@ -327,8 +331,10 @@
           tpl = null;
           undo = null;
           tplNote = null;
-        }}>{t("mapexplorer.close")}</button
+        }}
       >
+        {t("mapexplorer.close")}
+      </button>
     </div>
     <p class="tpl-sum">
       {t("mapwritelist.count_values_match_this", {
@@ -368,29 +374,30 @@
       </p>
     {/if}
     <div class="tpl-actions">
-      <label class="check"
-        ><input type="checkbox" bind:checked={onlyChanged} />
-        {t("mapwritelist.only_values_that_differ")}</label
-      >
+      <label class="check">
+        <input type="checkbox" bind:checked={onlyChanged} />
+        {t("mapwritelist.only_values_that_differ")}
+      </label>
       <span class="spacer"></span>
-      {#if tplNote}<span class:good={tplNote.ok} class:bad={!tplNote.ok}
-          >{tplNote.text}</span
-        >{/if}
+      {#if tplNote}<span class:good={tplNote.ok} class:bad={!tplNote.ok}>
+          {tplNote.text}
+        </span>{/if}
       {#if undo?.length}
-        <button class="btn" disabled={applying} onclick={undoTemplate}
-          >{t("mapwritelist.undo")}</button
-        >
+        <button class="btn" disabled={applying} onclick={undoTemplate}>
+          {t("mapwritelist.undo")}
+        </button>
       {/if}
       <button
         class="btn accent"
         disabled={applying || !todo.length}
         onclick={applyTemplate}
-        >{applying
+      >
+        {applying
           ? t("mapwritelist.writing")
           : t("mapwritelist.write_count_values", {
               count: todo.length,
-            })}</button
-      >
+            })}
+      </button>
     </div>
   </div>
 {/if}
@@ -410,9 +417,9 @@
         {@const r = bench.mapResults.get(index)}
         {@const note = notes[index]}
         <tr>
-          <td class="addr mono"
-            ><span class="area">{AREA_TAG[reg.area]}</span>{reg.address}</td
-          >
+          <td class="addr mono">
+            <span class="area">{AREA_TAG[reg.area]}</span>{reg.address}
+          </td>
           <td class="name" title={reg.description || undefined}>
             {reg.name}
             {#if reg.group}<span class="grp">{reg.group}</span>{/if}
@@ -426,13 +433,16 @@
                   {partLabel(part, r?.parts?.[i]) || "—"}
                 </div>
               {/each}
-            {:else if reg.access === "W"}<span class="dim"
-                >{t("maptable.write_only")}</span
-              >{:else if r?.sentinel}<span class="dim">{r.sentinel}</span
-              >{:else}{formatValue(reg, r?.value ?? null)}
+            {:else if reg.access === "W"}<span class="dim">
+                {t("maptable.write_only")}
+              </span>{:else if r?.sentinel}<span class="dim">
+                {r.sentinel}
+              </span>{:else}{formatValue(reg, r?.value ?? null)}
               {#if r?.value !== null && r?.value !== undefined && reg.unit}<span
-                  class="dim">{reg.unit}</span
-                >{/if}{/if}
+                  class="dim"
+                >
+                  {reg.unit}
+                </span>{/if}{/if}
           </td>
           <td>
             <form
@@ -490,8 +500,9 @@
                   class="btn accent"
                   disabled={busy !== null ||
                     !(partDrafts[index] ?? []).some((v) => v)}
-                  >{t("maptable.write2")}</button
                 >
+                  {t("maptable.write2")}
+                </button>
               {:else if reg.type === "bool"}
                 {#each [true, false] as on (on)}
                   <button
@@ -499,8 +510,9 @@
                     class="btn accent"
                     disabled={busy !== null}
                     onclick={() => write(index, on ? "1" : "0")}
-                    >{boolLabel(reg, on)}</button
                   >
+                    {boolLabel(reg, on)}
+                  </button>
                 {/each}
               {:else if reg.enum.length && !custom[index]}
                 <Select
@@ -524,8 +536,9 @@
                 <button
                   class="btn accent"
                   disabled={busy !== null || !drafts[index]}
-                  >{t("maptable.write2")}</button
                 >
+                  {t("maptable.write2")}
+                </button>
               {:else}
                 <input
                   class="input num"
@@ -545,8 +558,9 @@
                 <button
                   class="btn accent"
                   disabled={busy !== null || !drafts[index]}
-                  >{t("maptable.write2")}</button
                 >
+                  {t("maptable.write2")}
+                </button>
                 {#if reg.enum.length}
                   <button
                     type="button"
@@ -555,16 +569,18 @@
                     onclick={() => {
                       custom[index] = false;
                       drafts[index] = "";
-                    }}>{t("maptable.options")}</button
+                    }}
                   >
+                    {t("maptable.options")}
+                  </button>
                 {/if}
               {/if}
-              {#if busy === index}<span class="dim"
-                  >{t("mapwritelist.writing")}</span
-                >{/if}
-              {#if note}<span class:good={note.ok} class:bad={!note.ok}
-                  >{note.text}</span
-                >{/if}
+              {#if busy === index}<span class="dim">
+                  {t("mapwritelist.writing")}
+                </span>{/if}
+              {#if note}<span class:good={note.ok} class:bad={!note.ok}>
+                  {note.text}
+                </span>{/if}
             </form>
           </td>
         </tr>

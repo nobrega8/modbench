@@ -200,21 +200,21 @@
     {t("gateway.read_only")}
   </label>
   {#if stopped}
-    <button class="btn accent" onclick={() => gateway.start()}
-      >{t("test.start")}</button
-    >
+    <button class="btn accent" onclick={() => gateway.start()}>
+      {t("test.start")}
+    </button>
   {:else}
-    <button class="btn danger" onclick={() => gateway.stop()}
-      >{t("test.stop")}</button
-    >
+    <button class="btn danger" onclick={() => gateway.stop()}>
+      {t("test.stop")}
+    </button>
   {/if}
   <span class="status" aria-live="polite">
     {#if gateway.running}
-      <span class="live"
-        ><span class="dot"></span>{t("simulatortool.listening_on_where2", {
+      <span class="live">
+        <span class="dot"></span>{t("simulatortool.listening_on_where2", {
           where: whereText(gateway.running),
-        })}</span
-      >
+        })}
+      </span>
     {:else}
       <span class="dim">{t("test.stopped")}</span>
     {/if}
@@ -225,12 +225,12 @@
 <section>
   <h2 class="key">
     {t("gateway.requests")}
-    <span class="dim"
-      >{t("gateway.counts", {
+    <span class="dim">
+      {t("gateway.counts", {
         total: gateway.total,
         failed: gateway.failed,
-      })}</span
-    >
+      })}
+    </span>
   </h2>
   {#if gateway.events.length}
     <div class="log">
@@ -275,8 +275,10 @@
               <td class="mono">{where(e)}</td>
               <td
                 class:bad={e.exception !== null}
-                class:ok={e.exception === null}>{result(e)}</td
+                class:ok={e.exception === null}
               >
+                {result(e)}
+              </td>
               <td class="num mono dim">{e.ms}</td>
             </tr>
           {/each}

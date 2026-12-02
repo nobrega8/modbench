@@ -123,15 +123,19 @@
     title={`${t("chartview.zoom_reset")} (${t("chartview.zoom_help")})`}
     aria-label={t("chartview.zoom_reset")}
     disabled={!zoom}
-    onclick={() => (zoom = null)}><Icon name="zoomreset" /></button
+    onclick={() => (zoom = null)}
   >
+    <Icon name="zoomreset" />
+  </button>
   <button
     class="btn icon"
     title={t("chartview.zoom_markers")}
     aria-label={t("chartview.zoom_markers")}
     disabled={markers.a === null || markers.b === null || !bounds}
-    onclick={zoomToMarkers}><Icon name="zoomin" /></button
+    onclick={zoomToMarkers}
   >
+    <Icon name="zoomin" />
+  </button>
   <span class="spacer"></span>
   {#if note}<span class="dim">{note}</span>{/if}
   <ChartExport
@@ -148,8 +152,10 @@
     onclick={() => {
       zoom = null;
       onclear();
-    }}>{t("chartview.clear")}</button
+    }}
   >
+    {t("chartview.clear")}
+  </button>
 </div>
 
 {#if !count}

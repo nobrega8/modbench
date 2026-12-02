@@ -219,12 +219,12 @@
   onclick={() => (open ? hide() : show())}
   onkeydown={onKey}
 >
-  <span class="value" class:empty={!current}
-    >{current?.label ?? placeholder}</span
-  >
-  <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"
-    ><path d="M3 4.5l3 3 3-3" /></svg
-  >
+  <span class="value" class:empty={!current}>
+    {current?.label ?? placeholder}
+  </span>
+  <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M3 4.5l3 3 3-3" />
+  </svg>
 </button>
 
 {#if open}
@@ -269,9 +269,9 @@
       >
         <span class="label">{o.label}</span>
         {#if o.value === value}
-          <svg class="check" viewBox="0 0 16 16" aria-hidden="true"
-            ><path d="M4 8.5l2.5 2.5L12 5.5" /></svg
-          >
+          <svg class="check" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 8.5l2.5 2.5L12 5.5" />
+          </svg>
         {/if}
       </div>
     {/each}

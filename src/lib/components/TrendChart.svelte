@@ -304,9 +304,9 @@
       {#each lines as l (l.index)}
         <li>
           <span class="swatch" style:background="var(--series-{l.slot})"></span>
-          <span class="name" title={l.reg.description || undefined}
-            >{l.reg.name}</span
-          >
+          <span class="name" title={l.reg.description || undefined}>
+            {l.reg.name}
+          </span>
           <span class="last mono">{lastLabel(l.samples)}</span>
           <button
             class="remove"
@@ -314,8 +314,10 @@
             aria-label={t("trendchart.remove_name_from_the", {
               name: l.reg.name,
             })}
-            onclick={() => onremove(l.index)}>×</button
+            onclick={() => onremove(l.index)}
           >
+            ×
+          </button>
         </li>
       {/each}
     </ul>
@@ -354,16 +356,20 @@
             x={M.left - 8}
             y={y(v)}
             text-anchor="end"
-            dy="0.32em">{label(v)}</text
+            dy="0.32em"
           >
+            {label(v)}
+          </text>
         {/each}
         {#each xTicks as t (t)}
           <text
             class="tick"
             x={x(t)}
             y={M.top + plotH + 16}
-            text-anchor="middle">{clock(t).slice(0, 8)}</text
+            text-anchor="middle"
           >
+            {clock(t).slice(0, 8)}
+          </text>
         {/each}
         <line
           class="axis"
@@ -422,9 +428,9 @@
                 y1={M.top}
                 y2={M.top + plotH}
               />
-              <text class="marker-label" x={x(t) + 4} y={M.top + 10}
-                >{String(name).toUpperCase()}</text
-              >
+              <text class="marker-label" x={x(t) + 4} y={M.top + 10}>
+                {String(name).toUpperCase()}
+              </text>
             {/if}
           {/each}
         {/if}
@@ -464,15 +470,15 @@
               ></span>
               <span class="name">{p.line.reg.name}</span>
               {#if p.sample && !Number.isFinite(p.sample.v)}
-                <span class="mono none"
-                  >{noValue(visible[lines.indexOf(p.line)], p.sample)}</span
-                >
+                <span class="mono none">
+                  {noValue(visible[lines.indexOf(p.line)], p.sample)}
+                </span>
               {:else}
-                <span class="mono"
-                  >{p.sample ? label(p.sample.v) : "—"}{p.line.reg.unit
+                <span class="mono">
+                  {p.sample ? label(p.sample.v) : "—"}{p.line.reg.unit
                     ? ` ${p.line.reg.unit}`
-                    : ""}</span
-                >
+                    : ""}
+                </span>
               {/if}
             </span>
           {/each}

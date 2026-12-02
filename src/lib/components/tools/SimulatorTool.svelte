@@ -339,12 +339,12 @@
     </p>
   </header>
   <div class="row">
-    <button class="btn accent" onclick={() => api.simOpenWindow()}
-      >{t("simulatortool.show_its_window")}</button
-    >
-    <button class="btn" onclick={() => api.simCloseWindow()}
-      >{t("simulatortool.bring_it_back_here")}</button
-    >
+    <button class="btn accent" onclick={() => api.simOpenWindow()}>
+      {t("simulatortool.show_its_window")}
+    </button>
+    <button class="btn" onclick={() => api.simCloseWindow()}>
+      {t("simulatortool.bring_it_back_here")}
+    </button>
   </div>
 {:else}
   <header class="tool-head">
@@ -356,33 +356,40 @@
           class="setup-note"
           class:bad={!sim.setupNote.ok}
           role={sim.setupNote.ok ? undefined : "alert"}
-          >{sim.setupNote.text}</span
         >
+          {sim.setupNote.text}
+        </span>
       {/if}
       <button
         class="btn ghost"
         title={t("simulatortool.load_the_interface_devices")}
-        onclick={openSetup}>{t("simulatortool.open_setup")}</button
+        onclick={openSetup}
       >
+        {t("simulatortool.open_setup")}
+      </button>
       <button
         class="btn ghost"
         title={t("simulatortool.save_the_interface_devices")}
-        onclick={saveSetup}>{t("simulatortool.save_setup")}</button
+        onclick={saveSetup}
       >
+        {t("simulatortool.save_setup")}
+      </button>
       {#if IN_SIM_WINDOW}
         <button
           class="btn ghost"
           title={t("simulatortool.close_this_window_and")}
           onclick={() => api.simCloseWindow()}
-          >{t("simulatortool.back_to_the_main")}</button
         >
+          {t("simulatortool.back_to_the_main")}
+        </button>
       {:else}
         <button
           class="btn ghost"
           title={t("simulatortool.open_the_simulator_in")}
           onclick={() => api.simOpenWindow()}
-          ><Icon name="popout" />{t("simulatortool.pop_out")}</button
         >
+          <Icon name="popout" />{t("simulatortool.pop_out")}
+        </button>
       {/if}
     </div>
     <p>{t("simulatortool.devices_on_this_computer")}</p>
@@ -494,25 +501,25 @@
       </label>
     {/if}
     {#if sim.running === null}
-      <button class="btn accent" onclick={() => sim.start()}
-        >{t("test.start")}</button
-      >
+      <button class="btn accent" onclick={() => sim.start()}>
+        {t("test.start")}
+      </button>
     {:else}
-      <button class="btn danger" onclick={() => sim.stop()}
-        >{t("test.stop")}</button
-      >
+      <button class="btn danger" onclick={() => sim.stop()}>
+        {t("test.stop")}
+      </button>
     {/if}
     <span class="status" aria-live="polite">
       {#if sim.running !== null}
-        <span class="live"
-          ><span class="dot"></span>{t("simulatortool.listening_on_where2", {
+        <span class="live">
+          <span class="dot"></span>{t("simulatortool.listening_on_where2", {
             where: whereText(sim.running),
-          })}</span
-        >
+          })}
+        </span>
         {#if overNetwork(sim.running)}
-          <button class="btn ghost" onclick={useInMain}
-            >{t("simulatortool.connect_main_to_it")}</button
-          >
+          <button class="btn ghost" onclick={useInMain}>
+            {t("simulatortool.connect_main_to_it")}
+          </button>
         {/if}
       {:else}
         <span class="dim">{t("test.stopped")}</span>
@@ -537,14 +544,18 @@
         class="device"
         aria-selected={sim.selected === i}
         class:on={sim.selected === i}
-        onclick={() => sim.show(i)}>{deviceLabel(d)}</button
+        onclick={() => sim.show(i)}
       >
+        {deviceLabel(d)}
+      </button>
     {/each}
     <button
       class="btn ghost"
       title={t("simulatortool.another_device_at_the")}
-      onclick={() => sim.addDevice()}>{t("simulatortool.add_device")}</button
+      onclick={() => sim.addDevice()}
     >
+      {t("simulatortool.add_device")}
+    </button>
   </div>
 
   <div class="row source">
@@ -593,15 +604,18 @@
         class="btn ghost"
         title={t("simulatortool.remove_this_device_its")}
         onclick={() => sim.removeDevice()}
-        >{t("simulatortool.remove_device")}</button
       >
+        {t("simulatortool.remove_device")}
+      </button>
     {/if}
     {#if sim.map}
       <button
         class="btn ghost"
         title={t("simulatortool.back_to_the_map")}
-        onclick={() => sim.reload()}>{t("simulatortool.reset_values")}</button
+        onclick={() => sim.reload()}
       >
+        {t("simulatortool.reset_values")}
+      </button>
       <div
         class="segmented"
         role="tablist"
@@ -613,14 +627,17 @@
           aria-selected={mode === "registers"}
           class:on={mode === "registers"}
           onclick={() => (mode = "registers")}
-          >{t("libraryview.registers")}</button
         >
+          {t("libraryview.registers")}
+        </button>
         <button
           role="tab"
           aria-selected={mode === "grid"}
           class:on={mode === "grid"}
-          onclick={() => (mode = "grid")}>{t("registergrid.grid")}</button
+          onclick={() => (mode = "grid")}
         >
+          {t("registergrid.grid")}
+        </button>
       </div>
     {/if}
   </div>
@@ -645,8 +662,10 @@
             onclick={() => {
               area = a.id;
               editing = null;
-            }}>{a.label}</button
+            }}
           >
+            {a.label}
+          </button>
         {/each}
       </div>
       <label class="inline">
@@ -675,8 +694,9 @@
     {#if view}
       <div class="grid" style:--cols={PER_ROW}>
         <span></span>
-        {#each Array(PER_ROW) as _, i (i)}<span class="colhead">+{i}</span
-          >{/each}
+        {#each Array(PER_ROW) as _, i (i)}<span class="colhead">
+            +{i}
+          </span>{/each}
         {#each Array(SHOWN / PER_ROW) as _, row (row)}
           <span class="rowhead mono">{addr(first + row * PER_ROW)}</span>
           {#each Array(PER_ROW) as _, col (col)}
@@ -706,8 +726,9 @@
                 title={`${addr(first + i)}${defined ? "" : t("simulatortool.not_in_the_map")}${typeof v === "number" ? ` · 0x${hex(v)}` : ""}${driven.has(first + i) ? t("simulatortool.set_by_a_generator") : ""}`}
                 onclick={() => edit(i)}
                 oncontextmenu={(e) => contextMenu.show(e, cellMenu(i))}
-                >{typeof v === "boolean" ? (v ? "1" : "0") : v}</button
               >
+                {typeof v === "boolean" ? (v ? "1" : "0") : v}
+              </button>
             {/if}
           {/each}
         {/each}
@@ -725,11 +746,11 @@
           <table class="data">
             <thead>
               <tr>
-                <th>{t("logview.time")}</th><th
-                  >{t("framedecodertool.client")}</th
-                ><th class="num">{t("computedform.unit")}</th><th
-                  >{t("step.request")}</th
-                ><th>{t("req.address")}</th><th>{t("logview.result")}</th>
+                <th>{t("logview.time")}</th><th>
+                  {t("framedecodertool.client")}
+                </th><th class="num">{t("computedform.unit")}</th><th>
+                  {t("step.request")}
+                </th><th>{t("req.address")}</th><th>{t("logview.result")}</th>
               </tr>
             </thead>
             <tbody>
@@ -763,8 +784,9 @@
                     class:bad={!!e.error}
                     class:wrote={!e.error && e.wrote}
                     class:ok={!e.error && !e.wrote}
-                    >{e.error ?? (e.wrote ? "written" : "OK")}</td
                   >
+                    {e.error ?? (e.wrote ? "written" : "OK")}
+                  </td>
                 </tr>
               {/each}
             </tbody>
@@ -783,8 +805,10 @@
       <button
         class="btn ghost"
         disabled={!sim.reads.length && !sim.writes.length}
-        onclick={() => sim.clearEvents()}>{t("chartview.clear")}</button
+        onclick={() => sim.clearEvents()}
       >
+        {t("chartview.clear")}
+      </button>
     </div>
     <div class="panes">
       {@render log(

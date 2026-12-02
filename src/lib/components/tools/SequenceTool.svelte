@@ -181,12 +181,12 @@
       placeholder={t("sequence.untitled")}
     />
   </label>
-  <button class="btn" onclick={openFile}
-    ><Icon name="folder" />{t("sequence.open")}</button
-  >
-  <button class="btn" disabled={!sequence.steps.length} onclick={saveFile}
-    >{t("builder.save")}</button
-  >
+  <button class="btn" onclick={openFile}>
+    <Icon name="folder" />{t("sequence.open")}
+  </button>
+  <button class="btn" disabled={!sequence.steps.length} onclick={saveFile}>
+    {t("builder.save")}
+  </button>
   <span class="spacer"></span>
   <button
     class="btn accent"
@@ -196,11 +196,13 @@
       : bench.running
         ? t("check.stop_first")
         : ""}
-    onclick={run}>{running ? t("sequence.running") : t("sequence.run")}</button
+    onclick={run}
   >
-  <button class="btn" disabled={!context || running} onclick={saveReport}
-    >{t("sequence.report")}</button
-  >
+    {running ? t("sequence.running") : t("sequence.run")}
+  </button>
+  <button class="btn" disabled={!context || running} onclick={saveReport}>
+    {t("sequence.report")}
+  </button>
 </div>
 {#if !map}<p class="dim">{t("sequence.no_map")}</p>{/if}
 {#if results.length && !running}
@@ -255,26 +257,26 @@
         </td>
         <td class="params">
           {#if s.do === "write"}
-            <label
-              >= <input
+            <label>
+              = <input
                 class="input num"
                 value={s.value}
                 aria-label={t("sequence.write")}
                 disabled={running}
                 onchange={(e) => (s.value = num(e.currentTarget.value))}
-              /></label
-            >
+              />
+            </label>
           {:else if s.do === "wait"}
-            <label
-              ><input
+            <label>
+              <input
                 class="input num"
                 value={s.ms}
                 aria-label={t("sequence.wait")}
                 disabled={running}
                 onchange={(e) =>
                   (s.ms = Math.max(0, num(e.currentTarget.value)))}
-              /> ms</label
-            >
+              /> ms
+            </label>
           {:else if s.do === "expect"}
             <select
               class="input mode"
@@ -295,16 +297,16 @@
                 disabled={running}
                 onchange={(e) => (s.equals = num(e.currentTarget.value))}
               />
-              <label
-                >± <input
+              <label>
+                ± <input
                   class="input num"
                   value={s.tolerance ?? 0}
                   aria-label="±"
                   disabled={running}
                   onchange={(e) =>
                     (s.tolerance = Math.abs(num(e.currentTarget.value)))}
-                /></label
-              >
+                />
+              </label>
             {:else}
               <input
                 class="input num"
@@ -330,8 +332,8 @@
                     : undefined)}
               />
             {/if}
-            <label
-              >{t("sequence.within")}
+            <label>
+              {t("sequence.within")}
               <input
                 class="input num"
                 value={s.within_ms}
@@ -339,8 +341,8 @@
                 disabled={running}
                 onchange={(e) =>
                   (s.within_ms = Math.max(0, num(e.currentTarget.value)))}
-              /> ms</label
-            >
+              /> ms
+            </label>
           {/if}
         </td>
         <td class="result">
@@ -348,8 +350,9 @@
             <span
               class:ok={r.status === "pass" || r.status === "done"}
               class:bad={r.status === "fail" || r.status === "error"}
-              >{t(`sequence.status.${r.status}`)}</span
             >
+              {t(`sequence.status.${r.status}`)}
+            </span>
             {#if r.value}<span class="mono">{r.value}</span>{/if}
             {#if r.message}<span class="dim">{r.message}</span>{/if}
           {:else if problem}
@@ -362,22 +365,28 @@
             title={t("builder.row_up")}
             aria-label={t("builder.row_up")}
             disabled={running || i === 0}
-            onclick={() => move(i, -1)}><Icon name="up" size={14} /></button
+            onclick={() => move(i, -1)}
           >
+            <Icon name="up" size={14} />
+          </button>
           <button
             class="btn icon ghost"
             title={t("builder.row_down")}
             aria-label={t("builder.row_down")}
             disabled={running || i === sequence.steps.length - 1}
-            onclick={() => move(i, 1)}><Icon name="down" size={14} /></button
+            onclick={() => move(i, 1)}
           >
+            <Icon name="down" size={14} />
+          </button>
           <button
             class="btn icon ghost"
             title={t("builder.row_delete")}
             aria-label={t("builder.row_delete")}
             disabled={running}
-            onclick={() => remove(i)}><Icon name="trash" size={14} /></button
+            onclick={() => remove(i)}
           >
+            <Icon name="trash" size={14} />
+          </button>
         </td>
       </tr>
     {:else}
@@ -386,9 +395,9 @@
   </tbody>
 </table>
 <div class="row">
-  <button class="btn" disabled={running} onclick={add}
-    ><Icon name="plus" />{t("sequence.add")}</button
-  >
+  <button class="btn" disabled={running} onclick={add}>
+    <Icon name="plus" />{t("sequence.add")}
+  </button>
 </div>
 
 <style>

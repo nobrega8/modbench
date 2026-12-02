@@ -128,16 +128,18 @@
     />
   </label>
   {#if busy}
-    <button class="btn" onclick={() => bench.cancelScan()}
-      >{t("test.stop")}</button
-    >
+    <button class="btn" onclick={() => bench.cancelScan()}>
+      {t("test.stop")}
+    </button>
   {:else}
     <button
       class="btn accent"
       disabled={bench.running || bench.scanning || from > to}
       title={bench.running ? t("addressscantool.stop_the_test_on") : undefined}
-      onclick={scan}>{t("scanpanel.scan")}</button
+      onclick={scan}
     >
+      {t("scanpanel.scan")}
+    </button>
   {/if}
   <span class="spacer"></span>
   <AddressFormat />
@@ -187,11 +189,11 @@
           )}
       />
       {#if last.stoppedAt !== null}
-        <span class="dim"
-          >{t("addressscantool.stopped_at_address", {
+        <span class="dim">
+          {t("addressscantool.stopped_at_address", {
             address: addr(last.stoppedAt),
-          })}</span
-        >
+          })}
+        </span>
       {/if}
     </div>
   {/if}
@@ -207,18 +209,20 @@
       <thead>
         <tr>
           <th>{t("scanpanel.from")}</th><th>{t("scanpanel.to")}</th><th
-            class="num">{t("addressscantool.count")}</th
-          ><th></th>
+            class="num"
+          >
+            {t("addressscantool.count")}
+          </th><th></th>
         </tr>
       </thead>
       <tbody>
         {#each hits as r (r.start)}
           <tr>
-            <td class="mono"
-              ><span class="tag">{AREA_TAG[bench.addressArea]}</span>{addr(
+            <td class="mono">
+              <span class="tag">{AREA_TAG[bench.addressArea]}</span>{addr(
                 r.start,
-              )}</td
-            >
+              )}
+            </td>
             <td class="mono">{addr(r.start + r.count - 1)}</td>
             <td class="num mono">{r.count}</td>
             <td class="act">
@@ -227,8 +231,9 @@
                 title={t("addressscantool.read_these_addresses_on")}
                 onclick={() =>
                   bench.readRange(bench.addressArea, r.start, r.count)}
-                >{t("maptable.read")}</button
               >
+                {t("maptable.read")}
+              </button>
             </td>
           </tr>
         {/each}

@@ -153,8 +153,10 @@
     <button
       class="btn icon ghost"
       title={t("mapexplorer.close")}
-      onclick={() => (open = false)}><Icon name="close" size={16} /></button
+      onclick={() => (open = false)}
     >
+      <Icon name="close" size={16} />
+    </button>
   </header>
 
   <div class="body">
@@ -166,9 +168,9 @@
         bind:value={text}
         spellcheck="false"></textarea>
       <div class="row">
-        <button class="btn" onclick={openCsv}
-          ><Icon name="folder" />{t("tableimport.open_csv")}</button
-        >
+        <button class="btn" onclick={openCsv}>
+          <Icon name="folder" />{t("tableimport.open_csv")}
+        </button>
         {#if problem}<span class="bad">{problem}</span>{/if}
       </div>
     {:else}
@@ -180,15 +182,15 @@
         <label class="check">
           {t("tableimport.area")}
           <select class="input" bind:value={area}>
-            {#each AREAS as a (a.value)}<option value={a.value}
-                >{t(a.label)}</option
-              >{/each}
+            {#each AREAS as a (a.value)}<option value={a.value}>
+                {t(a.label)}
+              </option>{/each}
           </select>
         </label>
         <span class="spacer"></span>
-        <button class="btn ghost" onclick={() => (text = "")}
-          >{t("tableimport.other")}</button
-        >
+        <button class="btn ghost" onclick={() => (text = "")}>
+          {t("tableimport.other")}
+        </button>
       </div>
 
       <div class="preview">
@@ -209,9 +211,9 @@
                       )}
                   >
                     <option value="">{t("tableimport.ignore")}</option>
-                    {#each COLUMNS as c (c)}<option value={c}
-                        >{t(LABEL[c])}</option
-                      >{/each}
+                    {#each COLUMNS as c (c)}<option value={c}>
+                        {t(LABEL[c])}
+                      </option>{/each}
                   </select>
                   {#if header}<span class="dim">{table[0][i]}</span>{/if}
                 </th>
@@ -251,19 +253,23 @@
       </span>
     {/if}
     <span class="spacer"></span>
-    <button class="btn" onclick={() => (open = false)}
-      >{t("computedform.cancel")}</button
-    >
+    <button class="btn" onclick={() => (open = false)}>
+      {t("computedform.cancel")}
+    </button>
     <button
       class="btn"
       disabled={body.length === 0 || !columns.includes("address")}
-      onclick={() => apply(true)}>{t("tableimport.replace")}</button
+      onclick={() => apply(true)}
     >
+      {t("tableimport.replace")}
+    </button>
     <button
       class="btn accent"
       disabled={body.length === 0 || !columns.includes("address")}
-      onclick={() => apply(false)}>{t("tableimport.append")}</button
+      onclick={() => apply(false)}
     >
+      {t("tableimport.append")}
+    </button>
   </footer>
 </dialog>
 

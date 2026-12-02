@@ -177,16 +177,16 @@
           role="radio"
           aria-checked={level === l.id}
           class:on={level === l.id}
-          onclick={() => (level = l.id)}>{l.label}</button
+          onclick={() => (level = l.id)}
         >
+          {l.label}
+        </button>
       {/each}
     </div>
   </div>
-  <button class="btn accent" disabled={cannotAsk} onclick={read}
-    >{busy
-      ? t("deviceidtool.asking")
-      : t("deviceidtool.read_identification")}</button
-  >
+  <button class="btn accent" disabled={cannotAsk} onclick={read}>
+    {busy ? t("deviceidtool.asking") : t("deviceidtool.read_identification")}
+  </button>
 </div>
 
 {#if error}
@@ -195,11 +195,11 @@
   {#if result.objects.length}
     <table class="data">
       <thead>
-        <tr
-          ><th>ID</th><th>{t("deviceidtool.object")}</th><th
-            >{t("maptable.value")}</th
-          ></tr
-        >
+        <tr>
+          <th>ID</th><th>{t("deviceidtool.object")}</th><th>
+            {t("maptable.value")}
+          </th>
+        </tr>
       </thead>
       <tbody>
         {#each result.objects as o (o.id)}
@@ -254,14 +254,16 @@
         disabled={cannotAsk || settings.readOnly}
       />
       {t("deviceidtool.also_try_write_functions")}{#if settings.readOnly}<span
-          class="dim">{t("deviceidtool.off_in_read_only")}</span
-        >{/if}
+          class="dim"
+        >
+          {t("deviceidtool.off_in_read_only")}
+        </span>{/if}
     </label>
-    <button class="btn" disabled={cannotAsk} onclick={check}
-      >{checking
+    <button class="btn" disabled={cannotAsk} onclick={check}>
+      {checking
         ? t("settingsview.checking")
-        : t("deviceidtool.check_function_codes")}</button
-    >
+        : t("deviceidtool.check_function_codes")}
+    </button>
   </div>
 
   {#if checkError}
@@ -269,26 +271,26 @@
   {:else if checks}
     <table class="data">
       <thead>
-        <tr
-          ><th class="num">FC</th><th>{t("logview.function")}</th><th
-            >{t("deviceidtool.answer")}</th
-          ></tr
-        >
+        <tr>
+          <th class="num">FC</th><th>{t("logview.function")}</th><th>
+            {t("deviceidtool.answer")}
+          </th>
+        </tr>
       </thead>
       <tbody>
         {#each checks as c (c.function)}
           <tr>
             <td class="num mono">{c.function}</td>
-            <td
-              >{c.name}{#if serialOnly.has(c.function)}<span class="dim"
-                  >{t("deviceidtool.serial_line_only")}</span
-                >{/if}</td
-            >
-            <td class="answer {c.support}"
-              >{answers[c.support]}{#if c.detail}<span class="dim"
-                  >{` · ${c.detail}`}</span
-                >{/if}</td
-            >
+            <td>
+              {c.name}{#if serialOnly.has(c.function)}<span class="dim">
+                  {t("deviceidtool.serial_line_only")}
+                </span>{/if}
+            </td>
+            <td class="answer {c.support}">
+              {answers[c.support]}{#if c.detail}<span class="dim">
+                  {` · ${c.detail}`}
+                </span>{/if}
+            </td>
           </tr>
         {/each}
       </tbody>
@@ -314,11 +316,11 @@
         options={areas.map((a) => ({ value: a, label: AREA_NAMES[a] }))}
       />
     </label>
-    <button class="btn" disabled={cannotAsk} onclick={measure}
-      >{measuring
+    <button class="btn" disabled={cannotAsk} onclick={measure}>
+      {measuring
         ? t("deviceidtool.reading")
-        : t("deviceidtool.find_largest_read")}</button
-    >
+        : t("deviceidtool.find_largest_read")}
+    </button>
   </div>
   {#if limitError}
     <p class="bad" role="alert">{limitError}</p>

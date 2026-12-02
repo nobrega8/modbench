@@ -104,14 +104,15 @@
           {@const r = bench.mapResults.get(index)}
           {@const state = r && !r.error ? check(alarm, r.value) : null}
           <tr>
-            <td
-              >{reg.name}{#if reg.group}<span class="dim grp">{reg.group}</span
-                >{/if}</td
-            >
-            <td class="num mono" class:bad={state !== null}
-              >{r && !r.error ? formatValue(reg, r.value) : "—"}
-              {#if r && !r.error}<span class="dim">{reg.unit}</span>{/if}</td
-            >
+            <td>
+              {reg.name}{#if reg.group}<span class="dim grp">
+                  {reg.group}
+                </span>{/if}
+            </td>
+            <td class="num mono" class:bad={state !== null}>
+              {r && !r.error ? formatValue(reg, r.value) : "—"}
+              {#if r && !r.error}<span class="dim">{reg.unit}</span>{/if}
+            </td>
             <td>
               {#if reg.type === "bool"}
                 <Select
@@ -157,8 +158,10 @@
                 aria-label={t("alarmstool.remove_the_alarm_on", {
                   name: reg.name,
                 })}
-                onclick={() => remove(alarm)}>{t("maptable.remove")}</button
+                onclick={() => remove(alarm)}
               >
+                {t("maptable.remove")}
+              </button>
             </td>
           </tr>
         {/each}

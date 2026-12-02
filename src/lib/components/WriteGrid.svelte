@@ -55,9 +55,9 @@
     <span></span>
     {#each Array(PER_ROW) as _, i (i)}<span class="colhead">+{i}</span>{/each}
     {#each rows as row, r (r)}
-      <span class="rowhead"
-        >{String(bench.address + r * PER_ROW).padStart(5, "0")}</span
-      >
+      <span class="rowhead">
+        {String(bench.address + r * PER_ROW).padStart(5, "0")}
+      </span>
       {#each row as { i, v } (i)}
         {#if bits}
           <label

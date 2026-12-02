@@ -42,9 +42,9 @@
     <dt>{t("registerinfo.where")}</dt>
     <dd>
       {AREA_NAME[r.area]}
-      <span class="mono"
-        >{formatAddress(r.address, settings.addressFormat, r.area)}</span
-      >
+      <span class="mono">
+        {formatAddress(r.address, settings.addressFormat, r.area)}
+      </span>
     </dd>
     <dt>{t("customregisterform.type")}</dt>
     <dd class="mono">{encoding}{unit && ` → ${r.unit}`}</dd>

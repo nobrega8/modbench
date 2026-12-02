@@ -260,23 +260,26 @@
       class="btn"
       disabled={busy}
       onclick={() => importPaths([current.path])}
-      ><Icon name="plus" />{current.map.meta.model}</button
     >
+      <Icon name="plus" />{current.map.meta.model}
+    </button>
   {/if}
   <button
     class="btn"
     title={t("builder.open_hint")}
     onclick={() => api.builderOpenWindow().catch(() => {})}
-    ><Icon name="plus" />{t("builder.title")}</button
   >
+    <Icon name="plus" />{t("builder.title")}
+  </button>
   {#if bench.libraryFolder}
     <button
       class="btn icon"
       title={t("libraryview.open_the_library_folder")}
       aria-label={t("libraryview.open_the_library_folder")}
       onclick={() => api.libraryOpenFolder().catch(() => {})}
-      ><Icon name="folder" /></button
     >
+      <Icon name="folder" />
+    </button>
   {/if}
   <div class="menu-wrap" bind:this={menu}>
     <button
@@ -286,10 +289,10 @@
       aria-haspopup="menu"
       aria-expanded={menuOpen}
       onclick={() => (menuOpen = !menuOpen)}
-      >{t("libraryview.import")}
-      <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg
-      ></button
     >
+      {t("libraryview.import")}
+      <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+    </button>
     {#if menuOpen}
       <div class="menu" role="menu" in:popIn out:popOut>
         <button role="menuitem" onclick={chooseFiles}>
@@ -334,14 +337,14 @@
           class:active={current?.path === e.path}
           oncontextmenu={(ev) => contextMenu.show(ev, rowMenu(e))}
         >
-          <td
-            ><span class="vendor"
-              ><VendorIcon
+          <td>
+            <span class="vendor">
+              <VendorIcon
                 vendor={e.vendor}
                 website={e.vendor_website}
-              />{e.vendor}</span
-            ></td
-          >
+              />{e.vendor}
+            </span>
+          </td>
           <td class="st"><MapStatus status={e.status} /></td>
           <td class="st origin">
             {#if e.edited}
@@ -349,42 +352,44 @@
                 role="img"
                 aria-label={t("libraryview.edited_changed_since_it")}
                 title={t("libraryview.edited_changed_since_it")}
-                ><Icon name="edited" size={14} /></span
               >
+                <Icon name="edited" size={14} />
+              </span>
             {:else if e.origin === "imported"}
               <span
                 role="img"
                 aria-label={t("libraryview.imported_added_by_you")}
                 title={t("libraryview.imported_added_by_you")}
-                ><Icon name="imported" size={14} /></span
               >
+                <Icon name="imported" size={14} />
+              </span>
             {/if}
           </td>
           <td class="model">{e.model}</td>
           <td class="desc">
             {#if e.error}
-              <span class="bad" title={e.error}
-                >{t("libraryview.has_errors_error", { error: e.error })}</span
-              >
+              <span class="bad" title={e.error}>
+                {t("libraryview.has_errors_error", { error: e.error })}
+              </span>
             {:else}
               {e.description ?? ""}
-              {#if e.warnings}<span class="warn"
-                  >{t("libraryview.warnings_count", {
+              {#if e.warnings}<span class="warn">
+                  {t("libraryview.warnings_count", {
                     count: e.warnings,
-                  })}</span
-                >{/if}
+                  })}
+                </span>{/if}
             {/if}
           </td>
           <td class="num">{e.error ? "" : e.registers}</td>
           <td class="act">
             {#if confirm === e.path}
               <span class="ask">{t("libraryview.edits_the_library_s")}</span>
-              <button class="btn small accent" onclick={() => edit(e.path)}
-                >{t("libraryview.edit")}</button
-              >
-              <button class="btn small" onclick={() => (confirm = null)}
-                >{t("computedform.cancel")}</button
-              >
+              <button class="btn small accent" onclick={() => edit(e.path)}>
+                {t("libraryview.edit")}
+              </button>
+              <button class="btn small" onclick={() => (confirm = null)}>
+                {t("computedform.cancel")}
+              </button>
             {:else}
               <button
                 class="btn small accent"
@@ -392,24 +397,28 @@
                 title={bench.running
                   ? t("libraryview.stop_the_test_first")
                   : undefined}
-                onclick={() => use(e.path)}>{t("libraryview.use")}</button
+                onclick={() => use(e.path)}
               >
+                {t("libraryview.use")}
+              </button>
               <button
                 class="btn small icon ghost"
                 title={t("libraryview.explore")}
                 aria-label={t("libraryview.explore_model", { model: e.model })}
                 disabled={!!e.error}
                 onclick={() => (exploring = e.path)}
-                ><Icon name="explore" /></button
               >
+                <Icon name="explore" />
+              </button>
               <button
                 class="btn small icon ghost"
                 title={t("libraryview.edit")}
                 aria-label={t("libraryview.edit_model", { model: e.model })}
                 disabled={!!e.error}
                 onclick={() => editInBuilder(e.path)}
-                ><Icon name="edit" /></button
               >
+                <Icon name="edit" />
+              </button>
               <button
                 class="btn small icon ghost"
                 title={t("libraryview.duplicate")}
@@ -417,14 +426,18 @@
                   model: e.model,
                 })}
                 disabled={!!e.error}
-                onclick={() => duplicate(e)}><Icon name="duplicate" /></button
+                onclick={() => duplicate(e)}
               >
+                <Icon name="duplicate" />
+              </button>
               <button
                 class="btn small icon ghost del"
                 title={t("libraryview.delete")}
                 aria-label={t("libraryview.delete_model", { model: e.model })}
-                onclick={() => remove(e.path)}><Icon name="trash" /></button
+                onclick={() => remove(e.path)}
               >
+                <Icon name="trash" />
+              </button>
             {/if}
           </td>
         </tr>

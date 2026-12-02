@@ -156,14 +156,14 @@
     />
   </label>
   {#if mon.listening}
-    <button class="btn danger" onclick={() => mon.stop()}
-      >{t("test.stop")}</button
-    >
+    <button class="btn danger" onclick={() => mon.stop()}>
+      {t("test.stop")}
+    </button>
     <span class="live"><span class="dot"></span>{t("monitor.listening")}</span>
   {:else}
-    <button class="btn accent" onclick={() => mon.start()}
-      >{t("test.start")}</button
-    >
+    <button class="btn accent" onclick={() => mon.start()}>
+      {t("test.start")}
+    </button>
   {/if}
 </div>
 {#if mon.error}<p class="bad" role="alert">{mon.error}</p>{/if}
@@ -203,12 +203,12 @@
     {t("monitor.problems_only")}
   </label>
   <span class="spacer"></span>
-  <span class="dim"
-    >{t("monitor.counts", {
+  <span class="dim">
+    {t("monitor.counts", {
       total: counts.total,
       problems: counts.problems,
-    })}</span
-  >
+    })}
+  </span>
   <ExportCsv
     name="bus-monitor.csv"
     disabled={kept.length === 0}
@@ -256,8 +256,10 @@
             <td class="mono values">{valuesText(e)}</td>
             <td
               class:bad={e.outcome !== "ok" && e.outcome !== "broadcast"}
-              class:ok={e.outcome === "ok"}>{result(e)}</td
+              class:ok={e.outcome === "ok"}
             >
+              {result(e)}
+            </td>
             <td class="num mono dim">{e.ms ?? ""}</td>
           </tr>
         {/each}

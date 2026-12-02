@@ -54,22 +54,28 @@
         role="radio"
         aria-checked={!decimal}
         class:on={!decimal}
-        onclick={() => (decimal = false)}>{t("registergrid.hex")}</button
+        onclick={() => (decimal = false)}
       >
+        {t("registergrid.hex")}
+      </button>
       <button
         role="radio"
         aria-checked={decimal}
         class:on={decimal}
-        onclick={() => (decimal = true)}>{t("datadecodertool.decimal")}</button
+        onclick={() => (decimal = true)}
       >
+        {t("datadecodertool.decimal")}
+      </button>
     </div>
   </div>
   <button
     class="btn"
     disabled={bench.read?.data.kind !== "registers"}
     title={t("datadecodertool.use_the_registers_last")}
-    onclick={fromRead}>{t("datadecodertool.use_last_read")}</button
+    onclick={fromRead}
   >
+    {t("datadecodertool.use_last_read")}
+  </button>
 </div>
 
 {#if !words}

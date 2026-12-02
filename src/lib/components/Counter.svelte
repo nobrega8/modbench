@@ -21,9 +21,9 @@
 <div class="counter {tone}" class:hot={value > 0}>
   <span class="label">{label}</span>
   <div class="body">
-    <span class="lcd" aria-label="{label}: {value}"
-      ><DigitRoll text={digits} dim={lead} /></span
-    >
+    <span class="lcd" aria-label="{label}: {value}">
+      <DigitRoll text={digits} dim={lead} />
+    </span>
     <button
       class="reset"
       title={t("counter.reset", { label })}

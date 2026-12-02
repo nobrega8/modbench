@@ -101,8 +101,10 @@
     <button
       class="btn icon ghost"
       title={t("mapexplorer.close")}
-      onclick={() => (path = null)}><Icon name="close" size={16} /></button
+      onclick={() => (path = null)}
     >
+      <Icon name="close" size={16} />
+    </button>
   </header>
 
   <div class="body">
@@ -139,12 +141,12 @@
 
   <footer>
     <span class="spacer"></span>
-    <button class="btn" disabled={busy} onclick={copyText}
-      >{t("export.copy")}</button
-    >
-    <button class="btn accent" disabled={busy} onclick={saveAs}
-      >{t("export.save")}</button
-    >
+    <button class="btn" disabled={busy} onclick={copyText}>
+      {t("export.copy")}
+    </button>
+    <button class="btn accent" disabled={busy} onclick={saveAs}>
+      {t("export.save")}
+    </button>
   </footer>
 </dialog>
 
