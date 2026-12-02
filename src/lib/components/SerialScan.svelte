@@ -8,6 +8,7 @@
   import { serialScanCsv } from "#lib/scan-export.ts";
   import ExportCsv from "./ExportCsv.svelte";
   import IntInput from "./IntInput.svelte";
+  import ProbableDevice from "./ProbableDevice.svelte";
 
   // Most common first: they are tried in this order.
   const BAUDS = [9600, 19200, 38400, 115200, 4800, 57600, 2400, 1200];
@@ -26,6 +27,7 @@
   let address = $state(0);
   let timeout = $state(200);
   let first = $state(true);
+  let identify = $state(true);
 
   const busy = $derived(bench.scanning);
   const combos = $derived(bauds.length * parities.length * stops.length);
@@ -58,17 +60,20 @@
   }
 
   function start() {
-    bench.scanSerial({
-      baudrates: BAUDS.filter((b) => bauds.includes(b)),
-      parities,
-      stop_bits: stops,
-      from,
-      to,
-      area,
-      address,
-      timeout_ms: timeout,
-      stop_at_first: first,
-    });
+    bench.scanSerial(
+      {
+        baudrates: BAUDS.filter((b) => bauds.includes(b)),
+        parities,
+        stop_bits: stops,
+        from,
+        to,
+        area,
+        address,
+        timeout_ms: timeout,
+        stop_at_first: first,
+      },
+      identify,
+    );
   }
 </script>
 
@@ -192,6 +197,10 @@
     <input type="checkbox" bind:checked={first} disabled={busy} />
     {t("serialscan.stop_at_the_first")}
   </label>
+  <label class="check stop" title={t("scanpanel.identify_hint")}>
+    <input type="checkbox" bind:checked={identify} disabled={busy} />
+    {t("scanpanel.identify")}
+  </label>
   {#if busy}
     <button class="btn" onclick={() => bench.cancelScan()}>
       {t("test.stop")}
@@ -265,6 +274,7 @@
             })}
           </span>
           <span class="dim">{h.response}</span>
+          <ProbableDevice probable={h.probable} />
           <button
             class="btn"
             disabled={inUse(h)}

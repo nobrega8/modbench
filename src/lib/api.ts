@@ -160,10 +160,11 @@ export const api = {
   vendorIcon: (website: string) =>
     invoke<string | null>("vendor_icon", { website }),
   startupFile: () => invoke<string | null>("startup_file"),
-  scanUnits: (from: number, to: number, timeoutMs: number) =>
-    invoke<ScanHit[]>("scan_units", { from, to, timeoutMs }),
-  scanSerial: (scan: SerialScan) =>
-    invoke<SerialHit[]>("scan_serial", { scan }),
+  /** `paths`: maps to check each device found against (none: not checked). */
+  scanUnits: (from: number, to: number, timeoutMs: number, paths: string[]) =>
+    invoke<ScanHit[]>("scan_units", { from, to, timeoutMs, paths }),
+  scanSerial: (scan: SerialScan, paths: string[]) =>
+    invoke<SerialHit[]>("scan_serial", { scan, paths }),
   cancelScan: () => invoke<void>("cancel_scan"),
   scanNetwork: (scan: NetScan) => invoke<NetHit[]>("scan_network", { scan }),
   localInterfaces: () => invoke<LocalInterface[]>("local_interfaces"),

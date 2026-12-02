@@ -608,13 +608,9 @@ pub async fn export_map(
     })
 }
 
-/// Checks map files against the connected device by their identity
-/// registers, and lists the maps that fit, best first.
-#[tauri::command]
-pub async fn find_maps(
-    state: State<'_, AppState>,
-    paths: Vec<String>,
-) -> Result<crate::mapfind::MapSearch, ModbusError> {
+/// The maps of these files, as (path, map); files that cannot be read or
+/// parsed are left out.
+async fn load_maps(paths: Vec<String>) -> Vec<(String, mbmap::DeviceMap)> {
     let mut maps = Vec::new();
     for path in paths {
         if let Ok(bytes) = tokio::fs::read(&path).await
@@ -623,6 +619,17 @@ pub async fn find_maps(
             maps.push((path, map));
         }
     }
+    maps
+}
+
+/// Checks map files against the connected device by their identity
+/// registers, and lists the maps that fit, best first.
+#[tauri::command]
+pub async fn find_maps(
+    state: State<'_, AppState>,
+    paths: Vec<String>,
+) -> Result<crate::mapfind::MapSearch, ModbusError> {
+    let maps = load_maps(paths).await;
     let mut slot = state.session.lock().await;
     let session = slot.as_mut().ok_or(ModbusError::NotConnected)?;
     Ok(crate::mapfind::find_maps(session, &maps).await)
@@ -947,7 +954,9 @@ pub async fn append_text(path: String, text: String) -> Result<(), ModbusError> 
 }
 
 /// Asks every unit ID in `from..=to` whether a device answers. Each unit ID
-/// about to be asked is sent to the UI as a `scan-progress` event.
+/// about to be asked is sent to the UI as a `scan-progress` event. Each
+/// device that answers is checked against the maps of `paths` to say what it
+/// probably is (no paths: not checked).
 #[tauri::command]
 pub async fn scan_units(
     app: AppHandle,
@@ -955,7 +964,9 @@ pub async fn scan_units(
     from: u8,
     to: u8,
     timeout_ms: u64,
+    paths: Option<Vec<String>>,
 ) -> Result<Vec<modbus::ScanHit>, ModbusError> {
+    let maps = load_maps(paths.unwrap_or_default()).await;
     if from > to {
         return Err(ModbusError::Invalid(
             "the first unit ID is above the last".into(),
@@ -969,20 +980,23 @@ pub async fn scan_units(
     let session = slot.as_mut().ok_or(ModbusError::NotConnected)?;
     let wait = std::time::Duration::from_millis(timeout_ms.max(1));
     Ok(session
-        .scan_units(from, to, wait, &state.scan_cancel, |unit| {
+        .scan_units(from, to, wait, &maps, &state.scan_cancel, |unit| {
             let _ = app.emit("scan-progress", unit);
         })
         .await)
 }
 
 /// Looks for the line settings of a serial device. Progress is sent to the
-/// UI as `serial-scan-progress` events; `cancel_scan` stops it.
+/// UI as `serial-scan-progress` events; `cancel_scan` stops it. Each device
+/// that answers is checked against the maps of `paths`, as in `scan_units`.
 #[tauri::command]
 pub async fn scan_serial(
     app: AppHandle,
     state: State<'_, AppState>,
     scan: modbus::SerialScan,
+    paths: Option<Vec<String>>,
 ) -> Result<Vec<modbus::SerialHit>, ModbusError> {
+    let maps = load_maps(paths.unwrap_or_default()).await;
     state.stop_poller();
     // The port must be free: close any connection the app holds.
     if let Some(old) = state.session.lock().await.take() {
@@ -991,7 +1005,7 @@ pub async fn scan_serial(
     state
         .scan_cancel
         .store(false, std::sync::atomic::Ordering::Relaxed);
-    modbus::scan_serial(&scan, &state.scan_cancel, |p| {
+    modbus::scan_serial(&scan, &maps, &state.scan_cancel, |p| {
         let _ = app.emit("serial-scan-progress", p);
     })
     .await

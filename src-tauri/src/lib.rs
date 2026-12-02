@@ -5,6 +5,7 @@ pub mod check;
 pub mod codec;
 mod commands;
 pub mod export;
+pub mod fingerprint;
 pub mod firmware;
 pub mod gateway;
 pub mod generators;
