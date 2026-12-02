@@ -51,9 +51,9 @@
     title={t("mapexplorer.close")}
     onclick={() => win.close()}
   >
-    <svg viewBox="0 0 10 10" aria-hidden="true"
-      ><path d="M0.5 0.5l9 9M9.5 0.5l-9 9" /></svg
-    >
+    <svg viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M0.5 0.5l9 9M9.5 0.5l-9 9" />
+    </svg>
   </button>
 </div>
 

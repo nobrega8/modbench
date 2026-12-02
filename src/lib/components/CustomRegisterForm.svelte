@@ -113,13 +113,13 @@
       />
     </label>
     <label class="field">
-      <span
-        >Address{settings.addressFormat === "base1"
+      <span>
+        Address{settings.addressFormat === "base1"
           ? " (from 1)"
           : settings.addressFormat === "hex"
             ? " (hex)"
-            : ""}</span
-      >
+            : ""}
+      </span>
       <input
         class="input num"
         bind:value={address}
@@ -204,9 +204,9 @@
   </div>
   <div class="actions">
     <button class="btn accent">{t("computedform.add")}</button>
-    <button type="button" class="btn" onclick={onclose}
-      >{t("computedform.cancel")}</button
-    >
+    <button type="button" class="btn" onclick={onclose}>
+      {t("computedform.cancel")}
+    </button>
     {#if problem}<span class="bad" role="alert">{problem}</span>{/if}
   </div>
 </form>

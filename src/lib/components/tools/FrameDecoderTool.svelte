@@ -66,8 +66,10 @@
           role="radio"
           aria-checked={framing === f.id}
           class:on={framing === f.id}
-          onclick={() => (framing = f.id)}>{f.label}</button
+          onclick={() => (framing = f.id)}
         >
+          {f.label}
+        </button>
       {/each}
     </div>
   </div>
@@ -84,19 +86,19 @@
         aria-checked={direction === "request"}
         class:on={direction === "request"}
         onclick={() => (direction = "request")}
-        ><span class="from tx" aria-hidden="true"></span>{t(
-          "framedecodertool.client",
-        )}</button
       >
+        <span class="from tx" aria-hidden="true"></span>{t(
+          "framedecodertool.client",
+        )}
+      </button>
       <button
         role="radio"
         aria-checked={direction === "response"}
         class:on={direction === "response"}
         onclick={() => (direction = "response")}
-        ><span class="from rx" aria-hidden="true"></span>{t(
-          "tools.device",
-        )}</button
       >
+        <span class="from rx" aria-hidden="true"></span>{t("tools.device")}
+      </button>
     </div>
   </div>
 </div>

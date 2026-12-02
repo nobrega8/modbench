@@ -118,19 +118,21 @@
   aria-haspopup="menu"
   title={t("snapshotbar.keep_the_values_shown")}
   aria-label={t("snapshotbar.snapshot")}
-  onclick={menu}><Icon name="snapshot" /></button
+  onclick={menu}
 >
+  <Icon name="snapshot" />
+</button>
 {#if bench.snapshot && fits(bench.snapshot) && differences !== null}
   <span class="snap" role="status">
-    <span class="mono"
-      >{bench.snapshot.label || clock(bench.snapshot.taken_ms)}</span
-    >
+    <span class="mono">
+      {bench.snapshot.label || clock(bench.snapshot.taken_ms)}
+    </span>
     vs {bench.compareWith ? bench.compareWith.label : "live"} ·
-    <strong class:differ={differences > 0}
-      >{differences === 0
+    <strong class:differ={differences > 0}>
+      {differences === 0
         ? "no differences"
-        : `${differences} differ${differences === 1 ? "s" : ""}`}</strong
-    >
+        : `${differences} differ${differences === 1 ? "s" : ""}`}
+    </strong>
   </span>
   <label class="only">
     <input type="checkbox" bind:checked={bench.onlyDifferences} />

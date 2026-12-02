@@ -268,8 +268,9 @@
         onclick={back}
         title={t("onlinelibrary.back_to_all_vendors")}
         in:fade={{ duration: 160 }}
-        ><Icon name="back" size={16} />{t("onlinelibrary.vendors")}</button
       >
+        <Icon name="back" size={16} />{t("onlinelibrary.vendors")}
+      </button>
     {/if}
     <div class="heading">
       {#key vendor}
@@ -310,9 +311,9 @@
           {:else if loadError}
             <div class="note">
               <p class="bad">{loadError}</p>
-              <button class="btn" onclick={load}
-                >{t("onlinelibrary.try_again")}</button
-              >
+              <button class="btn" onclick={load}>
+                {t("onlinelibrary.try_again")}
+              </button>
             </div>
           {:else if vendor === null}
             {#each vendors as g (g.name.toLowerCase())}
@@ -325,14 +326,14 @@
                 <div class="text">
                   <span class="model">{g.name}</span>
                 </div>
-                <span class="count"
-                  >{query && g.shown !== g.total
+                <span class="count">
+                  {query && g.shown !== g.total
                     ? t("onlinelibrary.maps_shown_of_total", {
                         shown: g.shown,
                         total: g.total,
                       })
-                    : t("onlinelibrary.maps_shown", { shown: g.shown })}</span
-                >
+                    : t("onlinelibrary.maps_shown", { shown: g.shown })}
+                </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
             {:else}
@@ -365,11 +366,11 @@
                   {/if}
                 </div>
                 <span class="status"><MapStatus status={e.status} /></span>
-                <span class="count"
-                  >{t("mappicker.registers_count", {
+                <span class="count">
+                  {t("mappicker.registers_count", {
                     count: e.registers,
-                  })}</span
-                >
+                  })}
+                </span>
                 <button
                   class="btn small icon ghost info-btn"
                   class:on={infoPath === e.path}
@@ -379,27 +380,28 @@
                   })}
                   aria-expanded={infoPath === e.path}
                   onclick={(ev) => toggleInfo(e, ev.currentTarget)}
-                  ><Icon name="about" size={16} /></button
                 >
+                  <Icon name="about" size={16} />
+                </button>
                 {#if inLibrary}
                   <button
                     class="btn ghost small"
                     disabled={busy}
                     title={t("onlinelibrary.download_it_again_and")}
                     onclick={() => add(e)}
-                    >{busy
-                      ? t("onlinelibrary.downloading")
-                      : t("onlinelibrary.replace")}</button
                   >
+                    {busy
+                      ? t("onlinelibrary.downloading")
+                      : t("onlinelibrary.replace")}
+                  </button>
                 {:else}
                   <button
                     class="btn accent small"
                     disabled={busy}
                     onclick={() => add(e)}
-                    >{busy
-                      ? t("onlinelibrary.adding")
-                      : t("computedform.add")}</button
                   >
+                    {busy ? t("onlinelibrary.adding") : t("computedform.add")}
+                  </button>
                 {/if}
               </div>
             {:else}
@@ -459,10 +461,11 @@
               <li>
                 {src.title}{src.version ? `, ${src.version}` : ""}{src.date
                   ? ` (${src.date})`
-                  : ""}{#if src.url}<br /><span class="url">{src.url}</span
-                  >{/if}{#if src.accessed}<br /><span class="url"
-                    >{t("mapexplorer.accessed", { date: src.accessed })}</span
-                  >{/if}
+                  : ""}{#if src.url}<br /><span class="url">
+                    {src.url}
+                  </span>{/if}{#if src.accessed}<br /><span class="url">
+                    {t("mapexplorer.accessed", { date: src.accessed })}
+                  </span>{/if}
               </li>
             {/each}
           </ul>
@@ -481,9 +484,9 @@
 
   <footer>
     <span class="hint">{t("onlinelibrary.check_maps_against_the")}</span>
-    <button class="btn" onclick={() => (open = false)}
-      >{t("onlinelibrary.done")}</button
-    >
+    <button class="btn" onclick={() => (open = false)}>
+      {t("onlinelibrary.done")}
+    </button>
   </footer>
 </dialog>
 

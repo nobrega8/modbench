@@ -102,27 +102,29 @@
 </script>
 
 <div class="toolbar">
-  <label class="check"
-    ><input type="checkbox" bind:checked={errorsOnly} />
-    {t("logview.errors_only")}</label
-  >
+  <label class="check">
+    <input type="checkbox" bind:checked={errorsOnly} />
+    {t("logview.errors_only")}
+  </label>
   <AddressFormat />
   <span class="spacer"></span>
-  {#if saveError}<span class="bad"
-      >{t("logview.could_not_save_error", { error: saveError })}</span
-    >{/if}
-  <label class="check" title={t("logview.hide_site_hint")}
-    ><input type="checkbox" bind:checked={hideSite} />
-    {t("logview.hide_site")}</label
-  >
+  {#if saveError}<span class="bad">
+      {t("logview.could_not_save_error", { error: saveError })}
+    </span>{/if}
+  <label class="check" title={t("logview.hide_site_hint")}>
+    <input type="checkbox" bind:checked={hideSite} />
+    {t("logview.hide_site")}
+  </label>
   <button
     class="btn"
     disabled={!bench.log.length}
-    onclick={() => bench.clearLog()}>{t("logview.clear_log")}</button
+    onclick={() => bench.clearLog()}
   >
-  <button class="btn" disabled={!bench.log.length} onclick={saveLog}
-    >{t("logview.save_log")}</button
-  >
+    {t("logview.clear_log")}
+  </button>
+  <button class="btn" disabled={!bench.log.length} onclick={saveLog}>
+    {t("logview.save_log")}
+  </button>
 </div>
 
 <div
@@ -136,11 +138,11 @@
   <table>
     <thead>
       <tr>
-        <th>{t("logview.time")}</th><th>{t("logview.function")}</th><th
-          >{t("req.address")}</th
-        ><th>{t("logview.qty")}</th><th>{t("logview.duration")}</th><th
-          >{t("logview.result")}</th
-        >
+        <th>{t("logview.time")}</th><th>{t("logview.function")}</th><th>
+          {t("req.address")}
+        </th><th>{t("logview.qty")}</th><th>{t("logview.duration")}</th><th>
+          {t("logview.result")}
+        </th>
       </tr>
     </thead>
     <tbody>
@@ -156,10 +158,10 @@
             oncontextmenu={(e) => contextMenu.show(e, rowMenu(row))}
           >
             <td class="mono dim">{clock(row.time_ms)}</td>
-            <td
-              ><span class="mono">{String(row.function).padStart(2, "0")}</span>
-              {functionName(row.function)}</td
-            >
+            <td>
+              <span class="mono">{String(row.function).padStart(2, "0")}</span>
+              {functionName(row.function)}
+            </td>
             <td class="mono">{addr(row)}</td>
             <td class="mono">{row.count}</td>
             <td class="mono dim">{row.duration_ms.toFixed(1)} ms</td>
@@ -167,9 +169,9 @@
           </tr>
         {/if}
       {:else}
-        <tr
-          ><td colspan="6" class="empty">{t("logview.no_requests_yet")}</td></tr
-        >
+        <tr>
+          <td colspan="6" class="empty">{t("logview.no_requests_yet")}</td>
+        </tr>
       {/each}
     </tbody>
   </table>

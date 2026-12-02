@@ -82,14 +82,14 @@
     <span>{t("serialscan.baud_rates")}</span>
     <div class="chips">
       {#each BAUDS as b (b)}
-        <label class="chip"
-          ><input
+        <label class="chip">
+          <input
             type="checkbox"
             checked={bauds.includes(b)}
             disabled={busy}
             onchange={() => (bauds = toggle(bauds, b, BAUDS))}
-          />{b}</label
-        >
+          />{b}
+        </label>
       {/each}
     </div>
   </div>
@@ -97,8 +97,8 @@
     <span>{t("conn.parity")}</span>
     <div class="chips">
       {#each PARITIES as par (par.id)}
-        <label class="chip"
-          ><input
+        <label class="chip">
+          <input
             type="checkbox"
             checked={parities.includes(par.id)}
             disabled={busy}
@@ -108,8 +108,8 @@
                 par.id,
                 PARITIES.map((x) => x.id),
               ))}
-          />{par.label}</label
-        >
+          />{par.label}
+        </label>
       {/each}
     </div>
   </div>
@@ -117,14 +117,14 @@
     <span>{t("conn.stopBits")}</span>
     <div class="chips">
       {#each [1, 2] as s (s)}
-        <label class="chip"
-          ><input
+        <label class="chip">
+          <input
             type="checkbox"
             checked={stops.includes(s)}
             disabled={busy}
             onchange={() => (stops = toggle(stops, s, [1, 2]))}
-          />{s}</label
-        >
+          />{s}
+        </label>
       {/each}
     </div>
   </div>
@@ -193,24 +193,26 @@
       onchange={(n) => (timeout = n)}
     />
   </label>
-  <label class="check stop"
-    ><input type="checkbox" bind:checked={first} disabled={busy} />
-    {t("serialscan.stop_at_the_first")}</label
-  >
-  <label class="check stop" title={t("scanpanel.identify_hint")}
-    ><input type="checkbox" bind:checked={identify} disabled={busy} />
-    {t("scanpanel.identify")}</label
-  >
+  <label class="check stop">
+    <input type="checkbox" bind:checked={first} disabled={busy} />
+    {t("serialscan.stop_at_the_first")}
+  </label>
+  <label class="check stop" title={t("scanpanel.identify_hint")}>
+    <input type="checkbox" bind:checked={identify} disabled={busy} />
+    {t("scanpanel.identify")}
+  </label>
   {#if busy}
-    <button class="btn" onclick={() => bench.cancelScan()}
-      >{t("test.stop")}</button
-    >
+    <button class="btn" onclick={() => bench.cancelScan()}>
+      {t("test.stop")}
+    </button>
   {:else}
     <button
       class="btn accent"
       disabled={bench.running || !combos || !units || bench.serialPort === ""}
-      onclick={start}>{t("scanpanel.scan")}</button
+      onclick={start}
     >
+      {t("scanpanel.scan")}
+    </button>
   {/if}
 </div>
 
@@ -226,12 +228,12 @@
       <div style:width="{p ? (p.done / p.total) * 100 : 0}%"></div>
     </div>
     {#if p}
-      <span class="dim mono"
-        >{p.baudrate} 8{p.parity}{p.stop_bits} · {t(
+      <span class="dim mono">
+        {p.baudrate} 8{p.parity}{p.stop_bits} · {t(
           "serialscan.unit_unit_done_of",
           { unit: p.unit, done: p.done + 1, total: p.total },
-        )}</span
-      >
+        )}
+      </span>
     {/if}
   </div>
 {:else}
@@ -266,20 +268,20 @@
     <ul class="hits">
       {#each bench.serialHits as h, i (i)}
         <li>
-          <span class="mono setting"
-            >{h.baudrate} 8{h.parity}{h.stop_bits} · {t(
-              "serialscan.unit_unit",
-              { unit: h.unit },
-            )}</span
-          >
+          <span class="mono setting">
+            {h.baudrate} 8{h.parity}{h.stop_bits} · {t("serialscan.unit_unit", {
+              unit: h.unit,
+            })}
+          </span>
           <span class="dim">{h.response}</span>
           <ProbableDevice probable={h.probable} />
           <button
             class="btn"
             disabled={inUse(h)}
             onclick={() => bench.useSerial(h)}
-            >{inUse(h) ? t("serialscan.in_use") : t("libraryview.use")}</button
           >
+            {inUse(h) ? t("serialscan.in_use") : t("libraryview.use")}
+          </button>
         </li>
       {/each}
     </ul>

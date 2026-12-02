@@ -225,8 +225,10 @@
     <button
       class="btn icon ghost"
       title={t("mapexplorer.close")}
-      onclick={() => (path = null)}><Icon name="close" size={16} /></button
+      onclick={() => (path = null)}
     >
+      <Icon name="close" size={16} />
+    </button>
   </header>
 
   <div class="body">
@@ -290,32 +292,36 @@
               {#each shown.slice(0, limit) as { r, i } (i)}
                 {@const isOpen = open.has(i)}
                 <tr class:open={isOpen}>
-                  <td class="mono"
-                    ><span class="tag">{AREA_TAG[r.area]}</span>{formatAddress(
+                  <td class="mono">
+                    <span class="tag">{AREA_TAG[r.area]}</span>{formatAddress(
                       r.address,
                       settings.addressFormat,
                       r.area,
-                    )}</td
-                  >
+                    )}
+                  </td>
                   <td class="name">
                     <button
                       class="reg-name"
                       aria-expanded={isOpen}
                       onclick={() => toggle(i)}
-                      >{r.name}{#if r.group}<span class="group">{r.group}</span
-                        >{/if}{#if r.enum.length || r.enum_ref}<span
-                          class="pill">enum</span
-                        >{/if}{#if r.parts?.length}<span class="pill"
-                          >parts</span
-                        >{/if}</button
                     >
+                      {r.name}{#if r.group}<span class="group">
+                          {r.group}
+                        </span>{/if}{#if r.enum.length || r.enum_ref}<span
+                          class="pill"
+                        >
+                          enum
+                        </span>{/if}{#if r.parts?.length}<span class="pill">
+                          parts
+                        </span>{/if}
+                    </button>
                   </td>
                   <td class="mono">{typeText(r)}</td>
                   <td class="mono">{r.access}</td>
                   <td>{r.unit}</td>
-                  <td class="desc" title={r.description || undefined}
-                    >{r.description}</td
-                  >
+                  <td class="desc" title={r.description || undefined}>
+                    {r.description}
+                  </td>
                 </tr>
                 {#if isOpen}
                   <tr class="detail">
@@ -336,22 +342,22 @@
                                 p.bit !== undefined && p.bit !== null}
                               <tr>
                                 <td>{p.name}</td>
-                                <td class="mono"
-                                  >{bitField
+                                <td class="mono">
+                                  {bitField
                                     ? (p.bits ?? 1) > 1
                                       ? `bits ${p.bit}–${(p.bit ?? 0) + (p.bits ?? 1) - 1}`
                                       : `bit ${p.bit}`
                                     : p.length > 1
                                       ? `${first}–${first + p.length - 1}`
-                                      : first}</td
-                                >
-                                <td class="mono"
-                                  >{bitField
+                                      : first}
+                                </td>
+                                <td class="mono">
+                                  {bitField
                                     ? (p.enum ?? [])
                                         .map(([v, l]) => `${v}=${l}`)
                                         .join(", ")
-                                    : p.type}</td
-                                >
+                                    : p.type}
+                                </td>
                                 <td>{p.description ?? ""}</td>
                               </tr>
                             {/each}
@@ -367,10 +373,9 @@
                         <table class="data inner">
                           <tbody>
                             {#each r.enum as [value, label] (value)}
-                              <tr
-                                ><td class="mono">{value}</td><td>{label}</td
-                                ></tr
-                              >
+                              <tr>
+                                <td class="mono">{value}</td><td>{label}</td>
+                              </tr>
                             {/each}
                           </tbody>
                         </table>
@@ -379,20 +384,20 @@
                   </tr>
                 {/if}
               {:else}
-                <tr
-                  ><td colspan="6" class="note"
-                    >{t("mapexplorer.no_registers_match")}</td
-                  ></tr
-                >
+                <tr>
+                  <td colspan="6" class="note">
+                    {t("mapexplorer.no_registers_match")}
+                  </td>
+                </tr>
               {/each}
             </tbody>
           </table>
           {#if shown.length > limit}
-            <button class="btn more" onclick={() => (limit += PAGE)}
-              >{t("mapexplorer.show_more", {
+            <button class="btn more" onclick={() => (limit += PAGE)}>
+              {t("mapexplorer.show_more", {
                 count: shown.length - limit,
-              })}</button
-            >
+              })}
+            </button>
           {/if}
         {/if}
       </div>
@@ -439,22 +444,22 @@
               <li>
                 <span class="title">{src.title}</span>
                 {#if src.version || src.date}
-                  <span class="sub"
-                    >{[src.version, src.date].filter(Boolean).join(" · ")}</span
-                  >
+                  <span class="sub">
+                    {[src.version, src.date].filter(Boolean).join(" · ")}
+                  </span>
                 {/if}
                 {#if src.url}<span class="url">{src.url}</span>{/if}
                 {#if src.note}<span class="sub">{src.note}</span>{/if}
                 {#if src.accessed || src.sha256}
-                  <span class="sub"
-                    >{[
+                  <span class="sub">
+                    {[
                       src.accessed &&
                         t("mapexplorer.accessed", { date: src.accessed }),
                       src.sha256 && `SHA-256 ${src.sha256.slice(0, 12)}…`,
                     ]
                       .filter(Boolean)
-                      .join(" · ")}</span
-                  >
+                      .join(" · ")}
+                  </span>
                 {/if}
               </li>
             {/each}

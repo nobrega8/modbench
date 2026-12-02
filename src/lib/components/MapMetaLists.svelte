@@ -140,12 +140,15 @@
       <button
         class="btn ghost small"
         aria-label={t("maptable.remove")}
-        onclick={() => removeSource(i)}>×</button
+        onclick={() => removeSource(i)}
       >
+        ×
+      </button>
     </div>
   {/each}
-  <button class="btn ghost small" onclick={addSource}>{t("builder.add")}</button
-  >
+  <button class="btn ghost small" onclick={addSource}>
+    {t("builder.add")}
+  </button>
 
   <h4>{t("builder.enums")}</h4>
   {#each meta.enums as e, i (i)}
@@ -169,8 +172,10 @@
       <button
         class="btn ghost small"
         aria-label={t("maptable.remove")}
-        onclick={() => removeEnum(i)}>×</button
+        onclick={() => removeEnum(i)}
       >
+        ×
+      </button>
     </div>
   {/each}
   <button class="btn ghost small" onclick={addEnum}>{t("builder.add")}</button>
@@ -200,15 +205,19 @@
       <button
         class="btn ghost small"
         aria-label={t("maptable.remove")}
-        onclick={() => removeSentinel(i)}>×</button
+        onclick={() => removeSentinel(i)}
       >
+        ×
+      </button>
     </div>
   {/each}
   <button
     class="btn ghost small"
     disabled={meta.sentinels.length >= TYPES.length}
-    onclick={addSentinel}>{t("builder.add")}</button
+    onclick={addSentinel}
   >
+    {t("builder.add")}
+  </button>
 
   <h4>{t("builder.extra_keys")}</h4>
   {#each meta.extra as x, i (i)}
@@ -229,8 +238,10 @@
       <button
         class="btn ghost small"
         aria-label={t("maptable.remove")}
-        onclick={() => removeExtra(i)}>×</button
+        onclick={() => removeExtra(i)}
       >
+        ×
+      </button>
     </div>
   {/each}
   <button class="btn ghost small" onclick={addExtra}>{t("builder.add")}</button>

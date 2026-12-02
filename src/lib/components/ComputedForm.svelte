@@ -48,11 +48,11 @@
 >
   <div class="head">
     <strong>{t("computedform.add_a_computed_value")}</strong>
-    <span class="dim"
-      >{t("computedform.worked_out_every_cycle", {
+    <span class="dim">
+      {t("computedform.worked_out_every_cycle", {
         sample: sample.length ? ` (${sample.join(", ")})` : "",
-      })}</span
-    >
+      })}
+    </span>
   </div>
   <div class="fields">
     <label class="field">
@@ -73,9 +73,9 @@
       />
     </label>
     <button class="btn accent" type="submit">{t("computedform.add")}</button>
-    <button class="btn" type="button" onclick={onclose}
-      >{t("computedform.cancel")}</button
-    >
+    <button class="btn" type="button" onclick={onclose}>
+      {t("computedform.cancel")}
+    </button>
   </div>
   {#if problem && (tried || formula.trim())}
     <p class="bad" role="alert">{problem}</p>

@@ -20,16 +20,16 @@
 </script>
 
 {#if best}
-  <span class="probable" title={why}
-    >{t("scanpanel.probable", { device: `${best.vendor} ${best.model}` })}</span
-  >
-  <button class="btn" onclick={() => bench.openMap(best.path)}
-    >{t("scanpanel.open_map")}</button
-  >
+  <span class="probable" title={why}>
+    {t("scanpanel.probable", { device: `${best.vendor} ${best.model}` })}
+  </span>
+  <button class="btn" onclick={() => bench.openMap(best.path)}>
+    {t("scanpanel.open_map")}
+  </button>
 {:else if probable?.identity}
-  <span class="dim" title={why}
-    >{t("scanpanel.reports", { identity: probable.identity })}</span
-  >
+  <span class="dim" title={why}>
+    {t("scanpanel.reports", { identity: probable.identity })}
+  </span>
 {/if}
 
 <style>

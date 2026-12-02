@@ -45,31 +45,34 @@
           aria-selected={!serial}
           class:on={!serial}
           disabled={busy}
-          onclick={() => (mode = "units")}>{t("scanpanel.unit_ids")}</button
+          onclick={() => (mode = "units")}
         >
+          {t("scanpanel.unit_ids")}
+        </button>
         <button
           role="tab"
           aria-selected={serial}
           class:on={serial}
           disabled={busy}
           onclick={() => (mode = "serial")}
-          >{t("scanpanel.serial_settings")}</button
         >
+          {t("scanpanel.serial_settings")}
+        </button>
       </div>
     {:else}
       <strong>{t("scanpanel.find_unit_ids")}</strong>
     {/if}
-    <span class="dim"
-      >{serial
+    <span class="dim">
+      {serial
         ? t("scanpanel.tries_each_baud_rate", {
             port: bench.serialPort || t("scanpanel.the_serial_port"),
           })
         : t("scanpanel.asks_each_unit_id")}
-      {t("scanpanel.reads_only_nothing_is")}</span
-    >
-    <button class="btn" onclick={onclose} disabled={busy}
-      >{t("mapexplorer.close")}</button
-    >
+      {t("scanpanel.reads_only_nothing_is")}
+    </span>
+    <button class="btn" onclick={onclose} disabled={busy}>
+      {t("mapexplorer.close")}
+    </button>
   </div>
 
   {#if serial}
@@ -112,24 +115,25 @@
           onchange={(n) => (timeout = n)}
         />
       </label>
-      <label class="check stop" title={t("scanpanel.identify_hint")}
-        ><input type="checkbox" bind:checked={identify} disabled={busy} />
-        {t("scanpanel.identify")}</label
-      >
+      <label class="check stop" title={t("scanpanel.identify_hint")}>
+        <input type="checkbox" bind:checked={identify} disabled={busy} />
+        {t("scanpanel.identify")}
+      </label>
       {#if busy}
-        <button class="btn" onclick={() => bench.cancelScan()}
-          >{t("test.stop")}</button
-        >
-        <span class="dim mono"
-          >{t("scanpanel.unit_unit", { unit: bench.scanUnit ?? "" })}</span
-        >
+        <button class="btn" onclick={() => bench.cancelScan()}>
+          {t("test.stop")}
+        </button>
+        <span class="dim mono">
+          {t("scanpanel.unit_unit", { unit: bench.scanUnit ?? "" })}
+        </span>
       {:else}
         <button
           class="btn accent"
           disabled={bench.running || from > to}
           onclick={() => bench.scan(from, to, timeout, identify)}
-          >{t("scanpanel.scan")}</button
         >
+          {t("scanpanel.scan")}
+        </button>
       {/if}
     </div>
 
@@ -167,19 +171,20 @@
         <ul class="hits">
           {#each bench.scanHits as hit (hit.unit)}
             <li>
-              <span class="mono unit"
-                >{t("mapexplorer.unit_unit", { unit: hit.unit })}</span
-              >
+              <span class="mono unit">
+                {t("mapexplorer.unit_unit", { unit: hit.unit })}
+              </span>
               <span class="dim">{hit.response}</span>
               <ProbableDevice probable={hit.probable} />
               <button
                 class="btn"
                 disabled={bench.unitId === hit.unit}
                 onclick={() => use(hit.unit)}
-                >{bench.unitId === hit.unit
-                  ? t("serialscan.in_use")
-                  : t("libraryview.use")}</button
               >
+                {bench.unitId === hit.unit
+                  ? t("serialscan.in_use")
+                  : t("libraryview.use")}
+              </button>
             </li>
           {/each}
         </ul>

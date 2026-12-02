@@ -35,8 +35,10 @@
   class="btn"
   {disabled}
   title={t("exportcsv.save_the_results_shown")}
-  onclick={exportCsv}>{t("exportcsv.export_csv")}</button
+  onclick={exportCsv}
 >
+  {t("exportcsv.export_csv")}
+</button>
 {#if error}
   <span class="bad" role="alert">{error}</span>
 {:else if saved}

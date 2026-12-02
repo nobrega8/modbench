@@ -192,6 +192,6 @@
   }
 </script>
 
-<button class="btn" {disabled} aria-haspopup="menu" onclick={menu}
-  >{t("chartexport.export_image")}</button
->
+<button class="btn" {disabled} aria-haspopup="menu" onclick={menu}>
+  {t("chartexport.export_image")}
+</button>

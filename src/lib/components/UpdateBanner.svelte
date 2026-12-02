@@ -40,48 +40,52 @@
 
 {#if update && !dismissed}
   <div class="banner" role="status">
-    <strong
-      >{t("updatebanner.modbench_version_is_available", {
+    <strong>
+      {t("updatebanner.modbench_version_is_available", {
         version: update.version,
-      })}</strong
-    >
+      })}
+    </strong>
     {#if updates.upgrade}
-      <span
-        >{t("updatebanner.update_with")}
-        <span class="mono">{updates.upgrade}</span></span
-      >
+      <span>
+        {t("updatebanner.update_with")}
+        <span class="mono">{updates.upgrade}</span>
+      </span>
     {:else if failure}
-      <span class="bad"
-        >{t("updatebanner.the_update_failed_error", { error: failure })}</span
-      >
+      <span class="bad">
+        {t("updatebanner.the_update_failed_error", { error: failure })}
+      </span>
     {:else if downloading}
-      <span
-        >{t("onlinelibrary.downloading")}{progress === null
+      <span>
+        {t("onlinelibrary.downloading")}{progress === null
           ? ""
-          : ` ${progress}%`}</span
-      >
+          : ` ${progress}%`}
+      </span>
     {:else if update.body}
-      <span class="notes" title={changes(update.body).join("\n")}
-        >{summary(update.body)}</span
-      >
+      <span class="notes" title={changes(update.body).join("\n")}>
+        {summary(update.body)}
+      </span>
     {/if}
     <span class="spacer"></span>
     {#if updates.upgrade}
-      <button class="btn" onclick={() => (dismissed = true)}
-        >{t("action.dismiss")}</button
-      >
+      <button class="btn" onclick={() => (dismissed = true)}>
+        {t("action.dismiss")}
+      </button>
     {:else}
       <button
         class="btn accent"
         disabled={downloading}
         aria-busy={downloading}
-        onclick={install}>{t("updatebanner.install_and_restart")}</button
+        onclick={install}
       >
+        {t("updatebanner.install_and_restart")}
+      </button>
       <button
         class="btn"
         disabled={downloading}
-        onclick={() => (dismissed = true)}>{t("updatebanner.later")}</button
+        onclick={() => (dismissed = true)}
       >
+        {t("updatebanner.later")}
+      </button>
     {/if}
   </div>
 {/if}

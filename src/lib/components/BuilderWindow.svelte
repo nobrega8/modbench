@@ -31,11 +31,11 @@
 
 <div class="app">
   <header class="topbar" class:mac data-tauri-drag-region>
-    <span class="brand" data-tauri-drag-region
-      ><img src="/favicon.png" alt="" width="20" height="20" />{t(
+    <span class="brand" data-tauri-drag-region>
+      <img src="/favicon.png" alt="" width="20" height="20" />{t(
         "builder.title",
-      )}</span
-    >
+      )}
+    </span>
     <div class="drag" data-tauri-drag-region></div>
     {#if !mac}<WindowControls />{/if}
   </header>

@@ -240,17 +240,17 @@
   >
     <VendorIcon vendor={it.vendor} website={it.website} size={22} />
     <span class="txt">
-      <span class="model-row"
-        ><span class="model">{it.model}</span><MapStatus
+      <span class="model-row">
+        <span class="model">{it.model}</span><MapStatus
           status={it.status}
           size={14}
-        /></span
-      >
+        />
+      </span>
       <span class="sub">
         {#if it.error}
-          <span class="bad"
-            >{t("libraryview.has_errors_error", { error: it.error })}</span
-          >
+          <span class="bad">
+            {t("libraryview.has_errors_error", { error: it.error })}
+          </span>
         {:else}
           {[
             showVendor ? it.vendor : it.description,
@@ -264,13 +264,13 @@
       </span>
     </span>
     {#if it.current}<span class="tag">{t("mappicker.current")}</span>{/if}
-    {#if it.last && !it.current}<span class="tag soft"
-        >{t("mappicker.last_used")}</span
-      >{/if}
-    {#if !it.error}<span class="count"
-        >{it.registers}
-        <span class="unit">{t("mappicker.registers")}</span></span
-      >{/if}
+    {#if it.last && !it.current}<span class="tag soft">
+        {t("mappicker.last_used")}
+      </span>{/if}
+    {#if !it.error}<span class="count">
+        {it.registers}
+        <span class="unit">{t("mappicker.registers")}</span>
+      </span>{/if}
   </button>
 {/snippet}
 
@@ -291,20 +291,20 @@
         size={24}
       />
       <span class="txt">
-        <span class="model-row"
-          ><span class="model">{current.map.meta.model}</span><MapStatus
+        <span class="model-row">
+          <span class="model">{current.map.meta.model}</span><MapStatus
             status={current.map.meta.extra.find(([k]) => k === "x_status")?.[1]}
             size={14}
-          /></span
-        >
-        <span class="sub"
-          >{current.map.meta.vendor} · {t("mappicker.registers_count", {
+          />
+        </span>
+        <span class="sub">
+          {current.map.meta.vendor} · {t("mappicker.registers_count", {
             count: current.map.registers.length,
           })}{#if current.warnings.length}
             · {t("libraryview.warnings_count", {
               count: current.warnings.length,
-            })}{/if}</span
-        >
+            })}{/if}
+        </span>
       </span>
     {:else}
       <span class="txt">
@@ -312,9 +312,9 @@
         <span class="sub">{t("mappicker.from_your_library_a")}</span>
       </span>
     {/if}
-    <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"
-      ><path d="M1 1l4 4 4-4" /></svg
-    >
+    <svg class="chev" viewBox="0 0 10 6" aria-hidden="true">
+      <path d="M1 1l4 4 4-4" />
+    </svg>
   </button>
 
   {#if failure}
@@ -374,12 +374,12 @@
       </div>
 
       <div class="foot">
-        <button type="button" class="btn" onclick={chooseFile}
-          >{t("mappicker.open_file")}</button
-        >
-        <button type="button" class="btn ghost" onclick={browseOnline}
-          >{t("mappicker.online_library")}</button
-        >
+        <button type="button" class="btn" onclick={chooseFile}>
+          {t("mappicker.open_file")}
+        </button>
+        <button type="button" class="btn ghost" onclick={browseOnline}>
+          {t("mappicker.online_library")}
+        </button>
       </div>
     </div>
   {/if}

@@ -230,14 +230,18 @@
       role="tab"
       aria-selected={mode === "function"}
       class:on={mode === "function"}
-      onclick={() => (mode = "function")}>{t("logview.function")}</button
+      onclick={() => (mode = "function")}
     >
+      {t("logview.function")}
+    </button>
     <button
       role="tab"
       aria-selected={mode === "raw"}
       class:on={mode === "raw"}
-      onclick={() => (mode = "raw")}>{t("sendrequesttool.raw_bytes")}</button
+      onclick={() => (mode = "raw")}
     >
+      {t("sendrequesttool.raw_bytes")}
+    </button>
   </div>
   {#if mode === "function"}
     <label class="field">
@@ -303,9 +307,9 @@
           />
         </label>
       {/each}
-      {#if !spec.fields.length}<span class="dim"
-          >{t("sendrequesttool.no_parameters")}</span
-        >{/if}
+      {#if !spec.fields.length}<span class="dim">
+          {t("sendrequesttool.no_parameters")}
+        </span>{/if}
     {/if}
   </div>
 {:else}
@@ -335,30 +339,31 @@
 
 <div class="row">
   {#if typeof built === "string"}
-    <span class:bad={mode !== "raw" || rawHex.trim() !== ""} class="dim"
-      >{built}</span
-    >
+    <span class:bad={mode !== "raw" || rawHex.trim() !== ""} class="dim">
+      {built}
+    </span>
   {:else}
-    <span class="mono preview"
-      >{mode === "raw"
+    <span class="mono preview">
+      {mode === "raw"
         ? hexBytes(built.data)
-        : `PDU ${hexBytes([built.fc, ...built.data])}`}</span
-    >
+        : `PDU ${hexBytes([built.fc, ...built.data])}`}
+    </span>
     {#if writes(built, mode === "raw", broadcast && mode !== "raw")}
       <span class="tag">{t("sendrequesttool.may_write")}</span>
     {/if}
   {/if}
   <span class="spacer"></span>
-  <button class="btn" disabled={typeof built === "string"} onclick={saveToList}
-    >{t("sendrequesttool.add_to_list")}</button
-  >
+  <button class="btn" disabled={typeof built === "string"} onclick={saveToList}>
+    {t("sendrequesttool.add_to_list")}
+  </button>
   <button
     class="btn accent"
     disabled={busy || bench.running || typeof built === "string"}
     title={bench.running ? t("addressscantool.stop_the_test_on") : undefined}
     onclick={sendNow}
-    >{busy ? t("sendrequesttool.sending") : t("sendrequesttool.send")}</button
   >
+    {busy ? t("sendrequesttool.sending") : t("sendrequesttool.send")}
+  </button>
 </div>
 
 {#if error}<p class="bad" role="alert">{error}</p>{/if}
@@ -403,21 +408,25 @@
       <button
         class="btn small"
         disabled={busy || looping || bench.running}
-        onclick={sendAll}>{t("sendrequesttool.send_all")}</button
+        onclick={sendAll}
       >
+        {t("sendrequesttool.send_all")}
+      </button>
       {#if looping}
-        <button class="btn small" onclick={() => (looping = false)}
-          >{t("test.stop")}</button
-        >
+        <button class="btn small" onclick={() => (looping = false)}>
+          {t("test.stop")}
+        </button>
       {:else}
         <button
           class="btn small"
           disabled={busy || bench.running}
-          onclick={loop}>{t("sendrequesttool.loop")}</button
+          onclick={loop}
         >
+          {t("sendrequesttool.loop")}
+        </button>
       {/if}
-      <label class="inline"
-        >{t("req.every")}
+      <label class="inline">
+        {t("req.every")}
         <IntInput
           value={loopMs}
           min={50}
@@ -425,30 +434,33 @@
           width="80px"
           label={t("sendrequesttool.loop_interval")}
           onchange={(n) => (loopMs = n)}
-        /> ms</label
-      >
+        /> ms
+      </label>
     </div>
     <ul>
       {#each list as s, i (i)}
         <li>
           <span class="mono">{s.name}</span>
-          {#if s.broadcast}<span class="tag"
-              >{t("sendrequesttool.broadcast")}</span
-            >{/if}
+          {#if s.broadcast}<span class="tag">
+              {t("sendrequesttool.broadcast")}
+            </span>{/if}
           <span class="spacer"></span>
           <button
             class="btn small"
             disabled={busy || bench.running}
             onclick={() => send({ fc: s.fc, data: s.data }, s.raw, s.broadcast)}
-            >{t("sendrequesttool.send")}</button
           >
+            {t("sendrequesttool.send")}
+          </button>
           <button
             class="btn small ghost"
             onclick={() => {
               list = list.filter((_, k) => k !== i);
               persist();
-            }}>{t("maptable.remove")}</button
+            }}
           >
+            {t("maptable.remove")}
+          </button>
         </li>
       {/each}
     </ul>

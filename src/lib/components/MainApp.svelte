@@ -133,17 +133,18 @@
 <div class="app">
   <!-- The title bar: drag to move, double-click to maximize -->
   <header class="topbar" class:mac data-tauri-drag-region>
-    <span class="brand" data-tauri-drag-region
-      ><img src="/favicon.png" alt="" width="20" height="20" />Modbench</span
-    >
+    <span class="brand" data-tauri-drag-region>
+      <img src="/favicon.png" alt="" width="20" height="20" />Modbench
+    </span>
     <nav aria-label={t("nav.pages")} use:slidePill>
       {#each pages as p (p.id)}
         <button
           class:on={bench.page === p.id}
           aria-current={bench.page === p.id ? "page" : undefined}
           onclick={() => (bench.page = p.id)}
-          ><Icon name={p.id} />{t(p.label)}</button
         >
+          <Icon name={p.id} />{t(p.label)}
+        </button>
       {/each}
     </nav>
     <div class="drag" data-tauri-drag-region></div>
@@ -152,10 +153,11 @@
       class:mac
       title={t("command.open")}
       onclick={() => (commandOpen = true)}
-      ><Icon name="addresses" size={14} />{t("command.search")}<kbd
-        >{mac ? "⌘K" : "Ctrl K"}</kbd
-      ></button
     >
+      <Icon name="addresses" size={14} />{t("command.search")}<kbd>
+        {mac ? "⌘K" : "Ctrl K"}
+      </kbd>
+    </button>
     {#if !mac}<WindowControls />{/if}
   </header>
   <UpdateBanner />
@@ -174,13 +176,13 @@
       {#if bench.mapError}
         <section class="map-error" role="alert">
           <header>
-            <strong
-              >{t("map.error", { file: fileName(bench.mapError.path) })}</strong
-            >
+            <strong>
+              {t("map.error", { file: fileName(bench.mapError.path) })}
+            </strong>
             {t("map.error.fix")}
-            <button class="btn" onclick={() => (bench.mapError = null)}
-              >{t("action.dismiss")}</button
-            >
+            <button class="btn" onclick={() => (bench.mapError = null)}>
+              {t("action.dismiss")}
+            </button>
           </header>
           <ul>
             {#each bench.mapError.diagnostics as d, i (i)}

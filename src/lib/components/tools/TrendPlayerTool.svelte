@@ -169,14 +169,14 @@
 </header>
 
 <div class="row">
-  <button class="btn accent" onclick={load}
-    >{t("trendplayertool.open_recording")}</button
-  >
+  <button class="btn accent" onclick={load}>
+    {t("trendplayertool.open_recording")}
+  </button>
   {#if recording}
-    <span class="dim"
-      >{fileName} · {t("trendplayertool.rows_count", { count: recording.rows })} ·
-      {duration(recording.end - recording.start)}</span
-    >
+    <span class="dim">
+      {fileName} · {t("trendplayertool.rows_count", { count: recording.rows })} ·
+      {duration(recording.end - recording.start)}
+    </span>
   {/if}
 </div>
 
@@ -203,9 +203,9 @@
 
   <div class="transport">
     {#if playing}
-      <button class="btn" onclick={() => (playing = false)}
-        >{t("trendplayertool.pause")}</button
-      >
+      <button class="btn" onclick={() => (playing = false)}>
+        {t("trendplayertool.pause")}
+      </button>
     {:else}
       <button class="btn" onclick={play}>{t("trendplayertool.play")}</button>
     {/if}
@@ -235,15 +235,19 @@
       title={`${t("chartview.zoom_reset")} (${t("chartview.zoom_help")})`}
       aria-label={t("chartview.zoom_reset")}
       disabled={!zoom}
-      onclick={() => (zoom = null)}><Icon name="zoomreset" /></button
+      onclick={() => (zoom = null)}
     >
+      <Icon name="zoomreset" />
+    </button>
     <button
       class="btn icon"
       title={t("chartview.zoom_markers")}
       aria-label={t("chartview.zoom_markers")}
       disabled={markers.a === null || markers.b === null || !bounds}
-      onclick={zoomToMarkers}><Icon name="zoomin" /></button
+      onclick={zoomToMarkers}
     >
+      <Icon name="zoomin" />
+    </button>
     <ChartExport
       {charts}
       {groups}

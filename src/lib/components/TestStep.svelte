@@ -75,14 +75,16 @@
         class="face"
         class:shown={!bench.running}
         aria-hidden={bench.running}
-        ><Icon name="play" size={14} />{t("test.start")}</span
       >
+        <Icon name="play" size={14} />{t("test.start")}
+      </span>
       <span
         class="face"
         class:shown={bench.running}
         aria-hidden={!bench.running}
-        ><Icon name="stop" size={14} />{t("test.stop")}</span
       >
+        <Icon name="stop" size={14} />{t("test.stop")}
+      </span>
     </button>
 
     <div class="counters">
@@ -118,37 +120,40 @@
         <button
           class="ro"
           title={t("test.readOnly.hint")}
-          onclick={() => (bench.page = "settings")}>{t("test.readOnly")}</button
+          onclick={() => (bench.page = "settings")}
         >
+          {t("test.readOnly")}
+        </button>
       {/if}
       {#if bench.running && bench.link}
-        <span class="live warn"
-          ><span class="dot"></span>{t("test.reconnecting", { where })}</span
-        >
+        <span class="live warn">
+          <span class="dot"></span>{t("test.reconnecting", { where })}
+        </span>
         <span
           class="sub"
           title={[bench.link.cause, bench.link.error]
             .filter(Boolean)
             .join("\n") || undefined}
-          >{t("test.lost", {
+        >
+          {t("test.lost", {
             cause: bench.link.cause ? ` (${bench.link.cause})` : "",
             attempt: bench.link.attempt,
             seconds: (bench.link.retry_ms / 1000).toFixed(1),
           })}{bench.link.error
             ? t("test.lastError", { error: bench.link.error })
-            : ""}</span
-        >
+            : ""}
+        </span>
       {:else if bench.running}
-        <span class="live"
-          ><span class="dot"></span>{t("test.running", { where })}</span
-        >
+        <span class="live">
+          <span class="dot"></span>{t("test.running", { where })}
+        </span>
         {#if bench.source === "map" && bench.lastCycle}
-          <span class="sub"
-            >{t("test.cycle", {
+          <span class="sub">
+            {t("test.cycle", {
               requests: bench.lastCycle.requests,
               ms: bench.lastCycle.duration_ms.toFixed(0),
-            })}</span
-          >
+            })}
+          </span>
         {/if}
       {:else if blocked}
         <span class="sub">{blocked}</span>
@@ -168,8 +173,9 @@
         aria-selected={bench.tab === tab.id}
         class:on={bench.tab === tab.id}
         onclick={() => (bench.tab = tab.id)}
-        ><Icon name={TAB_ICON[tab.id]} size={14} />{tab.label}</button
       >
+        <Icon name={TAB_ICON[tab.id]} size={14} />{tab.label}
+      </button>
     {/each}
   </div>
 
@@ -198,8 +204,9 @@
               <button
                 class="btn small"
                 onclick={() => (bench.page = "settings")}
-                >{t("test.settings")}</button
               >
+                {t("test.settings")}
+              </button>
             </p>
           {/if}
           {#if bench.source === "map" && bench.map}

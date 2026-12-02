@@ -165,9 +165,9 @@
   <table class="data regs">
     <thead>
       <tr>
-        <th></th><th>{t("req.address")}</th><th>{t("req.register")}</th><th
-          >{t("customregisterform.type")}</th
-        ><th class="num">{t("maptable.value")}</th><th></th>
+        <th></th><th>{t("req.address")}</th><th>{t("req.register")}</th><th>
+          {t("customregisterform.type")}
+        </th><th class="num">{t("maptable.value")}</th><th></th>
       </tr>
     </thead>
     <tbody>
@@ -179,9 +179,9 @@
           oncontextmenu={(e) => openMenu(e, i)}
         >
           <td class="tag mono">{AREA_TAG[r.area]}</td>
-          <td class="mono"
-            >{formatAddress(r.address, settings.addressFormat, r.area)}</td
-          >
+          <td class="mono">
+            {formatAddress(r.address, settings.addressFormat, r.area)}
+          </td>
           <td>
             <span class="name">{r.name}</span>
             {#if r.group}<span class="dim">{r.group}</span>{/if}
@@ -207,10 +207,13 @@
                 disabled={r.type === "string"}
                 title={valueTitle(r, v)}
                 onclick={() => click(i)}
-                >{formatValue(r, v)}{#if r.unit && typeof v === "number"}<span
-                    class="unit">{r.unit}</span
-                  >{/if}</button
               >
+                {formatValue(r, v)}{#if r.unit && typeof v === "number"}<span
+                    class="unit"
+                  >
+                    {r.unit}
+                  </span>{/if}
+              </button>
             {/if}
           </td>
           <td class="act">
@@ -218,16 +221,18 @@
               class="btn ghost small"
               title={t("simregisters.details_and_generator")}
               aria-label={t("simregisters.details_of_name", { name: r.name })}
-              onclick={(e) => openMenu(e, i)}><Icon name="more" /></button
+              onclick={(e) => openMenu(e, i)}
             >
+              <Icon name="more" />
+            </button>
           </td>
         </tr>
       {:else}
-        <tr
-          ><td colspan="6" class="empty"
-            >{t("simregisters.no_register_matches")}</td
-          ></tr
-        >
+        <tr>
+          <td colspan="6" class="empty">
+            {t("simregisters.no_register_matches")}
+          </td>
+        </tr>
       {/each}
     </tbody>
   </table>
@@ -251,10 +256,11 @@
           class="btn accent small"
           role="menuitem"
           onclick={() => generate(menu!.i)}
-          >{gen === undefined
-            ? t("simregisters.add_generator")
-            : t("simregisters.edit_generator")}</button
         >
+          {gen === undefined
+            ? t("simregisters.add_generator")
+            : t("simregisters.edit_generator")}
+        </button>
       {/if}
       {#if r.type !== "string" && values[menu.i] !== null}
         <button
@@ -264,8 +270,10 @@
             const i = menu!.i;
             menu = null;
             click(i);
-          }}>{t("simregisters.set_value")}</button
+          }}
         >
+          {t("simregisters.set_value")}
+        </button>
       {/if}
     </div>
   </div>

@@ -181,31 +181,34 @@
 
 <div class="builder">
   <div class="toolbar">
-    <button class="btn" onclick={() => builder.startNew()}
-      ><Icon name="plus" />{t("builder.new")}</button
-    >
-    <button class="btn" onclick={() => builder.openFile()}
-      ><Icon name="folder" />{t("builder.open_file")}</button
-    >
-    <button class="btn" onclick={() => (importing = true)}
-      ><Icon name="imported" />{t("builder.import_table")}</button
-    >
-    <button class="btn accent" onclick={() => builder.save()}
-      >{t("builder.save_here")}</button
-    >
-    <button class="btn" onclick={() => builder.saveAs()}
-      >{t("builder.save")}</button
-    >
+    <button class="btn" onclick={() => builder.startNew()}>
+      <Icon name="plus" />{t("builder.new")}
+    </button>
+    <button class="btn" onclick={() => builder.openFile()}>
+      <Icon name="folder" />{t("builder.open_file")}
+    </button>
+    <button class="btn" onclick={() => (importing = true)}>
+      <Icon name="imported" />{t("builder.import_table")}
+    </button>
+    <button class="btn accent" onclick={() => builder.save()}>
+      {t("builder.save_here")}
+    </button>
+    <button class="btn" onclick={() => builder.saveAs()}>
+      {t("builder.save")}
+    </button>
     <span class="state" aria-live="polite">
-      {#if builder.checking}<span class="dim">{t("builder.checking")}</span
-        >{:else if builder.errors + builder.warnings === 0}<span class="ok"
-          >{t("builder.no_problems")}</span
-        >{:else}<span class:bad={builder.errors > 0}
-          >{t("builder.n_problems", {
+      {#if builder.checking}<span class="dim">
+          {t("builder.checking")}
+        </span>{:else if builder.errors + builder.warnings === 0}<span
+          class="ok"
+        >
+          {t("builder.no_problems")}
+        </span>{:else}<span class:bad={builder.errors > 0}>
+          {t("builder.n_problems", {
             errors: builder.errors,
             warnings: builder.warnings,
-          })}</span
-        >{/if}
+          })}
+        </span>{/if}
       {#if builder.dirty}<span class="dim"> · {t("builder.unsaved")}</span>{/if}
     </span>
   </div>
@@ -220,12 +223,12 @@
   {#if builder.changes}
     {@const c = builder.changes}
     <details class="card">
-      <summary
-        >{t("builder.changes")}
-        <span class="dim"
-          >{c.changed.length + c.added.length + c.removed.length}</span
-        ></summary
-      >
+      <summary>
+        {t("builder.changes")}
+        <span class="dim">
+          {c.changed.length + c.added.length + c.removed.length}
+        </span>
+      </summary>
       {#if c.changed.length + c.added.length + c.removed.length === 0}
         <p class="dim">{t("builder.no_changes")}</p>
       {:else}
@@ -362,9 +365,9 @@
             builder.touch();
           }}
         >
-          {#each PARITIES as p (p.value)}<option value={p.value}
-              >{p.label}</option
-            >{/each}
+          {#each PARITIES as p (p.value)}<option value={p.value}>
+              {p.label}
+            </option>{/each}
         </select>
       </label>
       <label class="field">
@@ -560,9 +563,9 @@
   <div class="regs-head">
     <strong>{t("builder.registers")}</strong>
     <span class="dim">{builder.registers.length}</span>
-    <button class="btn" onclick={addRegister}
-      ><Icon name="plus" />{t("builder.add_register")}</button
-    >
+    <button class="btn" onclick={addRegister}>
+      <Icon name="plus" />{t("builder.add_register")}
+    </button>
   </div>
 
   <div
@@ -582,18 +585,18 @@
           <th class="num">{t("customregisterform.scale")}</th>
           <th class="unit">{t("computedform.unit")}</th>
           <th class="acc">{t("customregisterform.access")}</th>
-          <th class="labels" title={t("builder.labels_hint")}
-            >{t("builder.labels")}</th
-          >
+          <th class="labels" title={t("builder.labels_hint")}>
+            {t("builder.labels")}
+          </th>
           <th class="desc">{t("libraryview.description")}</th>
           <th class="act"></th>
         </tr>
       </thead>
       <tbody>
         {#if win.before}
-          <tr class="spacer" aria-hidden="true" style:height="{win.before}px"
-            ><td colspan="11"></td></tr
-          >
+          <tr class="spacer" aria-hidden="true" style:height="{win.before}px">
+            <td colspan="11"></td>
+          </tr>
         {/if}
         {#each visible as reg, i (reg)}
           {@const index = win.start + i}
@@ -605,45 +608,45 @@
             class:focus={builder.focus === index}
             class:bad={problems.some((p) => p.severity === "error")}
           >
-            <td class="name"
-              ><input
+            <td class="name">
+              <input
                 class="input"
                 aria-label={t("computedform.name")}
                 bind:value={reg.name}
                 oninput={() => builder.touch()}
                 spellcheck="false"
-              /></td
-            >
-            <td class="grp"
-              ><input
+              />
+            </td>
+            <td class="grp">
+              <input
                 class="input"
                 aria-label={t("maptable.group")}
                 bind:value={reg.group}
                 oninput={() => builder.touch()}
-              /></td
-            >
-            <td class="area"
-              ><select
+              />
+            </td>
+            <td class="area">
+              <select
                 class="input"
                 aria-label={t("customregisterform.area")}
                 value={reg.area}
                 onchange={(e) => setArea(index, e.currentTarget.value as Area)}
               >
-                {#each AREAS as a (a.value)}<option value={a.value}
-                    >{a.label}</option
-                  >{/each}
-              </select></td
-            >
-            <td class="addr"
-              ><input
+                {#each AREAS as a (a.value)}<option value={a.value}>
+                    {a.label}
+                  </option>{/each}
+              </select>
+            </td>
+            <td class="addr">
+              <input
                 class="input num"
                 type="number"
                 aria-label={t("req.address")}
                 value={fileAddress(reg, base)}
                 aria-invalid={local[index] === t("builder.bad_address")}
                 onchange={(e) => setAddress(index, e.currentTarget.value)}
-              /></td
-            >
+              />
+            </td>
             <td class="type">
               {#if bits}<span class="mono dim">bool</span>{:else}<select
                   class="input"
@@ -652,10 +655,12 @@
                   onchange={(e) =>
                     setType(index, e.currentTarget.value as DataType)}
                 >
-                  {#each TYPES as ty (ty)}<option value={ty}>{ty}</option
-                    >{/each}
-                  {#if reg.type === "bool"}<option value="bool">bool</option
-                    >{/if}
+                  {#each TYPES as ty (ty)}<option value={ty}>
+                      {ty}
+                    </option>{/each}
+                  {#if reg.type === "bool"}<option value="bool">
+                      bool
+                    </option>{/if}
                 </select>
                 {#if reg.type === "string"}<input
                     class="input num len"
@@ -670,8 +675,8 @@
                     }}
                   />{/if}{/if}
             </td>
-            <td class="num"
-              >{#if !bits}<input
+            <td class="num">
+              {#if !bits}<input
                   class="input num"
                   type="number"
                   step="any"
@@ -684,18 +689,18 @@
                       builder.touch();
                     }
                   }}
-                />{/if}</td
-            >
-            <td class="unit"
-              >{#if !bits}<input
+                />{/if}
+            </td>
+            <td class="unit">
+              {#if !bits}<input
                   class="input"
                   aria-label={t("computedform.unit")}
                   bind:value={reg.unit}
                   oninput={() => builder.touch()}
-                />{/if}</td
-            >
-            <td class="acc"
-              ><select
+                />{/if}
+            </td>
+            <td class="acc">
+              <select
                 class="input"
                 aria-label={t("customregisterform.access")}
                 value={reg.access}
@@ -706,26 +711,26 @@
                 <option value="R">R</option>
                 <option value="RW">RW</option>
                 <option value="W">W</option>
-              </select></td
-            >
-            <td class="labels"
-              ><input
+              </select>
+            </td>
+            <td class="labels">
+              <input
                 class="input"
                 aria-label={t("builder.labels")}
                 placeholder="0=Off, 1=On"
                 value={enumText(reg.enum)}
                 aria-invalid={local[index] === t("builder.bad_labels")}
                 onchange={(e) => setLabels(index, e.currentTarget.value)}
-              /></td
-            >
-            <td class="desc"
-              ><input
+              />
+            </td>
+            <td class="desc">
+              <input
                 class="input"
                 aria-label={t("libraryview.description")}
                 bind:value={reg.description}
                 oninput={() => builder.touch()}
-              /></td
-            >
+              />
+            </td>
             <td class="act">
               <button
                 class="btn icon"
@@ -735,8 +740,10 @@
                 onclick={() => {
                   builder.move(index, -1);
                   local = {};
-                }}><Icon name="up" size={14} /></button
+                }}
               >
+                <Icon name="up" size={14} />
+              </button>
               <button
                 class="btn icon"
                 title={t("builder.row_down")}
@@ -745,8 +752,10 @@
                 onclick={() => {
                   builder.move(index, 1);
                   local = {};
-                }}><Icon name="down" size={14} /></button
+                }}
               >
+                <Icon name="down" size={14} />
+              </button>
               <button
                 class="btn icon"
                 title={t("builder.row_duplicate")}
@@ -754,8 +763,10 @@
                 onclick={() => {
                   builder.duplicate(index);
                   local = {};
-                }}><Icon name="plus" /></button
+                }}
               >
+                <Icon name="plus" />
+              </button>
               <button
                 class="btn icon"
                 title={t("builder.row_delete")}
@@ -763,8 +774,10 @@
                 onclick={() => {
                   builder.remove(index);
                   local = {};
-                }}>×</button
+                }}
               >
+                ×
+              </button>
             </td>
           </tr>
           {#if problems.length > 0 || local[index]}
@@ -782,9 +795,9 @@
           {/if}
         {/each}
         {#if win.after}
-          <tr class="spacer" aria-hidden="true" style:height="{win.after}px"
-            ><td colspan="11"></td></tr
-          >
+          <tr class="spacer" aria-hidden="true" style:height="{win.after}px">
+            <td colspan="11"></td>
+          </tr>
         {/if}
         {#if builder.registers.length === 0}
           <tr><td colspan="11" class="empty dim">{t("builder.empty")}</td></tr>

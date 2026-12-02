@@ -69,17 +69,18 @@
           <span class="dot" aria-hidden="true"></span>
           <p>{n.text}</p>
           {#if n.undo}
-            <button class="undo" onclick={() => toasts.undo(n.id)}
-              >{n.undo}</button
-            >
+            <button class="undo" onclick={() => toasts.undo(n.id)}>
+              {n.undo}
+            </button>
           {/if}
           <button
             class="close"
             title={t("action.dismiss")}
             aria-label={t("action.dismiss")}
             onclick={() => toasts.dismiss(n.id)}
-            ><Icon name="close" size={14} /></button
           >
+            <Icon name="close" size={14} />
+          </button>
         </div>
       </div>
     {/each}

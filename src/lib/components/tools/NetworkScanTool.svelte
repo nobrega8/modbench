@@ -81,8 +81,10 @@
         class:on={scan.mode === "fast"}
         disabled={scan.running}
         title={t("networkscantool.a_short_wait_and")}
-        onclick={() => (scan.mode = "fast")}>{t("networkscantool.fast")}</button
+        onclick={() => (scan.mode = "fast")}
       >
+        {t("networkscantool.fast")}
+      </button>
       <button
         role="tab"
         aria-selected={scan.mode === "thorough"}
@@ -90,8 +92,9 @@
         disabled={scan.running}
         title={t("networkscantool.a_longer_wait_and")}
         onclick={() => (scan.mode = "thorough")}
-        >{t("networkscantool.thorough")}</button
       >
+        {t("networkscantool.thorough")}
+      </button>
     </div>
   </div>
   <label class="field" title={t("networkscantool.how_long_to_wait")}>
@@ -121,8 +124,10 @@
     <button
       class="btn accent"
       disabled={!scan.targets.trim()}
-      onclick={() => scan.start()}>{t("scanpanel.scan")}</button
+      onclick={() => scan.start()}
     >
+      {t("scanpanel.scan")}
+    </button>
   {/if}
   {#if scan.hits?.length && scan.last}
     {@const last = scan.last}
@@ -209,19 +214,21 @@
         {#each scan.hits as h (h.ip)}
           <tr>
             <td class="mono">{h.ip}:{h.port}</td>
-            <td
-              >{#if h.status === "modbus"}<span class="ok">Modbus</span
-                >{:else}<span class="dim">{t("networkscantool.port_open")}</span
-                >{/if}</td
-            >
+            <td>
+              {#if h.status === "modbus"}<span class="ok">
+                  Modbus
+                </span>{:else}<span class="dim">
+                  {t("networkscantool.port_open")}
+                </span>{/if}
+            </td>
             <td class="num mono">{h.response_ms.toFixed(0)} ms</td>
-            <td class="answer" title={h.response}
-              >{h.status === "tcp_only" && h.response.startsWith("timed out")
+            <td class="answer" title={h.response}>
+              {h.status === "tcp_only" && h.response.startsWith("timed out")
                 ? t("networkscantool.no_answer_within_ms", {
                     ms: scan.last?.timeout_ms ?? scan.timeoutMs,
                   })
-                : h.response}</td
-            >
+                : h.response}
+            </td>
             <td>{h.identity ?? ""}</td>
             <td class="act">
               {#if h.status === "modbus"}
@@ -235,8 +242,10 @@
                         port: h.port,
                         unit: h.unit,
                       })}
-                  onclick={() => use(h)}>{t("mappicker.open")}</button
+                  onclick={() => use(h)}
                 >
+                  {t("mappicker.open")}
+                </button>
               {/if}
             </td>
           </tr>

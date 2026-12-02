@@ -555,27 +555,31 @@
 
 <div class="toolbar">
   <div class="title">
-    <strong title="{meta.vendor} {meta.model}"
-      >{meta.vendor} {meta.model}</strong
-    >
+    <strong title="{meta.vendor} {meta.model}">
+      {meta.vendor}
+      {meta.model}
+    </strong>
     {#if meta.revision}<span
         class="rev"
         title={t("maptable.revision_revision_of_this", {
           revision: meta.revision,
           date: meta.revised ? `, ${meta.revised}` : "",
-        })}>{t("maptable.rev_revision", { revision: meta.revision })}</span
-      >{/if}
+        })}
+      >
+        {t("maptable.rev_revision", { revision: meta.revision })}
+      </span>{/if}
   </div>
   {#if status === "official"}
-    <span class="refs" title={t("maptable.written_from_the_manufacturer")}
-      >{t("maptable.official")}</span
-    >
+    <span class="refs" title={t("maptable.written_from_the_manufacturer")}>
+      {t("maptable.official")}
+    </span>
   {:else if status === "unofficial"}
     <span
       class="refs bad"
       title={t("maptable.converted_from_another_catalogue")}
-      >{t("maptable.unofficial")}</span
     >
+      {t("maptable.unofficial")}
+    </span>
   {/if}
   {#if recognised && identity}
     <span
@@ -589,29 +593,33 @@
           t("maptable.serial_number_serial", { serial: identity.serial }),
       ]
         .filter(Boolean)
-        .join(", ")}>{t("maptable.device_recognised")}</span
+        .join(", ")}
     >
+      {t("maptable.device_recognised")}
+    </span>
   {:else if mapRange && !fwVersion}
     <span
       class="refs"
       title={t("maptable.this_map_is_for", { range: mapRange })}
-      >{t("maptable.firmware_range", { range: mapRange })}</span
     >
+      {t("maptable.firmware_range", { range: mapRange })}
+    </span>
   {/if}
   {#if refs.total}
     <span
       class="refs"
       class:bad={refs.mismatch > 0 || refs.failed > 0}
       title={t("maptable.registers_with_a_known")}
-      >{t("maptable.reference_match_total", {
+    >
+      {t("maptable.reference_match_total", {
         match: refs.match,
         total: refs.total,
       })}{#if refs.mismatch}
         · {t("maptable.count_differ", {
           count: refs.mismatch,
         })}{/if}{#if refs.failed}
-        · {t("maptable.count_failed", { count: refs.failed })}{/if}</span
-    >
+        · {t("maptable.count_failed", { count: refs.failed })}{/if}
+    </span>
   {/if}
   {#if alarms.size}
     <button
@@ -622,38 +630,45 @@
         bench.tool = "alarms";
         bench.page = "tools";
       }}
-      >{inAlarm.size
-        ? t("maptable.count_in_alarm", { count: inAlarm.size })
-        : t("maptable.alarms_count_ok", { count: alarms.size })}</button
     >
+      {inAlarm.size
+        ? t("maptable.count_in_alarm", { count: inAlarm.size })
+        : t("maptable.alarms_count_ok", { count: alarms.size })}
+    </button>
   {/if}
-  <span class="count"
-    >{t("maptable.reading_read_of_total", {
+  <span class="count">
+    {t("maptable.reading_read_of_total", {
       read: readCount,
       total: open.map.registers.length,
-    })}</span
-  >
+    })}
+  </span>
   <button
     class="btn icon"
     title={t("maptable.read_all")}
     aria-label={t("maptable.read_all")}
     disabled={readCount === open.map.registers.length}
-    onclick={() => bench.setAllRead(true)}><Icon name="readall" /></button
+    onclick={() => bench.setAllRead(true)}
   >
+    <Icon name="readall" />
+  </button>
   <button
     class="btn icon"
     title={t("maptable.read_none")}
     aria-label={t("maptable.read_none")}
     disabled={readCount === 0}
-    onclick={() => bench.setAllRead(false)}><Icon name="readnone" /></button
+    onclick={() => bench.setAllRead(false)}
   >
+    <Icon name="readnone" />
+  </button>
   <button
     class="btn icon"
     title={t("maptable.save_the_values_shown")}
     aria-label={t("maptable.export")}
     disabled={!bench.mapResults.size}
-    onclick={exportValues}><Icon name="export" /></button
+    onclick={exportValues}
   >
+    <Icon name="export" />
+  </button>
   <button
     class="btn icon"
     class:rec={recording}
@@ -665,15 +680,18 @@
       : t("maptable.record")}
     disabled={!recording && readCount === 0}
     onclick={toggleRecording}
-    ><Icon name={recording ? "stoprecord" : "record"} /></button
   >
+    <Icon name={recording ? "stoprecord" : "record"} />
+  </button>
   <button
     class="btn icon"
     title={t("check.title")}
     aria-label={t("check.run")}
     disabled={checking || bench.running}
-    onclick={checkDevice}><Icon name="verified" /></button
+    onclick={checkDevice}
   >
+    <Icon name="verified" />
+  </button>
   {#if bench.marks.size}
     <button
       class="btn icon"
@@ -690,22 +708,24 @@
             disabled: bench.marksView === v,
             action: () => bench.setMarksView(v),
           })),
-        )}><Icon name="bookmark" /></button
+        )}
     >
+      <Icon name="bookmark" />
+    </button>
   {/if}
   <SnapshotBar
     kind="map"
     canTake={bench.mapResults.size > 0}
     differences={snap ? different.size : null}
   />
-  {#if exportNote}<span class:bad={!exportNote.ok} class="note"
-      >{exportNote.text}</span
-    >{/if}
-  {#if bench.recordError}<span class="bad note" title={bench.recordError}
-      >{t("maptable.recording_stopped_error", {
+  {#if exportNote}<span class:bad={!exportNote.ok} class="note">
+      {exportNote.text}
+    </span>{/if}
+  {#if bench.recordError}<span class="bad note" title={bench.recordError}>
+      {t("maptable.recording_stopped_error", {
         error: bench.recordError,
-      })}</span
-    >{/if}
+      })}
+    </span>{/if}
   <input
     class="input search"
     type="search"
@@ -729,18 +749,18 @@
 {#if mismatch && identity}
   <div class="mismatch" role="alert">
     <strong>{t("maptable.the_connected_device_does")}</strong>
-    {#if identity.model.status === "mismatch"}<span
-        >{t("maptable.the_map_is_for", {
+    {#if identity.model.status === "mismatch"}<span>
+        {t("maptable.the_map_is_for", {
           map: modelNames,
           found: identity.model.found ?? "",
-        })}</span
-      >{/if}
-    {#if identity.firmware.status === "mismatch" && fwVersion}<span
-        >{t("maptable.the_map_is_for2", {
+        })}
+      </span>{/if}
+    {#if identity.firmware.status === "mismatch" && fwVersion}<span>
+        {t("maptable.the_map_is_for2", {
           map: mapRange ?? "",
           found: versionText(fwVersion),
-        })}</span
-      >{/if}
+        })}
+      </span>{/if}
     <span class="dim">{t("maptable.values_may_be_wrong")}</span>
   </div>
 {/if}
@@ -748,22 +768,22 @@
 {#if open.version === 1}
   <div class="deprecated">
     <span>{t("maptable.this_map_uses_format")}</span>
-    <button class="btn" disabled={converting} onclick={convert}
-      >{converting
+    <button class="btn" disabled={converting} onclick={convert}>
+      {converting
         ? t("maptable.converting")
-        : t("maptable.convert_to_version_2")}</button
-    >
+        : t("maptable.convert_to_version_2")}
+    </button>
     {#if convertError}<span class="error">{convertError}</span>{/if}
   </div>
 {/if}
 
 {#if open.warnings.length}
   <details class="warnings">
-    <summary
-      >{t("maptable.warnings_in_the_map", {
+    <summary>
+      {t("maptable.warnings_in_the_map", {
         count: open.warnings.length,
-      })}</summary
-    >
+      })}
+    </summary>
     <ul>
       {#each open.warnings as w, k (k)}
         <li>
@@ -796,8 +816,10 @@
     <button
       class="btn ghost small"
       aria-label={t("check.close")}
-      onclick={() => (checked = null)}>×</button
+      onclick={() => (checked = null)}
     >
+      ×
+    </button>
     {#if failures.length === 0}
       <span class="dim">{t("check.none")}</span>
     {:else}
@@ -837,8 +859,10 @@
                     label: bench.compareWith.label,
                   })
                 : t("maptable.compared_with_the_live"),
-            })}>{t("maptable.snapshot")}</th
-          >{/if}
+            })}
+          >
+            {t("maptable.snapshot")}
+          </th>{/if}
         <th>{t("computedform.unit")}</th>
         <th>{t("maptable.raw")}</th>
         <th class="act"></th>
@@ -846,9 +870,9 @@
     </thead>
     <tbody>
       {#if win.before}
-        <tr class="spacer" aria-hidden="true" style:height="{win.before}px"
-          ><td colspan={snap ? 9 : 8}></td></tr
-        >
+        <tr class="spacer" aria-hidden="true" style:height="{win.before}px">
+          <td colspan={snap ? 9 : 8}></td>
+        </tr>
       {/if}
       {#each visible as { reg, index } (index)}
         {@const r = bench.mapResults.get(index)}
@@ -897,24 +921,29 @@
                       })
                     : "",
                 })}
-            >{#if formulaOf(reg) !== null}<span class="area"
-                >{t("maptable.calc")}</span
-              >{:else}<span class="area">{AREA_TAG[reg.area]}</span
-              >{formatAddress(
+          >
+            {#if formulaOf(reg) !== null}<span class="area">
+                {t("maptable.calc")}
+              </span>{:else}<span class="area">
+                {AREA_TAG[reg.area]}
+              </span>{formatAddress(
                 reg.address,
                 settings.addressFormat,
                 reg.area,
-              )}{/if}</td
-          >
+              )}{/if}
+          </td>
           <td class="fc mono">
-            {#if reg.access === "W" || formulaOf(reg) !== null}<span class="dim"
-                >–</span
-              >{:else}
+            {#if reg.access === "W" || formulaOf(reg) !== null}<span
+                class="dim"
+              >
+                –
+              </span>{:else}
               {@const f = readFc(reg, index)}
               {#if f.fc === f.own}<span
                   title={t("maptable.fc_map", { fc: fcText(f.fc) })}
-                  >{fcText(f.fc)}</span
-                >{:else}<span
+                >
+                  {fcText(f.fc)}
+                </span>{:else}<span
                   class="forced"
                   title={t("maptable.fc_forced", {
                     fc: fcText(f.fc),
@@ -923,36 +952,42 @@
                   aria-label={t("maptable.fc_forced", {
                     fc: fcText(f.fc),
                     map: fcText(f.own),
-                  })}>{fcText(f.fc)}*</span
-                >{/if}
+                  })}
+                >
+                  {fcText(f.fc)}*
+                </span>{/if}
             {/if}
           </td>
-          <td class="name" title={reg.description || undefined}
-            >{#if bench.marks.has(index)}<span
+          <td class="name" title={reg.description || undefined}>
+            {#if bench.marks.has(index)}<span
                 class="hldot"
                 data-mark={bench.marks.get(index)}
                 title={t("maptable.highlighted")}
                 role="img"
                 aria-label={t("maptable.highlighted")}
-              ></span>{/if}{reg.name}{#if reg.group && !group}<span class="grp"
-                >{reg.group}</span
-              >{/if}{#if !fwVersion && (reg.firmware_min || reg.firmware_max)}<span
+              ></span>{/if}{reg.name}{#if reg.group && !group}<span class="grp">
+                {reg.group}
+              </span>{/if}{#if !fwVersion && (reg.firmware_min || reg.firmware_max)}<span
                 class="grp"
                 title="Only on firmware {rangeText(
                   reg.firmware_min,
                   reg.firmware_max,
                 )}. The device's firmware is not known, so it is read anyway."
-                >fw {rangeText(reg.firmware_min, reg.firmware_max)}</span
-              >{/if}{#if fwVersion && settings.ignoreFirmwareRange && !appliesTo(reg, fwVersion)}<span
+              >
+                fw {rangeText(reg.firmware_min, reg.firmware_max)}
+              </span>{/if}{#if fwVersion && settings.ignoreFirmwareRange && !appliesTo(reg, fwVersion)}<span
                 class="grp"
                 title={t("maptable.outside_firmware_hint", {
                   range: rangeText(reg.firmware_min, reg.firmware_max) ?? "",
-                })}>{t("maptable.outside_firmware")}</span
-              >{/if}{#if isCustom(reg)}<span
+                })}
+              >
+                {t("maptable.outside_firmware")}
+              </span>{/if}{#if isCustom(reg)}<span
                 class="grp custom"
                 title={t("maptable.added_on_this_computer")}
-                >{t("maptable.custom")}</span
-              >{/if}{#if reg.reference}<span
+              >
+                {t("maptable.custom")}
+              </span>{/if}{#if reg.reference}<span
                 class="refmark"
                 class:ok={r?.reference === "match"}
                 class:bad={r?.reference === "mismatch"}
@@ -966,15 +1001,19 @@
                       })
                     : t("maptable.reference_value_value", {
                         value: reg.reference,
-                      })}>{t("maptable.ref")}</span
-              >{/if}</td
-          >
+                      })}
+              >
+                {t("maptable.ref")}
+              </span>{/if}
+          </td>
           <td
             class="type mono"
             title={reg.scale_factor
               ? t("maptable.scaled_by_10_to", { name: reg.scale_factor })
-              : undefined}>{typeLabel(reg)}</td
+              : undefined}
           >
+            {typeLabel(reg)}
+          </td>
           <td
             class="val mono"
             class:changed={bench.fresh(`m:${index}`)}
@@ -983,14 +1022,16 @@
               ? `${shownTitle ?? ""}\nAlarm ${limitsText(alarms.get(index)!, reg.unit)}`.trim()
               : shownTitle}
           >
-            {#if reg.access === "W"}<span class="dim"
-                >{t("maptable.write_only")}</span
-              >{:else if r?.sentinel}<span
+            {#if reg.access === "W"}<span class="dim">
+                {t("maptable.write_only")}
+              </span>{:else if r?.sentinel}<span
                 class="sentinel"
                 title={t("maptable.the_device_returned_a", {
                   value: r.sentinel,
-                })}>{r.sentinel}</span
-              >{:else}{shown}{/if}
+                })}
+              >
+                {r.sentinel}
+              </span>{:else}{shown}{/if}
           </td>
           {#if snap}
             {@const before = snapText(snap, reg)}
@@ -999,33 +1040,38 @@
               title={different.has(index)
                 ? `Snapshot: ${before}\n${bench.compareWith ? bench.compareWith.label : "Now"}: ${after(reg, index)}`
                 : undefined}
-              >{#if different.has(index)}<span
-                  class="ne"
-                  aria-label={t("maptable.differs")}>≠</span
-                >{/if}{before ?? "—"}</td
             >
+              {#if different.has(index)}<span
+                  class="ne"
+                  aria-label={t("maptable.differs")}
+                >
+                  ≠
+                </span>{/if}{before ?? "—"}
+            </td>
           {/if}
           <td class="unit">{r?.sentinel ? "" : reg.unit}</td>
           <td
             class="raw mono"
             title={r?.error ? localizeError(r.error) : undefined}
           >
-            {#if r?.error}<span class="bad">{localizeError(r.error)}</span
-              >{:else}{formatRaw(r?.raw ?? null)}{/if}
+            {#if r?.error}<span class="bad">
+                {localizeError(r.error)}
+              </span>{:else}{formatRaw(r?.raw ?? null)}{/if}
           </td>
           <td class="act">
             {#if reg.access !== "R"}
-              <button class="btn small" onclick={() => edit(index)}
-                >{t("maptable.write")}</button
-              >
+              <button class="btn small" onclick={() => edit(index)}>
+                {t("maptable.write")}
+              </button>
             {/if}
             {#if isCustom(reg)}
               <button
                 class="btn ghost small"
                 title={t("maptable.remove_this_register_you")}
                 onclick={() => bench.removeCustomRegister(index)}
-                >{t("maptable.remove")}</button
               >
+                {t("maptable.remove")}
+              </button>
             {/if}
           </td>
         </tr>
@@ -1040,10 +1086,10 @@
                   else write(index, draft);
                 }}
               >
-                <span
-                  >{t("maptable.new_value_for")}
-                  <strong>{reg.name}</strong></span
-                >
+                <span>
+                  {t("maptable.new_value_for")}
+                  <strong>{reg.name}</strong>
+                </span>
                 {#if hasParts(reg)}
                   {#each reg.parts as part, i (i)}
                     <label
@@ -1075,9 +1121,9 @@
                     </label>
                   {/each}
                   <span class="dim">{t("parts.empty_zeros")}</span>
-                  <button class="btn accent" disabled={busy}
-                    >{t("maptable.write2")}</button
-                  >
+                  <button class="btn accent" disabled={busy}>
+                    {t("maptable.write2")}
+                  </button>
                 {:else if reg.type === "bool"}
                   {#each [true, false] as on (on)}
                     {@const label =
@@ -1088,8 +1134,9 @@
                       class="btn accent"
                       disabled={busy}
                       onclick={() => write(index, on ? "1" : "0")}
-                      >{label}</button
                     >
+                      {label}
+                    </button>
                   {/each}
                 {:else if reg.enum.length && !custom}
                   <Select
@@ -1109,9 +1156,9 @@
                       draft = "";
                     }}
                   />
-                  <button class="btn accent" disabled={busy}
-                    >{t("maptable.write2")}</button
-                  >
+                  <button class="btn accent" disabled={busy}>
+                    {t("maptable.write2")}
+                  </button>
                 {:else}
                   <!-- svelte-ignore a11y_autofocus -->
                   <input
@@ -1122,9 +1169,9 @@
                     aria-label={t("maptable.new_value")}
                   />
                   {#if reg.unit}<span class="dim">{reg.unit}</span>{/if}
-                  <button class="btn accent" disabled={busy}
-                    >{t("maptable.write2")}</button
-                  >
+                  <button class="btn accent" disabled={busy}>
+                    {t("maptable.write2")}
+                  </button>
                   {#if reg.enum.length}
                     <button
                       type="button"
@@ -1133,41 +1180,43 @@
                       onclick={() => {
                         custom = false;
                         draft = "";
-                      }}>{t("maptable.options")}</button
+                      }}
                     >
+                      {t("maptable.options")}
+                    </button>
                   {/if}
                 {/if}
                 <button
                   type="button"
                   class="btn"
                   onclick={() => (editing = null)}
-                  >{t("computedform.cancel")}</button
                 >
-                {#if note?.index === index && !note.ok}<span class="bad"
-                    >{note.text}</span
-                  >{/if}
+                  {t("computedform.cancel")}
+                </button>
+                {#if note?.index === index && !note.ok}<span class="bad">
+                    {note.text}
+                  </span>{/if}
               </form>
             </td>
           </tr>
         {:else if note?.index === index && note.ok}
-          <tr class="done"
-            ><td colspan="2"></td><td colspan={snap ? 7 : 6}>{note.text}</td
-            ></tr
-          >
+          <tr class="done">
+            <td colspan="2"></td><td colspan={snap ? 7 : 6}>{note.text}</td>
+          </tr>
         {/if}
       {:else}
         <tr>
-          <td colspan={snap ? 9 : 8} class="empty"
-            >{open.map.registers.length
+          <td colspan={snap ? 9 : 8} class="empty">
+            {open.map.registers.length
               ? t("maptable.no_registers_match_this")
-              : t("maptable.this_map_has_no")}</td
-          >
+              : t("maptable.this_map_has_no")}
+          </td>
         </tr>
       {/each}
       {#if win.after}
-        <tr class="spacer" aria-hidden="true" style:height="{win.after}px"
-          ><td colspan={snap ? 9 : 8}></td></tr
-        >
+        <tr class="spacer" aria-hidden="true" style:height="{win.after}px">
+          <td colspan={snap ? 9 : 8}></td>
+        </tr>
       {/if}
       <tr class="add-row">
         <td colspan={snap ? 9 : 8}>
@@ -1176,12 +1225,12 @@
           {:else if computing}
             <ComputedForm {open} onclose={() => (computing = false)} />
           {:else}
-            <button class="btn ghost small" onclick={() => (adding = true)}
-              >{t("maptable.add_a_register_the")}</button
-            >
-            <button class="btn ghost small" onclick={() => (computing = true)}
-              >{t("maptable.add_a_computed_value")}</button
-            >
+            <button class="btn ghost small" onclick={() => (adding = true)}>
+              {t("maptable.add_a_register_the")}
+            </button>
+            <button class="btn ghost small" onclick={() => (computing = true)}>
+              {t("maptable.add_a_computed_value")}
+            </button>
           {/if}
         </td>
       </tr>

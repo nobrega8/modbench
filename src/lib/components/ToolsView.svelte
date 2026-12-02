@@ -81,12 +81,12 @@
             onclick={() => (bench.tool = tool.id)}
           >
             <Icon name={tool.id} size={16} />
-            <span class="name"
-              >{t(`tools.${tool.id}` as Key)}{#if busy(tool.id)}<span
+            <span class="name">
+              {t(`tools.${tool.id}` as Key)}{#if busy(tool.id)}<span
                   class="dot"
                   aria-hidden="true"
-                ></span>{/if}</span
-            >
+                ></span>{/if}
+            </span>
           </button>
         {/each}
       {/each}

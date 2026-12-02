@@ -102,10 +102,11 @@
             disabled={item.disabled}
             onpointermove={() => (active = item.disabled ? -1 : i)}
             onclick={() => run(item)}
-            ><span>{item.label}</span>{#if item.hint}<span class="hint"
-                >{item.hint}</span
-              >{/if}</button
           >
+            <span>{item.label}</span>{#if item.hint}<span class="hint">
+                {item.hint}
+              </span>{/if}
+          </button>
         {:else}
           <div class="sep" role="separator"></div>
         {/if}

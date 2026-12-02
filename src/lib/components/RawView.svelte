@@ -98,8 +98,10 @@
   <button
     class="btn"
     disabled={!bench.exchanges.length}
-    onclick={() => bench.clearRaw()}>{t("chartview.clear")}</button
+    onclick={() => bench.clearRaw()}
   >
+    {t("chartview.clear")}
+  </button>
 </div>
 
 <div class="latest">
@@ -109,23 +111,23 @@
   </div>
   <div class="frame">
     <span class="tag in">{t("rawview.data_in")}</span>
-    <code
-      >{last
+    <code>
+      {last
         ? last.in.length
           ? bytes(last.in)
           : t("rawview.no_response_yet")
-        : "—"}</code
-    >
+        : "—"}
+    </code>
   </div>
 </div>
 
 {#if decode && shown}
   <div class="decoded">
     <div>
-      <span class="tag out"
-        >Data out{#if picked && picked !== last}
-          · {clock(picked.time_ms)}{/if}</span
-      >
+      <span class="tag out">
+        Data out{#if picked && picked !== last}
+          · {clock(picked.time_ms)}{/if}
+      </span>
       <FrameFields
         compact
         decoded={decodeFrame(shown.out, framing, "request")}
@@ -167,9 +169,9 @@
       <span class="time">{clock(x.time_ms)}</span>
       <span class="dir out">TX</span><code>{bytes(x.out)}</code>
       <span></span>
-      <span class="dir in">RX</span><code
-        >{x.in.length ? bytes(x.in) : "—"}</code
-      >
+      <span class="dir in">RX</span><code>
+        {x.in.length ? bytes(x.in) : "—"}
+      </code>
     </div>
   {:else}
     <p class="empty">{t("rawview.nothing_sent_yet_press")}</p>

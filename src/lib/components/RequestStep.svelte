@@ -78,8 +78,10 @@
         ? t("req.find.serial")
         : t("req.find.net")}
       disabled={locked}
-      onclick={() => (scanOpen = !scanOpen)}>{t("req.find")}</button
+      onclick={() => (scanOpen = !scanOpen)}
     >
+      {t("req.find")}
+    </button>
 
     <div class="field">
       <span>{t("req.source")}</span>
@@ -94,15 +96,19 @@
           aria-checked={bench.source === "manual"}
           class:on={bench.source === "manual"}
           disabled={locked}
-          onclick={() => setSource("manual")}>{t("req.manual")}</button
+          onclick={() => setSource("manual")}
         >
+          {t("req.manual")}
+        </button>
         <button
           role="radio"
           aria-checked={bench.source === "map"}
           class:on={bench.source === "map"}
           disabled={locked}
-          onclick={() => setSource("map")}>{t("req.map")}</button
+          onclick={() => setSource("map")}
         >
+          {t("req.map")}
+        </button>
       </div>
     </div>
 
@@ -122,11 +128,11 @@
         />
       </label>
       <label in:fieldIn class="field">
-        <span
-          >{bench.fc <= 2 || bench.fc === 5 || bench.fc === 15
+        <span>
+          {bench.fc <= 2 || bench.fc === 5 || bench.fc === 15
             ? t("req.address")
-            : t("req.register")}</span
-        >
+            : t("req.register")}
+        </span>
         <AddressInput
           value={bench.address}
           label={t("req.startAddress")}
@@ -174,8 +180,8 @@
     {/if}
 
     <div class="options">
-      <label class="check loop"
-        ><input
+      <label class="check loop">
+        <input
           type="checkbox"
           class="switch"
           role="switch"
@@ -183,8 +189,8 @@
           onchange={(e) => bench.setLoop(e.currentTarget.checked)}
           disabled={locked}
         />
-        {t("req.loop")}</label
-      >
+        {t("req.loop")}
+      </label>
       <!-- Always laid out, hidden while the loop is off: the switch keeps its
            place instead of jumping when the field comes and goes -->
       <label

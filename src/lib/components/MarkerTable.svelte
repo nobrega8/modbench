@@ -27,20 +27,20 @@
     {#if markers.a === null}
       <span class="dim">{t("markertable.click_a_chart_to")}</span>
     {:else if markers.b === null}
-      <span class="dim"
-        >{t("markertable.a_at_time_click", { time: clock(markers.a) })}</span
-      >
+      <span class="dim">
+        {t("markertable.a_at_time_click", { time: clock(markers.a) })}
+      </span>
     {:else}
-      <span class="mono"
-        >A {clock(markers.a)} · B {clock(markers.b)} · Δt {duration(
+      <span class="mono">
+        A {clock(markers.a)} · B {clock(markers.b)} · Δt {duration(
           Math.abs(markers.b - markers.a),
-        )}</span
-      >
+        )}
+      </span>
     {/if}
     <span class="spacer"></span>
-    <button class="btn" disabled={!markers.any} onclick={() => markers.clear()}
-      >{t("markertable.clear_markers")}</button
-    >
+    <button class="btn" disabled={!markers.any} onclick={() => markers.clear()}>
+      {t("markertable.clear_markers")}
+    </button>
   </div>
   {#if rows.length}
     <table class="data">
@@ -60,17 +60,17 @@
         {#each rows as { line, s } (line.slot)}
           {@const unit = line.reg.unit ? ` ${line.reg.unit}` : ""}
           <tr>
-            <td
-              ><span class="swatch" style:background="var(--series-{line.slot})"
-              ></span>{line.reg.name}</td
-            >
+            <td>
+              <span class="swatch" style:background="var(--series-{line.slot})"
+              ></span>{line.reg.name}
+            </td>
             <td class="num mono">{label(s.a)}{unit}</td>
             <td class="num mono">{label(s.b)}{unit}</td>
-            <td class="num mono"
-              >{Number.isFinite(s.diff) && s.diff > 0 ? "+" : ""}{label(
+            <td class="num mono">
+              {Number.isFinite(s.diff) && s.diff > 0 ? "+" : ""}{label(
                 s.diff,
-              )}{unit}</td
-            >
+              )}{unit}
+            </td>
             <td class="num mono">{label(s.min)}{unit}</td>
             <td class="num mono">{label(s.max)}{unit}</td>
             <td class="num mono">{label(s.avg)}{unit}</td>
