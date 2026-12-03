@@ -71,6 +71,12 @@ describe("lookup", () => {
     expect(translate("pl", "count.registers", { count: 5 })).toBe(
       "5 rejestrów",
     );
+    expect(translate("hu", "count.registers", { count: 1 })).toBe(
+      "1 regiszter",
+    );
+    expect(translate("hu", "count.registers", { count: 5 })).toBe(
+      "5 regiszter",
+    );
     expect(translate("ja", "count.registers", { count: 1 })).toBe(
       "1 個のレジスタ",
     );
@@ -93,6 +99,7 @@ describe("system language", () => {
     expect(detectLocale(["de-AT", "ru-RU"])).toBe("de");
     expect(detectLocale(["fr-CA"])).toBe("fr");
     expect(detectLocale(["it", "tr", "pl", "ja", "ko"])).toBe("it");
+    expect(detectLocale(["hu-HU", "en-US"])).toBe("hu");
     expect(detectLocale(["ja-JP"])).toBe("ja");
     expect(detectLocale(["ko-KR"])).toBe("ko");
     expect(detectLocale(["hi-IN"])).toBe("hi");
