@@ -11,6 +11,7 @@ import ptPT from "./locales/pt-PT.json";
 import ptBR from "./locales/pt-BR.json";
 import tr from "./locales/tr.json";
 import pl from "./locales/pl.json";
+import hu from "./locales/hu.json";
 import ru from "./locales/ru.json";
 import hi from "./locales/hi.json";
 import bn from "./locales/bn.json";
@@ -30,6 +31,7 @@ export type Locale =
   | "pt-BR"
   | "tr"
   | "pl"
+  | "hu"
   | "ru"
   | "hi"
   | "bn"
@@ -52,6 +54,7 @@ export const CATALOGUES: Record<Locale, Catalogue> = {
   "pt-BR": ptBR,
   tr,
   pl,
+  hu,
   ru,
   hi,
   bn,
@@ -73,6 +76,7 @@ export const LOCALES: { id: Locale; name: string }[] = [
   { id: "pt-BR", name: "Português (Brasil)" },
   { id: "tr", name: "Türkçe" },
   { id: "pl", name: "Polski" },
+  { id: "hu", name: "Magyar" },
   { id: "ru", name: "Русский" },
   { id: "hi", name: "हिन्दी" },
   { id: "bn", name: "বাংলা" },
@@ -109,6 +113,7 @@ export function detectLocale(languages: readonly string[]): Locale {
         "it",
         "tr",
         "pl",
+        "hu",
         "ru",
         "hi",
         "bn",
