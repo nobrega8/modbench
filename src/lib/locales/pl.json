@@ -871,7 +871,6 @@
   "polarity.check_hint": "Jeśli nic nie odpowie, szuka też oznak zamienionych przewodów A+ i B-.",
   "polarity.test": "Testuj polaryzację",
   "polarity.ok": "Polaryzacja jest poprawna: jednostka {unit} odpowiedziała.",
-  "polarity.swapped": "Przewody A+ i B- są zamienione (wykryto przez jednostkę {unit}). Zamień oba przewody.",
   "polarity.suspect": "Przewody A+ i B- są prawdopodobnie zamienione: wróciły tylko puste bajty ({bytes}). Zamień oba przewody i przetestuj ponownie. Podobnie wygląda brak masy lub rezystora polaryzującego.",
   "polarity.garbled": "Wróciły bajty, ale bez poprawnej odpowiedzi ({bytes}). Sprawdź prędkość, parzystość i okablowanie A/B.",
   "polarity.silent": "Nic nie wróciło, więc stąd nie da się określić polaryzacji. Zamień przewody A+ i B- i przetestuj ponownie: jeśli urządzenie odpowie, były zamienione.",

@@ -871,7 +871,6 @@
   "polarity.check_hint": "Wenn nichts antwortet, wird auch auf Anzeichen für vertauschte Adern A+ und B- geprüft.",
   "polarity.test": "Polarität testen",
   "polarity.ok": "Die Polarität stimmt: Unit {unit} hat geantwortet.",
-  "polarity.swapped": "A+ und B- sind vertauscht (erkannt über Unit {unit}). Die beiden Adern tauschen.",
   "polarity.suspect": "A+ und B- sind wahrscheinlich vertauscht: Es kamen nur leere Bytes zurück ({bytes}). Die beiden Adern tauschen und erneut testen. Eine fehlende Masse oder ein fehlender Bias-Widerstand kann genauso aussehen.",
   "polarity.garbled": "Es kamen Bytes, aber keine gültige Antwort ({bytes}). Baudrate, Parität und A/B-Verdrahtung prüfen.",
   "polarity.silent": "Es kam nichts zurück, daher lässt sich die Polarität von hier aus nicht bestimmen. Die Adern A+ und B- tauschen und erneut testen: Antwortet dann ein Gerät, waren sie vertauscht.",

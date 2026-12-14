@@ -871,7 +871,6 @@
   "polarity.check_hint": "若沒有任何回應，也會尋找 A+ 與 B- 線接反的跡象。",
   "polarity.test": "測試極性",
   "polarity.ok": "極性正確：單元 {unit} 已回應。",
-  "polarity.swapped": "A+ 與 B- 接反了（透過單元 {unit} 偵測到）。請對調兩條線。",
   "polarity.suspect": "A+ 與 B- 很可能接反了：只收到空位元組（{bytes}）。請對調兩條線後重新測試。缺少接地或偏壓電阻也可能出現相同情況。",
   "polarity.garbled": "收到了位元組，但沒有有效回應（{bytes}）。請檢查鮑率、同位元與 A/B 接線。",
   "polarity.silent": "沒有收到任何資料，因此無法從這裡判斷極性。請對調 A+ 與 B- 線後重新測試：若裝置開始回應，代表原本接反了。",

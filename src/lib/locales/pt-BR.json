@@ -871,7 +871,6 @@
   "polarity.check_hint": "Se nada responder, procura também sinais de que os fios A+ e B- estão invertidos.",
   "polarity.test": "Testar polaridade",
   "polarity.ok": "A polaridade está correta: a unidade {unit} respondeu.",
-  "polarity.swapped": "Os fios A+ e B- estão invertidos (detectado pela unidade {unit}). Inverta os dois fios.",
   "polarity.suspect": "Os fios A+ e B- provavelmente estão invertidos: só chegaram bytes vazios ({bytes}). Inverta os dois fios e teste novamente. A falta de terra ou de resistor de polarização pode dar o mesmo sinal.",
   "polarity.garbled": "Chegaram bytes, mas nenhuma resposta válida ({bytes}). Verifique a velocidade, a paridade e a ligação A/B.",
   "polarity.silent": "Nada chegou, então não dá para saber a polaridade daqui. Inverta os fios A+ e B- e teste novamente: se um dispositivo passar a responder, estavam invertidos.",

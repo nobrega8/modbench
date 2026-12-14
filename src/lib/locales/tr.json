@@ -871,7 +871,6 @@
   "polarity.check_hint": "Hiçbir şey yanıt vermezse A+ ve B- tellerinin ters olduğuna dair belirtileri de arar.",
   "polarity.test": "Polariteyi test et",
   "polarity.ok": "Polarite doğru: {unit} numaralı birim yanıt verdi.",
-  "polarity.swapped": "A+ ve B- ters ({unit} numaralı birimle saptandı). İki teli değiştirin.",
   "polarity.suspect": "A+ ve B- büyük olasılıkla ters: yalnızca boş baytlar geldi ({bytes}). İki teli değiştirip yeniden test edin. Eksik toprak veya öngerilim direnci de aynı görünebilir.",
   "polarity.garbled": "Bayt geldi ama geçerli yanıt yok ({bytes}). Baud hızını, pariteyi ve A/B bağlantısını kontrol edin.",
   "polarity.silent": "Hiçbir şey gelmedi, bu yüzden polarite buradan anlaşılamıyor. A+ ve B- tellerini değiştirip yeniden test edin: bir cihaz yanıt verirse teller tersmiş.",

@@ -871,7 +871,6 @@
   "polarity.check_hint": "Ha semmi nem válaszol, az A+ és B- vezetékek felcserélésének jeleit is keresi.",
   "polarity.test": "Polaritás tesztelése",
   "polarity.ok": "A polaritás helyes: a(z) {unit} egység válaszolt.",
-  "polarity.swapped": "Az A+ és B- fel van cserélve (a(z) {unit} egység alapján). Cserélje meg a két vezetéket.",
   "polarity.suspect": "Az A+ és B- valószínűleg fel van cserélve: csak üres bájtok érkeztek ({bytes}). Cserélje meg a két vezetéket, és tesztelje újra. A hiányzó földelés vagy előfeszítő ellenállás ugyanígy nézhet ki.",
   "polarity.garbled": "Érkeztek bájtok, de érvényes válasz nem ({bytes}). Ellenőrizze az átviteli sebességet, a paritást és az A/B bekötést.",
   "polarity.silent": "Semmi nem érkezett, ezért innen nem állapítható meg a polaritás. Cserélje meg az A+ és B- vezetéket, és tesztelje újra: ha ekkor válaszol egy eszköz, fel voltak cserélve.",

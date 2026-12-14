@@ -1011,10 +1011,29 @@ pub async fn scan_serial(
     .await
 }
 
+/// Opens a serial port that was closed just before. Windows lets go of it a
+/// moment after the drop, and refuses to open it until then.
+async fn reopen_serial(
+    port: &str,
+    baudrate: u32,
+    parity: modbus::Parity,
+    data_bits: u8,
+    stop_bits: u8,
+) -> Result<Box<dyn modbus::SerialLink>, ModbusError> {
+    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(1);
+    loop {
+        match modbus::open_serial(port, baudrate, parity, data_bits, stop_bits) {
+            Err(_) if tokio::time::Instant::now() < deadline => {
+                tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+            }
+            opened => return opened,
+        }
+    }
+}
+
 /// Listens to a serial line for signs of swapped A/B wires (see `polarity`).
-/// Without a reply it goes on to ask with inverted requests. `after_scan`
-/// says the units were just asked the normal way, so a few are enough to hear
-/// the line. Each unit ID about to be asked is sent as a `scan-progress`
+/// `after_scan` says the units were just asked the normal way, so a few are
+/// enough to hear the line. Each unit ID about to be asked is sent as a `scan-progress`
 /// event; `cancel_scan` stops it.
 #[tauri::command]
 pub async fn check_polarity(
@@ -1056,33 +1075,8 @@ pub async fn check_polarity(
     } else {
         to
     };
-    let mut link = modbus::open_serial(&port, baudrate, parity, data_bits, stop_bits)?;
-    let mut found =
-        crate::polarity::check(link.as_mut(), from, heard_to, wait, cancel, progress).await?;
-    drop(link);
-    if found.verdict == crate::polarity::Verdict::Ok
-        || cancel.load(std::sync::atomic::Ordering::Relaxed)
-    {
-        return Ok(found);
-    }
-    // Not every adapter opens that fast: then what was heard stands.
-    let fast = baudrate.saturating_mul(crate::polarity::OVERSAMPLE);
-    if let Ok(mut link) = modbus::open_serial(&port, fast, modbus::Parity::N, 8, 1) {
-        let line = crate::polarity::Line {
-            baudrate,
-            parity,
-            data_bits,
-            stop_bits,
-        };
-        let unit =
-            crate::polarity::check_inverted(link.as_mut(), line, from, to, wait, cancel, progress)
-                .await?;
-        if unit.is_some() {
-            found.verdict = crate::polarity::Verdict::Swapped;
-            found.unit = unit;
-        }
-    }
-    Ok(found)
+    let mut link = reopen_serial(&port, baudrate, parity, data_bits, stop_bits).await?;
+    crate::polarity::check(link.as_mut(), from, heard_to, wait, cancel, progress).await
 }
 
 /// Looks for Modbus TCP devices on a range of addresses. Each address that

@@ -8,13 +8,11 @@
 <p class={check.verdict} role="status">
   {check.verdict === "ok"
     ? t("polarity.ok", { unit: check.unit ?? "" })
-    : check.verdict === "swapped"
-      ? t("polarity.swapped", { unit: check.unit ?? "" })
-      : check.verdict === "suspect"
-        ? t("polarity.suspect", { bytes: check.heard })
-        : check.verdict === "garbled"
-          ? t("polarity.garbled", { bytes: check.heard })
-          : t("polarity.silent")}
+    : check.verdict === "suspect"
+      ? t("polarity.suspect", { bytes: check.heard })
+      : check.verdict === "garbled"
+        ? t("polarity.garbled", { bytes: check.heard })
+        : t("polarity.silent")}
 </p>
 
 <style>
@@ -27,7 +25,6 @@
     color: var(--ok);
   }
 
-  .swapped,
   .suspect {
     color: var(--bad);
   }

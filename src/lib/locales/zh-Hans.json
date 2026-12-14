@@ -871,7 +871,6 @@
   "polarity.check_hint": "如果没有任何应答，还会查找 A+ 和 B- 线接反的迹象。",
   "polarity.test": "测试极性",
   "polarity.ok": "极性正确：单元 {unit} 已应答。",
-  "polarity.swapped": "A+ 和 B- 接反了（通过单元 {unit} 检出）。请对调两根线。",
   "polarity.suspect": "A+ 和 B- 很可能接反了：只收到空字节（{bytes}）。请对调两根线后重新测试。缺少地线或偏置电阻也可能出现同样现象。",
   "polarity.garbled": "收到了字节，但没有有效应答（{bytes}）。请检查波特率、校验位和 A/B 接线。",
   "polarity.silent": "没有收到任何数据，因此无法从这里判断极性。请对调 A+ 和 B- 线后重新测试：如果设备开始应答，说明之前接反了。",

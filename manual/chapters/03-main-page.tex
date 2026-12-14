@@ -199,13 +199,11 @@ reconnect, and goes on where it stopped.
 
 On a serial line with RTU framing, \ui{Check A/B polarity} looks for swapped
 RS-485 wires when nothing answers; \ui{A/B polarity} in the Tools does the same
-on its own. A valid reply proves that the wires are right. Without one, the
-requests are sent again upside down, at ten times the baud rate, so that a
-device with swapped wires can read them: a reaction proves they are swapped.
-This needs an adapter that accepts such a baud rate. Otherwise, if only empty
-bytes (\val{00} or \val{FF}) come back, A+ and B- are probably swapped, although a
-missing ground or bias resistor can look the same. If nothing comes back, the
-polarity cannot be told: swap the two wires and try again.
+on its own. A valid reply proves that the wires are right. Without one, if only
+empty bytes (\val{00} or \val{FF}) come back, A+ and B- are probably swapped,
+although a missing ground or bias resistor can look the same. If nothing comes
+back, the wires may still be swapped: swap the two and try again. If a device
+then answers, they were.
 
 With \ui{Identify devices} (on by default), each device that answers is also
 asked what it is: Read Device Identification (FC43), Report Server ID (FC17)

@@ -19,7 +19,7 @@ export type Value = boolean | number | string;
 
 /** What the line said about the A/B wires. */
 export interface PolarityCheck {
-  verdict: "ok" | "swapped" | "suspect" | "garbled" | "silent";
+  verdict: "ok" | "suspect" | "garbled" | "silent";
   /** The unit ID that answered, or reacted. */
   unit: number | null;
   /** Bytes heard instead of a reply, in hexadecimal. */

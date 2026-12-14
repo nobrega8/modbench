@@ -871,7 +871,6 @@
   "polarity.check_hint": "Si rien ne répond, cherche aussi des signes d'inversion des fils A+ et B-.",
   "polarity.test": "Tester la polarité",
   "polarity.ok": "La polarité est correcte : l'unité {unit} a répondu.",
-  "polarity.swapped": "A+ et B- sont inversés (détecté avec l'unité {unit}). Inversez les deux fils.",
   "polarity.suspect": "A+ et B- sont probablement inversés : seuls des octets vides sont revenus ({bytes}). Inversez les deux fils et recommencez. L'absence de masse ou de résistance de polarisation peut donner le même signe.",
   "polarity.garbled": "Des octets sont arrivés, mais aucune réponse valide ({bytes}). Vérifiez la vitesse, la parité et le câblage A/B.",
   "polarity.silent": "Rien n'est revenu : la polarité ne peut pas être déterminée d'ici. Inversez les fils A+ et B- et recommencez : si un appareil répond alors, ils étaient inversés.",

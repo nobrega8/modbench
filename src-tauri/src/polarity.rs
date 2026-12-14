@@ -1,18 +1,13 @@
 //! Looks for swapped A/B (D+/D-) wires on an RS-485 line.
 //!
-//! A valid reply to a request proves the wires are right. Without one, two
-//! things tell about swapped wires:
+//! A valid reply to a request proves the wires are right. Without one, the
+//! line often idles inverted at the adapter, which then receives empty bytes
+//! (0x00 or 0xFF) after each request. That is only a hint: the sure test is to
+//! swap the two wires and ask again.
 //!
-//! - [`check`] listens: the line then often idles inverted at the adapter,
-//!   which receives empty bytes (0x00 or 0xFF) after each request. A hint.
-//! - [`check_inverted`] sends the request upside down, so that a swapped
-//!   device reads it the right way round. A reaction is the proof.
-//!
-//! A UART cannot invert its start and stop bits, so the inverted request goes
-//! out at ten times the baud rate (8N1): each of our characters draws one bit
-//! of the device's, 0x00 (mostly low) for its 1 and 0xFF (mostly high) for
-//! its 0. The device samples the middle of each bit and never sees the edges
-//! our start and stop bits leave.
+//! Sending the request upside down, at ten times the baud rate, was tried and
+//! dropped: a swapped device on real hardware (Lovato DCRG8, FTDI adapter)
+//! never reacted to it.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
@@ -21,7 +16,7 @@ use serde::Serialize;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::time::{Instant, timeout, timeout_at};
 
-use crate::modbus::{ModbusError, Parity, SerialLink};
+use crate::modbus::{ModbusError, SerialLink};
 use crate::serve::crc16;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -29,8 +24,6 @@ use crate::serve::crc16;
 pub enum Verdict {
     /// A device answered.
     Ok,
-    /// A device reacted to an inverted request.
-    Swapped,
     /// Mostly empty bytes came back.
     Suspect,
     /// Other bytes came back, but no valid reply.
@@ -42,7 +35,7 @@ pub enum Verdict {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct PolarityCheck {
     pub verdict: Verdict,
-    /// The unit ID that answered, or reacted.
+    /// The unit ID that answered.
     pub unit: Option<u8>,
     /// Some of the bytes heard instead of a reply, in hexadecimal.
     pub heard: String,
@@ -147,110 +140,6 @@ pub async fn check(
     })
 }
 
-/// The line settings of the device, to draw its bits with.
-#[derive(Debug, Clone, Copy)]
-pub struct Line {
-    pub baudrate: u32,
-    pub parity: Parity,
-    pub data_bits: u8,
-    pub stop_bits: u8,
-}
-
-/// Times faster than the device the port runs for [`check_inverted`].
-pub const OVERSAMPLE: u32 = 10;
-
-/// The characters that put `frame` on the line upside down. The idle before
-/// it is the gap between frames; little follows it, as the device's answer
-/// must find our transmitter off.
-fn inverted(frame: &[u8], line: Line) -> Vec<u8> {
-    let mut bits = vec![true; 40];
-    for &byte in frame {
-        bits.push(false);
-        let data = (0..line.data_bits).map(|i| byte >> i & 1 != 0);
-        bits.extend(data.clone());
-        let odd = data.filter(|&one| one).count() % 2 == 1;
-        match line.parity {
-            Parity::N => {}
-            Parity::E => bits.push(odd),
-            Parity::O => bits.push(!odd),
-        }
-        bits.extend((0..line.stop_bits).map(|_| true));
-    }
-    bits.extend([true; 2]);
-    bits.iter()
-        .map(|&one| if one { 0x00 } else { 0xFF })
-        .collect()
-}
-
-/// Sends `frame` upside down and counts the bytes heard within `wait` of
-/// having sent it.
-async fn heard_after(
-    link: &mut dyn SerialLink,
-    frame: &[u8],
-    line: Line,
-    wait: Duration,
-) -> Result<usize, ModbusError> {
-    let mut buf = [0u8; 256];
-    // Late bytes of the previous request.
-    while let Ok(Ok(1..)) = timeout(Duration::from_millis(5), link.read(&mut buf)).await {}
-    let chars = inverted(frame, line);
-    let sending =
-        Duration::from_secs_f64(chars.len() as f64 * 10.0 / f64::from(line.baudrate * OVERSAMPLE));
-    let deadline = Instant::now() + sending + wait;
-    link.write_all(&chars).await?;
-    link.flush().await?;
-    let mut heard = 0;
-    while let Ok(read) = timeout_at(deadline, link.read(&mut buf)).await {
-        match read? {
-            0 => break,
-            n => heard += n,
-        }
-    }
-    Ok(heard)
-}
-
-/// Asks the units `from..=to` with inverted requests, on a port open at
-/// [`OVERSAMPLE`] times the baud rate (8N1), and returns the first that
-/// reacts. The answer of a swapped device arrives inverted and unreadable, so
-/// only its bytes are counted, against those of the same request with a wrong
-/// CRC, which no device answers: an echo or the noise of the line turning
-/// round shows in both.
-pub async fn check_inverted(
-    link: &mut dyn SerialLink,
-    line: Line,
-    from: u8,
-    to: u8,
-    wait: Duration,
-    cancel: &AtomicBool,
-    progress: impl Fn(u8),
-) -> Result<Option<u8>, ModbusError> {
-    for unit in from.max(1)..=to {
-        if cancel.load(Ordering::Relaxed) {
-            break;
-        }
-        progress(unit);
-        let mut request = vec![unit, 0x03, 0, 0, 0, 1];
-        request.extend(crc16(&request).to_le_bytes());
-        let mut wrong = request.clone();
-        wrong[7] ^= 0xFF;
-
-        let mut reacted = true;
-        // Twice in a row, so that one burst of noise is not taken for it.
-        for _ in 0..2 {
-            let heard = heard_after(link, &request, line, wait).await?;
-            // The shortest reply, an exception, makes at least this many.
-            reacted = heard >= 4 && heard >= heard_after(link, &wrong, line, wait).await? + 4;
-            if !reacted {
-                break;
-            }
-        }
-        if reacted {
-            return Ok(Some(unit));
-        }
-    }
-    Ok(None)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -306,69 +195,6 @@ mod tests {
         assert_eq!(against(|r| r.to_vec()).await.verdict, Verdict::Silent);
         let lone = against(|r| if r[0] == 2 { vec![0x00] } else { Vec::new() }).await;
         assert_eq!(lone.verdict, Verdict::Silent);
-    }
-
-    const LINE: Line = Line {
-        baudrate: 9600,
-        parity: Parity::E,
-        data_bits: 8,
-        stop_bits: 1,
-    };
-
-    /// What a swapped device reads in the characters of an inverted request.
-    fn read_by_the_device(chars: &[u8]) -> Vec<u8> {
-        let mut bits = chars.iter().map(|&c| c == 0x00);
-        let mut frame = Vec::new();
-        // Each byte starts at the first 0 after the idle line.
-        while bits.any(|one| !one) {
-            let data: Vec<bool> = bits.by_ref().take(8).collect();
-            let byte = (0..8).fold(0u8, |b, i| b | u8::from(data[i]) << i);
-            let parity = bits.next().unwrap();
-            assert_eq!(parity, byte.count_ones() % 2 == 1, "even parity");
-            assert!(bits.next().unwrap(), "stop bit");
-            frame.push(byte);
-        }
-        frame
-    }
-
-    /// Runs an inverted check of units 1..=4 against a line that gives
-    /// `answer` bytes back for each frame the swapped device would read.
-    async fn inverted_against(answer: impl Fn(&[u8]) -> usize + Send + 'static) -> Option<u8> {
-        let (mut link, mut device) = tokio::io::duplex(1024);
-        tokio::spawn(async move {
-            // Eight bytes of 11 bits, between 40 and 2 idle ones.
-            let mut chars = [0u8; 130];
-            while device.read_exact(&mut chars).await.is_ok() {
-                let heard = vec![0x5A; answer(&read_by_the_device(&chars))];
-                if device.write_all(&heard).await.is_err() {
-                    break;
-                }
-            }
-        });
-        let cancel = AtomicBool::new(false);
-        let wait = Duration::from_millis(20);
-        check_inverted(&mut link, LINE, 1, 4, wait, &cancel, |_| {})
-            .await
-            .unwrap()
-    }
-
-    fn crc_is_right(frame: &[u8]) -> bool {
-        let (body, crc) = frame.split_at(frame.len() - 2);
-        crc16(body).to_le_bytes() == *crc
-    }
-
-    #[tokio::test]
-    async fn a_reaction_to_an_inverted_request_names_the_swapped_device() {
-        let unit = inverted_against(|f| if f[0] == 3 && crc_is_right(f) { 7 } else { 0 }).await;
-        assert_eq!(unit, Some(3));
-    }
-
-    #[tokio::test]
-    async fn noise_and_echo_are_not_a_reaction() {
-        assert_eq!(inverted_against(|_| 0).await, None);
-        assert_eq!(inverted_against(|_| 1).await, None);
-        // As many bytes whether the request is sound or not.
-        assert_eq!(inverted_against(|_| 130).await, None);
     }
 
     #[tokio::test]
