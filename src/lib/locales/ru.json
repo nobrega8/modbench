@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} во времени",
   "writegrid.tick_the_coils_to": "Отметьте катушки, которые нужно включить.",
   "writegrid.values_are_sent_as": "Значения отправляются 16-битными словами: десятичные, отрицательные, 0x… или …h.",
-  "writegrid.press_start_to_write": "Нажмите «Старт», чтобы записать катушек: {count}, начиная с адреса {address}.",
-  "writegrid.press_start_to_write2": "Нажмите «Старт», чтобы записать регистров: {count}, начиная с адреса {address}.",
+  "writegrid.press_start_to_write": "Нажмите «Записать», чтобы записать катушек: {count}, начиная с адреса {address}.",
+  "writegrid.press_start_to_write2": "Нажмите «Записать», чтобы записать регистров: {count}, начиная с адреса {address}.",
   "writegrid.address_address": "Адрес {address}",
   "writegrid.value_for_address_address": "Значение по адресу {address}",
   "writegrid.address_address_hex_h": "Адрес {address} · {hex}h",
@@ -1498,5 +1498,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "Отправить «{name}» по адресу {address}? Все значения равны 0.",
+  "legend.changed": "Изменено"
 }

@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "समय के साथ {names}",
   "writegrid.tick_the_coils_to": "चालू करने के लिए कॉइल पर निशान लगाएँ।",
   "writegrid.values_are_sent_as": "मान 16-बिट शब्दों के रूप में भेजे जाते हैं: दशमलव, ऋणात्मक, 0x… या …h।",
-  "writegrid.press_start_to_write": "पता {address} से {count} कॉइल लिखने के लिए शुरू करें दबाएँ।",
-  "writegrid.press_start_to_write2": "पता {address} से {count} रजिस्टर लिखने के लिए शुरू करें दबाएँ।",
+  "writegrid.press_start_to_write": "पता {address} से {count} कॉइल लिखने के लिए लिखें दबाएँ।",
+  "writegrid.press_start_to_write2": "पता {address} से {count} रजिस्टर लिखने के लिए लिखें दबाएँ।",
   "writegrid.address_address": "पता {address}",
   "writegrid.value_for_address_address": "पता {address} का मान",
   "writegrid.address_address_hex_h": "पता {address} · {hex}h",
@@ -1488,5 +1488,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "\"{name}\" को पता {address} पर भेजें? सभी मान 0 हैं।",
+  "legend.changed": "बदला"
 }

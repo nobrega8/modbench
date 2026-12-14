@@ -283,3 +283,18 @@ describe("network interface", () => {
     bench.localAddress = "";
   });
 });
+
+describe("repeating a manual write", () => {
+  it("is off until asked for, apart from the reading loop", () => {
+    bench.source = "manual";
+    bench.fc = 3;
+    bench.setLoop(true);
+    bench.fc = 16;
+    expect(bench.looping).toBe(false);
+    bench.setLoop(true);
+    expect(bench.looping).toBe(true);
+    bench.setLoop(false);
+    bench.fc = 3;
+    expect(bench.looping).toBe(true);
+  });
+});

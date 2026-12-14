@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} zamana göre",
   "writegrid.tick_the_coils_to": "Açılacak bobinleri işaretleyin.",
   "writegrid.values_are_sent_as": "Değerler 16 bitlik sözcükler olarak gönderilir: ondalık, negatif, 0x… veya …h.",
-  "writegrid.press_start_to_write": "{address} adresinden başlayarak {count} bobin yazmak için Başlat'a basın.",
-  "writegrid.press_start_to_write2": "{address} adresinden başlayarak {count} yazmaç yazmak için Başlat'a basın.",
+  "writegrid.press_start_to_write": "{address} adresinden başlayarak {count} bobin yazmak için Yaz'a basın.",
+  "writegrid.press_start_to_write2": "{address} adresinden başlayarak {count} yazmaç yazmak için Yaz'a basın.",
   "writegrid.address_address": "Adres {address}",
   "writegrid.value_for_address_address": "{address} adresinin değeri",
   "writegrid.address_address_hex_h": "Adres {address} · {hex}h",
@@ -1488,5 +1488,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "\"{name}\" {address} adresine gönderilsin mi? Tüm değerler 0.",
+  "legend.changed": "Değişti"
 }

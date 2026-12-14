@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} ao longo do tempo",
   "writegrid.tick_the_coils_to": "Assinale as bobinas a ligar.",
   "writegrid.values_are_sent_as": "Os valores são enviados como palavras de 16 bits: decimal, negativo, 0x… ou …h.",
-  "writegrid.press_start_to_write": "Prima Iniciar para escrever {count} bobinas a partir do endereço {address}.",
-  "writegrid.press_start_to_write2": "Prima Iniciar para escrever {count} registos a partir do endereço {address}.",
+  "writegrid.press_start_to_write": "Prima Escrever para escrever {count} bobinas a partir do endereço {address}.",
+  "writegrid.press_start_to_write2": "Prima Escrever para escrever {count} registos a partir do endereço {address}.",
   "writegrid.address_address": "Endereço {address}",
   "writegrid.value_for_address_address": "Valor do endereço {address}",
   "writegrid.address_address_hex_h": "Endereço {address} · {hex}h",
@@ -1488,5 +1488,7 @@
   "maptable.outside_firmware": "fora do fw",
   "maptable.outside_firmware_hint": "O mapa não atribui este registo ao firmware do dispositivo (só em {range}). É lido porque o intervalo de firmware é ignorado.",
   "logview.hide_site": "Omitir ID da unidade e ligação",
-  "logview.hide_site_hint": "Num registo CSV guardado, omite o ID da unidade e os dados da ligação, para registos que vão ser partilhados."
+  "logview.hide_site_hint": "Num registo CSV guardado, omite o ID da unidade e os dados da ligação, para registos que vão ser partilhados.",
+  "state.send_zeros": "Enviar «{name}» para o endereço {address}? Todos os valores são 0.",
+  "legend.changed": "Alterado"
 }

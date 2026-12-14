@@ -57,6 +57,10 @@
   );
 
   const where = $derived(bench.connectionText);
+  // The button says what it is about to do to the device.
+  const startLabel = $derived(
+    bench.isWrite ? t("state.write") : t("test.start"),
+  );
 </script>
 
 <StepCard step={3} title={t("step.test")} grow>
@@ -68,7 +72,7 @@
       class="run"
       class:stop={bench.running}
       disabled={!bench.running && blocked !== null}
-      title={bench.running ? t("test.stop") : (blocked ?? t("test.start"))}
+      title={bench.running ? t("test.stop") : (blocked ?? startLabel)}
       onclick={() => (bench.running ? bench.stop() : bench.start())}
     >
       <span
@@ -76,7 +80,7 @@
         class:shown={!bench.running}
         aria-hidden={bench.running}
       >
-        <Icon name="play" size={14} />{t("test.start")}
+        <Icon name={bench.isWrite ? "write" : "play"} size={14} />{startLabel}
       </span>
       <span
         class="face"

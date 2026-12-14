@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} w czasie",
   "writegrid.tick_the_coils_to": "Zaznacz cewki do włączenia.",
   "writegrid.values_are_sent_as": "Wartości są wysyłane jako słowa 16-bitowe: dziesiętnie, ujemne, 0x… lub …h.",
-  "writegrid.press_start_to_write": "Naciśnij Start, aby zapisać {count} cewek od adresu {address}.",
-  "writegrid.press_start_to_write2": "Naciśnij Start, aby zapisać {count} rejestrów od adresu {address}.",
+  "writegrid.press_start_to_write": "Naciśnij Zapisz, aby zapisać {count} cewek od adresu {address}.",
+  "writegrid.press_start_to_write2": "Naciśnij Zapisz, aby zapisać {count} rejestrów od adresu {address}.",
   "writegrid.address_address": "Adres {address}",
   "writegrid.value_for_address_address": "Wartość adresu {address}",
   "writegrid.address_address_hex_h": "Adres {address} · {hex}h",
@@ -1498,5 +1498,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "Wysłać „{name}” pod adres {address}? Wszystkie wartości to 0.",
+  "legend.changed": "Zmienione"
 }

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t } from "#lib/i18n.svelte.ts";
   import Select from "./Select.svelte";
+  import ChangedLegend from "./ChangedLegend.svelte";
+  import { orderPreview } from "#lib/decoder.ts";
   import { areaAccess, formatAddress, hex } from "#lib/format.ts";
   import { slidePill } from "#lib/motion.ts";
   import { settings } from "#lib/settings.svelte.ts";
@@ -53,6 +55,17 @@
   );
   /** Bits of holding registers can be switched one at a time. */
   const writable = $derived(read?.area === "holding" && !settings.readOnly);
+  /** The order's name, with what it makes of the first pair read that is not
+   * all zeros. */
+  function orderLabel(o: ByteOrder): string {
+    const v = read?.data.kind === "registers" ? read.data.values : [];
+    for (let i = 0; i + 1 < v.length; i += 2) {
+      if (v[i] || v[i + 1])
+        return `${o} · ${orderPreview([v[i], v[i + 1]], format, o) ?? ""}`;
+    }
+    return o;
+  }
+
   let bitError = $state<string | null>(null);
   let writing = $state<string | null>(null);
 
@@ -405,7 +418,7 @@
         <Select
           bind:value={bench.gridOrder}
           label={t("req.byteOrder")}
-          options={orders.map((o) => ({ value: o, label: o }))}
+          options={orders.map((o) => ({ value: o, label: orderLabel(o) }))}
         />
       </label>
     {/if}
@@ -438,6 +451,7 @@
       </button>
     </div>
   {/if}
+  <ChangedLegend />
   <span class="spacer"></span>
   <SnapshotBar
     kind="read"

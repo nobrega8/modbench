@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t, td } from "#lib/i18n.svelte.ts";
+  import { orderPreview } from "#lib/decoder.ts";
   import { FUNCTION_NAME } from "#lib/format.ts";
   import { fieldIn, slidePill } from "#lib/motion.ts";
   import { bench } from "#lib/state.svelte.ts";
@@ -19,6 +20,27 @@
   const single = $derived(bench.fc === 5 || bench.fc === 6);
   let scanOpen = $state(false);
 
+  /** A wide register already read, whose value shows what each order gives. */
+  const sample = $derived.by(() => {
+    for (const [i, reg] of (bench.map?.map.registers ?? []).entries()) {
+      const r = bench.mapResults.get(i);
+      if (r?.raw?.kind !== "registers" || r.sentinel || reg.scale_factor)
+        continue;
+      const words = r.raw.values;
+      if (!words.some((w) => w !== 0)) continue;
+      if (orderPreview(words, reg.type, "ABCD") === null) continue;
+      return { reg, words };
+    }
+    return null;
+  });
+
+  function orderLabel(order: ByteOrder): string {
+    if (!sample) return order;
+    const { reg, words } = sample;
+    const value = orderPreview(words, reg.type, order, reg.scale, reg.offset);
+    return `${order} · ${reg.name} = ${value}`;
+  }
+
   function setSource(source: "manual" | "map") {
     if (bench.source === source) return;
     bench.source = source;
@@ -26,6 +48,7 @@
   }
 
   function onFunction() {
+    bench.writeLoop = false;
     if (single) bench.setQuantity(1);
     else if (bench.quantity > maxQuantity) bench.setQuantity(maxQuantity);
     else bench.saveRequest();
@@ -171,7 +194,7 @@
               value: "",
               label: `${t("req.fromMap")}${bench.map ? ` (${bench.map.map.meta.byte_order ?? "ABCD"})` : ""}`,
             },
-            ...orders.map((o) => ({ value: o, label: o })),
+            ...orders.map((o) => ({ value: o, label: orderLabel(o) })),
           ]}
           onchange={(v) =>
             bench.setOrderOverride((v || null) as ByteOrder | null)}
@@ -185,7 +208,7 @@
           type="checkbox"
           class="switch"
           role="switch"
-          checked={bench.loop}
+          checked={bench.looping}
           onchange={(e) => bench.setLoop(e.currentTarget.checked)}
           disabled={locked}
         />
@@ -195,9 +218,9 @@
            place instead of jumping when the field comes and goes -->
       <label
         class="every"
-        class:off={!bench.loop}
-        inert={!bench.loop}
-        aria-hidden={!bench.loop}
+        class:off={!bench.looping}
+        inert={!bench.looping}
+        aria-hidden={!bench.looping}
         title={t("req.every.hint")}
       >
         {t("req.every")}

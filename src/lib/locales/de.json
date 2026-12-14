@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} über die Zeit",
   "writegrid.tick_the_coils_to": "Die einzuschaltenden Coils ankreuzen.",
   "writegrid.values_are_sent_as": "Werte werden als 16-Bit-Wörter gesendet: dezimal, negativ, 0x… oder …h.",
-  "writegrid.press_start_to_write": "Start drücken, um {count} Coils ab Adresse {address} zu schreiben.",
-  "writegrid.press_start_to_write2": "Start drücken, um {count} Register ab Adresse {address} zu schreiben.",
+  "writegrid.press_start_to_write": "Schreiben drücken, um {count} Coils ab Adresse {address} zu schreiben.",
+  "writegrid.press_start_to_write2": "Schreiben drücken, um {count} Register ab Adresse {address} zu schreiben.",
   "writegrid.address_address": "Adresse {address}",
   "writegrid.value_for_address_address": "Wert für Adresse {address}",
   "writegrid.address_address_hex_h": "Adresse {address} · {hex}h",
@@ -1488,5 +1488,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "„{name}“ an Adresse {address} senden? Alle Werte sind 0.",
+  "legend.changed": "Geändert"
 }

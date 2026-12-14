@@ -233,6 +233,9 @@ class Bench {
   address = $state(0);
   quantity = $state(10);
   loop = $state(true);
+  /** Repeating a manual write is asked for each time: off until switched on,
+   * and never remembered. */
+  writeLoop = $state(false);
   writeValues = $state<number[]>(Array(10).fill(0));
   /** Raw: a map is only ever replaced, never edited in place, and a deep
    * proxy over thousands of registers makes every read slow. */
@@ -559,8 +562,8 @@ class Bench {
   }
 
   /** Asks before a write when Settings require it; true to go ahead. */
-  async confirmWrite(what: string): Promise<boolean> {
-    if (!settings.confirmWrites) return true;
+  async confirmWrite(what: string, always = false): Promise<boolean> {
+    if (!always && !settings.confirmWrites) return true;
     return ask(t("state.write.body", { what }), {
       title: t("state.write.title"),
       kind: "warning",
@@ -825,7 +828,21 @@ class Bench {
     this.persistDevice();
   }
 
+  /** A manual request that writes, rather than a read or a device map. */
+  get isWrite(): boolean {
+    return this.source === "manual" && !this.isRead;
+  }
+
+  /** Whether the next run repeats. */
+  get looping(): boolean {
+    return this.isWrite ? this.writeLoop : this.loop;
+  }
+
   setLoop(on: boolean) {
+    if (this.isWrite) {
+      this.writeLoop = on;
+      return;
+    }
     this.loop = on;
     this.persistDevice();
     this.saveRequest();
@@ -897,11 +914,15 @@ class Bench {
         };
         return;
       }
+      // All zeros is what the grid holds before anything is filled in: always
+      // asked, whatever the setting.
+      const zeros = this.writeValues.every((v) => !v);
       const ok = await this.confirmWrite(
-        t("state.send", {
+        t(zeros ? "state.send_zeros" : "state.send", {
           name: FUNCTION_NAME[this.fc],
           address: this.address,
         }),
+        zeros,
       );
       if (!ok) return;
     }
@@ -934,7 +955,7 @@ class Bench {
     do {
       const started = Date.now();
       await this.sendOnce();
-      if (!this.loop || !this.running) break;
+      if (!this.looping || !this.running) break;
       if (this.status && !this.status.ok && (await this.lost())) {
         await this.reopen();
         continue;

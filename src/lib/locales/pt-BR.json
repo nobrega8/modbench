@@ -906,8 +906,8 @@
   "trendchart.names_over_time": "{names} ao longo do tempo",
   "writegrid.tick_the_coils_to": "Marque as bobinas a ligar.",
   "writegrid.values_are_sent_as": "Os valores são enviados como palavras de 16 bits: decimal, negativo, 0x… ou …h.",
-  "writegrid.press_start_to_write": "Pressione Iniciar para escrever {count} bobinas a partir do endereço {address}.",
-  "writegrid.press_start_to_write2": "Pressione Iniciar para escrever {count} registradores a partir do endereço {address}.",
+  "writegrid.press_start_to_write": "Pressione Escrever para escrever {count} bobinas a partir do endereço {address}.",
+  "writegrid.press_start_to_write2": "Pressione Escrever para escrever {count} registradores a partir do endereço {address}.",
   "writegrid.address_address": "Endereço {address}",
   "writegrid.value_for_address_address": "Valor do endereço {address}",
   "writegrid.address_address_hex_h": "Endereço {address} · {hex}h",
@@ -1488,5 +1488,7 @@
   "maptable.outside_firmware": "fora do fw",
   "maptable.outside_firmware_hint": "O mapa não atribui este registrador ao firmware do dispositivo (só em {range}). Ele é lido porque a faixa de firmware é ignorada.",
   "logview.hide_site": "Omitir ID da unidade e conexão",
-  "logview.hide_site_hint": "Em um log CSV salvo, omite o ID da unidade e os dados da conexão, para logs que serão compartilhados."
+  "logview.hide_site_hint": "Em um log CSV salvo, omite o ID da unidade e os dados da conexão, para logs que serão compartilhados.",
+  "state.send_zeros": "Enviar «{name}» para o endereço {address}? Todos os valores são 0.",
+  "legend.changed": "Alterado"
 }

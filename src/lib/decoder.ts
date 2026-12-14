@@ -102,6 +102,33 @@ export function wideRows(words: number[]): Row[] {
   return rows;
 }
 
+/** The value `words` hold as `type` in one byte order, to choose the order by
+ * what it gives. Null when the type has no byte order to choose. */
+export function orderPreview(
+  words: number[],
+  type: string,
+  order: ByteOrder,
+  scale = 1,
+  offset = 0,
+): string | null {
+  const size = type.endsWith("32") ? 2 : type.endsWith("64") ? 4 : 0;
+  if (!size || words.length < size) return null;
+  const v = view(normalize(words.slice(0, size), order));
+  const n =
+    type === "int32"
+      ? v.getInt32(0)
+      : type === "uint32"
+        ? v.getUint32(0)
+        : type === "float32"
+          ? v.getFloat32(0)
+          : type === "int64"
+            ? Number(v.getBigInt64(0))
+            : type === "uint64"
+              ? Number(v.getBigUint64(0))
+              : v.getFloat64(0);
+  return float(n * scale + offset, 7);
+}
+
 export interface WordRow {
   hex: string;
   unsigned: number;
