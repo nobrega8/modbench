@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "{names} a lo largo del tiempo",
   "writegrid.tick_the_coils_to": "Marque las bobinas que desea activar.",
   "writegrid.values_are_sent_as": "Los valores se envían como palabras de 16 bits: decimal, negativo, 0x… o …h.",
-  "writegrid.press_start_to_write": "Pulse Iniciar para escribir {count} bobinas desde la dirección {address}.",
-  "writegrid.press_start_to_write2": "Pulse Iniciar para escribir {count} registros desde la dirección {address}.",
+  "writegrid.press_start_to_write": "Pulse Escribir para escribir {count} bobinas desde la dirección {address}.",
+  "writegrid.press_start_to_write2": "Pulse Escribir para escribir {count} registros desde la dirección {address}.",
   "writegrid.address_address": "Dirección {address}",
   "writegrid.value_for_address_address": "Valor de la dirección {address}",
   "writegrid.address_address_hex_h": "Dirección {address} · {hex}h",
@@ -1487,5 +1487,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "¿Enviar «{name}» a la dirección {address}? Todos los valores son 0.",
+  "legend.changed": "Cambiado"
 }

@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "{names} over time",
   "writegrid.tick_the_coils_to": "Tick the coils to switch on.",
   "writegrid.values_are_sent_as": "Values are sent as 16-bit words: decimal, negative, 0x… or …h.",
-  "writegrid.press_start_to_write": "Press Start to write {count} coils from address {address}.",
-  "writegrid.press_start_to_write2": "Press Start to write {count} registers from address {address}.",
+  "writegrid.press_start_to_write": "Press Write to write {count} coils from address {address}.",
+  "writegrid.press_start_to_write2": "Press Write to write {count} registers from address {address}.",
   "writegrid.address_address": "Address {address}",
   "writegrid.value_for_address_address": "Value for address {address}",
   "writegrid.address_address_hex_h": "Address {address} · {hex}h",
@@ -1487,5 +1487,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "Send \"{name}\" to address {address}? Every value is 0.",
+  "legend.changed": "Changed"
 }

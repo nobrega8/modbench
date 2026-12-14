@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { bcd, normalize, parseWords, wideRows, wordRows } from "./decoder";
+import {
+  bcd,
+  normalize,
+  parseWords,
+  orderPreview,
+  wideRows,
+  wordRows,
+} from "./decoder";
 
 describe("decoder", () => {
   it("reads registers as hex or decimal", () => {
@@ -55,5 +62,13 @@ describe("decoder", () => {
       swapped: 0xfeff,
     });
     expect(r.binary).toBe("1111 1111 1111 1110");
+  });
+});
+
+describe("orderPreview", () => {
+  it("shows what each byte order makes of the registers", () => {
+    expect(orderPreview([0x0000, 0x4148], "float32", "CDAB")).toBe("12.5");
+    expect(orderPreview([0x0901, 0x0000], "int32", "CDAB", 0.1)).toBe("230.5");
+    expect(orderPreview([0x0901], "int16", "ABCD")).toBeNull();
   });
 });

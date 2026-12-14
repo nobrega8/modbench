@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "காலப்போக்கில் {names}",
   "writegrid.tick_the_coils_to": "இயக்க வேண்டிய காயில்களைக் குறியிடவும்.",
   "writegrid.values_are_sent_as": "மதிப்புகள் 16-பிட் சொற்களாக அனுப்பப்படும்: தசமம், எதிர்மறை, 0x… அல்லது …h.",
-  "writegrid.press_start_to_write": "முகவரி {address}-இலிருந்து {count} காயில்களை எழுத தொடங்கு அழுத்தவும்.",
-  "writegrid.press_start_to_write2": "முகவரி {address}-இலிருந்து {count} பதிவகங்களை எழுத தொடங்கு அழுத்தவும்.",
+  "writegrid.press_start_to_write": "முகவரி {address}-இலிருந்து {count} காயில்களை எழுத எழுது அழுத்தவும்.",
+  "writegrid.press_start_to_write2": "முகவரி {address}-இலிருந்து {count} பதிவகங்களை எழுத எழுது அழுத்தவும்.",
   "writegrid.address_address": "முகவரி {address}",
   "writegrid.value_for_address_address": "முகவரி {address}-இன் மதிப்பு",
   "writegrid.address_address_hex_h": "முகவரி {address} · {hex}h",
@@ -1487,5 +1487,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "\"{name}\" ஐ முகவரி {address}-க்கு அனுப்பவா? எல்லா மதிப்புகளும் 0.",
+  "legend.changed": "மாறியது"
 }

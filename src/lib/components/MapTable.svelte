@@ -55,6 +55,7 @@
   import Select from "./Select.svelte";
   import { mapStatus } from "./MapStatus.svelte";
   import SnapshotBar from "./SnapshotBar.svelte";
+  import ChangedLegend from "./ChangedLegend.svelte";
   import { differs, shownText, snapText } from "#lib/snapshots.ts";
 
   let { open }: { open: OpenMap } = $props();
@@ -713,6 +714,7 @@
       <Icon name="bookmark" />
     </button>
   {/if}
+  <ChangedLegend />
   <SnapshotBar
     kind="map"
     canTake={bench.mapResults.size > 0}

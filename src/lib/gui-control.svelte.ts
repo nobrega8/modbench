@@ -357,7 +357,7 @@ class AssistantControl {
         // start() runs until the test ends; the answer is the state right after it began.
         void bench.start();
         await new Promise((r) => setTimeout(r, 600));
-        this.log(`Started reading${bench.loop ? " (loop)" : ""}`);
+        this.log(`Started reading${bench.looping ? " (loop)" : ""}`);
         return this.state();
       }
 
@@ -430,7 +430,7 @@ class AssistantControl {
       test: {
         running: bench.running,
         source: bench.source,
-        loop: bench.loop,
+        loop: bench.looping,
         interval_ms: bench.loopMs,
         cycle: bench.lastCycle?.cycle ?? null,
         status: bench.status,

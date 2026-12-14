@@ -69,7 +69,9 @@ The \tab{Write values} tab writes coils and registers.
 \subsection{Without a map}
 
 Choose the function (single or multiple coils, single or multiple
-registers), the start address and the values, then \uiaccent{Write}.
+registers), the start address and the values, then \uiaccent{Write}. It
+writes once, unless \field{Loop command} is switched on for it. The values
+start at \val{0}: writing only zeros is always confirmed first.
 \ui{Copy data to write values} fills the list with the values last read, to
 change one and write them back.
 

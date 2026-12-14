@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "{names} 隨時間變化",
   "writegrid.tick_the_coils_to": "勾選要開啟的線圈。",
   "writegrid.values_are_sent_as": "數值以 16 位元字傳送：十進位、負數、0x… 或 …h。",
-  "writegrid.press_start_to_write": "按開始，從位址 {address} 起寫入 {count} 個線圈。",
-  "writegrid.press_start_to_write2": "按開始，從位址 {address} 起寫入 {count} 個暫存器。",
+  "writegrid.press_start_to_write": "按寫入，從位址 {address} 起寫入 {count} 個線圈。",
+  "writegrid.press_start_to_write2": "按寫入，從位址 {address} 起寫入 {count} 個暫存器。",
   "writegrid.address_address": "位址 {address}",
   "writegrid.value_for_address_address": "位址 {address} 的值",
   "writegrid.address_address_hex_h": "位址 {address} · {hex}h",
@@ -1482,5 +1482,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "將「{name}」傳送到位址 {address}？所有值均為 0。",
+  "legend.changed": "已變更"
 }

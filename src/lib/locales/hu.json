@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "{names} az idő függvényében",
   "writegrid.tick_the_coils_to": "Jelöld be a bekapcsolandó tekercseket.",
   "writegrid.values_are_sent_as": "Az értékek 16 bites szavakként mennek ki: decimális, negatív, 0x… vagy …h.",
-  "writegrid.press_start_to_write": "Nyomd meg az Indítás gombot {count} tekercs írásához a(z) {address} címtől.",
-  "writegrid.press_start_to_write2": "Nyomd meg az Indítás gombot {count} regiszter írásához a(z) {address} címtől.",
+  "writegrid.press_start_to_write": "Nyomd meg az Írás gombot {count} tekercs írásához a(z) {address} címtől.",
+  "writegrid.press_start_to_write2": "Nyomd meg az Írás gombot {count} regiszter írásához a(z) {address} címtől.",
   "writegrid.address_address": "Cím: {address}",
   "writegrid.value_for_address_address": "Érték a(z) {address} címhez",
   "writegrid.address_address_hex_h": "Cím: {address} · {hex}h",
@@ -1487,5 +1487,7 @@
   "maptable.outside_firmware": "fw kívül",
   "maptable.outside_firmware_hint": "A térkép nem jelzi ezt a regisztert az eszköz firmware-éhez (csak itt: {range}). Azért olvassuk, mert a firmware-tartomány figyelmen kívül van hagyva.",
   "logview.hide_site": "Egységazonosító és kapcsolat kihagyása",
-  "logview.hide_site_hint": "Mentett CSV-naplóban az egységazonosító és a kapcsolati adatok kihagyása megosztott naplókhoz."
+  "logview.hide_site_hint": "Mentett CSV-naplóban az egységazonosító és a kapcsolati adatok kihagyása megosztott naplókhoz.",
+  "state.send_zeros": "Elküldi a(z) „{name}” parancsot a(z) {address} címre? Minden érték 0.",
+  "legend.changed": "Megváltozott"
 }

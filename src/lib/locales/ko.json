@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "시간에 따른 {names}",
   "writegrid.tick_the_coils_to": "켤 코일을 체크하세요.",
   "writegrid.values_are_sent_as": "값은 16비트 워드로 전송됩니다(10진수, 음수, 0x… 또는 …h).",
-  "writegrid.press_start_to_write": "시작을 누르면 주소 {address}부터 코일 {count}개를 씁니다.",
-  "writegrid.press_start_to_write2": "시작을 누르면 주소 {address}부터 레지스터 {count}개를 씁니다.",
+  "writegrid.press_start_to_write": "쓰기를 누르면 주소 {address}부터 코일 {count}개를 씁니다.",
+  "writegrid.press_start_to_write2": "쓰기를 누르면 주소 {address}부터 레지스터 {count}개를 씁니다.",
   "writegrid.address_address": "주소 {address}",
   "writegrid.value_for_address_address": "주소 {address}의 값",
   "writegrid.address_address_hex_h": "주소 {address} · {hex}h",
@@ -1482,5 +1482,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "\"{name}\"을(를) 주소 {address}에 보낼까요? 모든 값이 0입니다.",
+  "legend.changed": "변경됨"
 }

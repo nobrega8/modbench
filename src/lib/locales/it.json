@@ -905,8 +905,8 @@
   "trendchart.names_over_time": "{names} nel tempo",
   "writegrid.tick_the_coils_to": "Spunta i coil da attivare.",
   "writegrid.values_are_sent_as": "I valori sono inviati come parole a 16 bit: decimale, negativo, 0x… o …h.",
-  "writegrid.press_start_to_write": "Premi Avvia per scrivere {count} coil dall’indirizzo {address}.",
-  "writegrid.press_start_to_write2": "Premi Avvia per scrivere {count} registri dall’indirizzo {address}.",
+  "writegrid.press_start_to_write": "Premi Scrivi per scrivere {count} coil dall’indirizzo {address}.",
+  "writegrid.press_start_to_write2": "Premi Scrivi per scrivere {count} registri dall’indirizzo {address}.",
   "writegrid.address_address": "Indirizzo {address}",
   "writegrid.value_for_address_address": "Valore dell’indirizzo {address}",
   "writegrid.address_address_hex_h": "Indirizzo {address} · {hex}h",
@@ -1487,5 +1487,7 @@
   "maptable.outside_firmware": "outside fw",
   "maptable.outside_firmware_hint": "The map does not claim this register for the device's firmware (only on {range}). It is read because the firmware range is ignored.",
   "logview.hide_site": "Leave out unit ID and connection",
-  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared."
+  "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
+  "state.send_zeros": "Inviare «{name}» all'indirizzo {address}? Tutti i valori sono 0.",
+  "legend.changed": "Modificato"
 }
