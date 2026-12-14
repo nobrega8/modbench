@@ -17,6 +17,15 @@ export type Parity = "N" | "E" | "O";
 export type Access = "R" | "W" | "RW";
 export type Value = boolean | number | string;
 
+/** What the line said about the A/B wires. */
+export interface PolarityCheck {
+  verdict: "ok" | "swapped" | "suspect" | "garbled" | "silent";
+  /** The unit ID that answered, or reacted. */
+  unit: number | null;
+  /** Bytes heard instead of a reply, in hexadecimal. */
+  heard: string;
+}
+
 export type Transport =
   | {
       kind: "tcp" | "rtuovertcp" | "udp" | "rtuoverudp";

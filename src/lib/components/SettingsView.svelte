@@ -472,9 +472,6 @@
               <span class="name">
                 {t("settingsview.confirm_before_writing_to")}
               </span>
-              <span class="hint">
-                {t("settingsview.ask_before_every_write")}
-              </span>
             </div>
             <input
               type="checkbox"

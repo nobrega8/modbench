@@ -12,6 +12,7 @@ import type {
   ByteOrder,
   ConnectionConfig,
   DeviceIdentity,
+  PolarityCheck,
   FunctionCheck,
   ReadLimit,
   DeviceMap,
@@ -166,6 +167,20 @@ export const api = {
   scanSerial: (scan: SerialScan, paths: string[]) =>
     invoke<SerialHit[]>("scan_serial", { scan, paths }),
   cancelScan: () => invoke<void>("cancel_scan"),
+  checkPolarity: (
+    connection: ConnectionConfig,
+    from: number,
+    to: number,
+    timeoutMs: number,
+    afterScan: boolean,
+  ) =>
+    invoke<PolarityCheck>("check_polarity", {
+      connection,
+      from,
+      to,
+      timeoutMs,
+      afterScan,
+    }),
   scanNetwork: (scan: NetScan) => invoke<NetHit[]>("scan_network", { scan }),
   localInterfaces: () => invoke<LocalInterface[]>("local_interfaces"),
   exportMap: (path: string, format: ExportFormat, options: ExportOptions) =>

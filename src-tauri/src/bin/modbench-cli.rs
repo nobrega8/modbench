@@ -1061,7 +1061,7 @@ fn gui_tools() -> Json {
             "inputSchema": {"type": "object", "properties": {
                 "page": {"type": "string", "enum": ["main", "tools", "library", "settings"]},
                 "tab": {"type": "string", "enum": ["registers", "map", "chart", "write", "raw", "log"]},
-                "tool": {"type": "string", "enum": ["simulator", "gateway", "monitor", "identify", "addresses", "network", "request", "decoder", "frames", "stats", "alarms", "sequence", "player"]}
+                "tool": {"type": "string", "enum": ["simulator", "gateway", "monitor", "identify", "addresses", "network", "polarity", "request", "decoder", "frames", "stats", "alarms", "sequence", "player"]}
             }}
         }
     ])

@@ -21,6 +21,7 @@ pub mod netscan;
 pub mod online;
 pub mod parts;
 pub mod planner;
+pub mod polarity;
 pub mod poller;
 pub mod sequence;
 pub mod serve;
@@ -136,6 +137,7 @@ pub fn run() {
             commands::scan_units,
             commands::scan_serial,
             commands::cancel_scan,
+            commands::check_polarity,
             commands::scan_network,
             commands::local_interfaces,
             commands::demo_map,

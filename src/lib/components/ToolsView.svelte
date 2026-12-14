@@ -13,6 +13,7 @@
   import DeviceIdTool from "./tools/DeviceIdTool.svelte";
   import FrameDecoderTool from "./tools/FrameDecoderTool.svelte";
   import NetworkScanTool from "./tools/NetworkScanTool.svelte";
+  import PolarityTool from "./tools/PolarityTool.svelte";
   import SendRequestTool from "./tools/SendRequestTool.svelte";
   import SequenceTool from "./tools/SequenceTool.svelte";
   import SimulatorTool from "./tools/SimulatorTool.svelte";
@@ -35,6 +36,7 @@
         { id: "identify" },
         { id: "addresses" },
         { id: "network" },
+        { id: "polarity" },
         { id: "simulator" },
         { id: "gateway" },
         { id: "monitor" },
@@ -107,6 +109,8 @@
         <AddressScanTool />
       {:else if tool === "network"}
         <NetworkScanTool />
+      {:else if tool === "polarity"}
+        <PolarityTool />
       {:else if tool === "request"}
         <SendRequestTool />
       {:else if tool === "decoder"}

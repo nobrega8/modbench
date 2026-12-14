@@ -36,6 +36,7 @@
     "identify",
     "addresses",
     "network",
+    "polarity",
     "simulator",
     "gateway",
     "monitor",
