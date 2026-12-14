@@ -574,7 +574,7 @@
     align-items: center;
     gap: 14px;
     padding: 10px;
-    border-radius: var(--r-lg);
+    border-radius: 0;
   }
 
   .vendor-row {
@@ -597,8 +597,14 @@
     box-shadow: inset 0 1px 0 var(--border);
   }
 
+  .row:hover,
+  .row:focus-visible {
+    border-radius: var(--r-lg);
+  }
+
   .row:hover {
     background: var(--accent-soft);
+    box-shadow: none;
   }
 
   .text {

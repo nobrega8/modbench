@@ -8,6 +8,7 @@
   import IntInput from "./IntInput.svelte";
   import SerialScan from "./SerialScan.svelte";
   import ProbableDevice from "./ProbableDevice.svelte";
+  import PolarityResult from "./PolarityResult.svelte";
 
   let { onclose }: { onclose: () => void } = $props();
 
@@ -15,6 +16,7 @@
   let to = $state(247);
   let timeout = $state(300);
   let identify = $state(true);
+  let polarity = $state(false);
   let mode = $state<"units" | "serial">("units");
   const serial = $derived(bench.transport === "rtu" && mode === "serial");
 
@@ -119,6 +121,12 @@
         <input type="checkbox" bind:checked={identify} disabled={busy} />
         {t("scanpanel.identify")}
       </label>
+      {#if bench.isSerialRtu}
+        <label class="check stop" title={t("polarity.check_hint")}>
+          <input type="checkbox" bind:checked={polarity} disabled={busy} />
+          {t("polarity.check_ab")}
+        </label>
+      {/if}
       {#if busy}
         <button class="btn" onclick={() => bench.cancelScan()}>
           {t("test.stop")}
@@ -130,7 +138,7 @@
         <button
           class="btn accent"
           disabled={bench.running || from > to}
-          onclick={() => bench.scan(from, to, timeout, identify)}
+          onclick={() => bench.scan(from, to, timeout, identify, polarity)}
         >
           {t("scanpanel.scan")}
         </button>
@@ -192,6 +200,11 @@
         <p class="dim">
           {t("scanpanel.no_unit_id_answered")}
         </p>
+      {/if}
+      {#if bench.polarityError}
+        <p class="bad">{bench.polarityError}</p>
+      {:else if bench.polarity}
+        <PolarityResult check={bench.polarity} />
       {/if}
     {/if}
   {/if}

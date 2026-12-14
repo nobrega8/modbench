@@ -1011,6 +1011,80 @@ pub async fn scan_serial(
     .await
 }
 
+/// Listens to a serial line for signs of swapped A/B wires (see `polarity`).
+/// Without a reply it goes on to ask with inverted requests. `after_scan`
+/// says the units were just asked the normal way, so a few are enough to hear
+/// the line. Each unit ID about to be asked is sent as a `scan-progress`
+/// event; `cancel_scan` stops it.
+#[tauri::command]
+pub async fn check_polarity(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    connection: ConnectionConfig,
+    from: u8,
+    to: u8,
+    timeout_ms: u64,
+    after_scan: bool,
+) -> Result<crate::polarity::PolarityCheck, ModbusError> {
+    let modbus::Transport::Rtu {
+        port,
+        baudrate,
+        parity,
+        data_bits,
+        stop_bits,
+    } = connection.transport
+    else {
+        return Err(ModbusError::Invalid(
+            "the polarity check needs a serial port with RTU framing".into(),
+        ));
+    };
+    state.stop_poller();
+    // The port must be free: close any connection the app holds.
+    if let Some(old) = state.session.lock().await.take() {
+        old.disconnect().await;
+    }
+    state
+        .scan_cancel
+        .store(false, std::sync::atomic::Ordering::Relaxed);
+    let wait = std::time::Duration::from_millis(timeout_ms.max(1));
+    let progress = |unit: u8| {
+        let _ = app.emit("scan-progress", unit);
+    };
+    let cancel = &state.scan_cancel;
+    let heard_to = if after_scan {
+        to.min(from.max(1).saturating_add(4)).max(from)
+    } else {
+        to
+    };
+    let mut link = modbus::open_serial(&port, baudrate, parity, data_bits, stop_bits)?;
+    let mut found =
+        crate::polarity::check(link.as_mut(), from, heard_to, wait, cancel, progress).await?;
+    drop(link);
+    if found.verdict == crate::polarity::Verdict::Ok
+        || cancel.load(std::sync::atomic::Ordering::Relaxed)
+    {
+        return Ok(found);
+    }
+    // Not every adapter opens that fast: then what was heard stands.
+    let fast = baudrate.saturating_mul(crate::polarity::OVERSAMPLE);
+    if let Ok(mut link) = modbus::open_serial(&port, fast, modbus::Parity::N, 8, 1) {
+        let line = crate::polarity::Line {
+            baudrate,
+            parity,
+            data_bits,
+            stop_bits,
+        };
+        let unit =
+            crate::polarity::check_inverted(link.as_mut(), line, from, to, wait, cancel, progress)
+                .await?;
+        if unit.is_some() {
+            found.verdict = crate::polarity::Verdict::Swapped;
+            found.unit = unit;
+        }
+    }
+    Ok(found)
+}
+
 /// Looks for Modbus TCP devices on a range of addresses. Each address that
 /// accepts the connection is sent as a `net-scan-hit` event when found, and
 /// progress as `net-scan-progress`; `cancel_scan` stops it. It needs no

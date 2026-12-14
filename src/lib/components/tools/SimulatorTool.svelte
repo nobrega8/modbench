@@ -877,13 +877,6 @@
     height: 8px;
     border-radius: 50%;
     background: var(--live);
-    animation: pulse 1.2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.3;
-    }
   }
 
   .with-btn {

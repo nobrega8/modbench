@@ -79,6 +79,7 @@ import type {
   MapSearch,
   LinkEvent,
   Parity,
+  PolarityCheck,
   PointResult,
   PollCycle,
   RawData,
@@ -102,6 +103,7 @@ export type ToolId =
   | "identify"
   | "addresses"
   | "network"
+  | "polarity"
   | "request"
   | "decoder"
   | "frames"
@@ -264,6 +266,9 @@ class Bench {
   serialHits = $state.raw<SerialHit[] | null>(null);
   /** The settings of the last scans, and where each stopped (null when it
    * ran to the end), for exporting their results. */
+  /** The last A/B polarity check. */
+  polarity = $state.raw<PolarityCheck | null>(null);
+  polarityError = $state<string | null>(null);
   lastUnitScan = $state.raw<{
     from: number;
     to: number;
@@ -580,6 +585,11 @@ class Bench {
 
   get isRead(): boolean {
     return this.fc in READ_AREA;
+  }
+
+  /** The A/B polarity check listens to RTU frames on a serial port. */
+  get isSerialRtu(): boolean {
+    return this.transport === "rtu" && this.framing === "rtu";
   }
 
   config(): ConnectionConfig {
@@ -1132,9 +1142,16 @@ class Bench {
    * Asks every unit ID from `from` to `to` whether a device answers, over the
    * connection settings above. Reads one register per unit ID. With
    * `identify`, also asks each device found what it is and names the maps
-   * that fit (issue #218).
+   * that fit (issue #218). With `polarity`, a serial scan that found nothing
+   * goes on to check the A/B wires.
    */
-  async scan(from: number, to: number, timeoutMs: number, identify = false) {
+  async scan(
+    from: number,
+    to: number,
+    timeoutMs: number,
+    identify = false,
+    polarity = false,
+  ) {
     if (this.running || this.scanning) return;
     this.scanning = true;
     this.scanHits = null;
@@ -1142,6 +1159,8 @@ class Bench {
     this.scanUnit = from;
     this.cancelled = false;
     this.lastUnitScan = null;
+    this.polarity = null;
+    this.polarityError = null;
     const connection = this.connectionText;
     try {
       if (!(await this.open())) {
@@ -1162,12 +1181,58 @@ class Bench {
         connection,
         stoppedAt: this.cancelled ? this.scanUnit : null,
       };
+      if (polarity && this.isSerialRtu) {
+        const hit = this.scanHits[0];
+        if (hit) {
+          this.polarity = { verdict: "ok", unit: hit.unit, heard: "" };
+        } else if (!this.cancelled) {
+          await this.close();
+          await this.listenPolarity(Math.max(1, from), to, timeoutMs, true);
+        }
+      }
     } catch (e) {
       this.scanError = errorText(e);
     } finally {
       await this.close();
       this.scanning = false;
       this.scanUnit = null;
+    }
+  }
+
+  /** Checks the A/B wires by asking `from..=to` over the serial port of
+   * step 1, until one answers. */
+  async checkPolarity(from: number, to: number, timeoutMs: number) {
+    if (this.running || this.scanning) return;
+    this.scanning = true;
+    this.cancelled = false;
+    this.scanUnit = from;
+    this.polarity = null;
+    this.polarityError = null;
+    try {
+      await this.close();
+      await this.listenPolarity(from, to, timeoutMs, false);
+    } finally {
+      this.scanning = false;
+      this.scanUnit = null;
+    }
+  }
+
+  private async listenPolarity(
+    from: number,
+    to: number,
+    timeoutMs: number,
+    afterScan: boolean,
+  ) {
+    try {
+      this.polarity = await api.checkPolarity(
+        this.config(),
+        from,
+        to,
+        timeoutMs,
+        afterScan,
+      );
+    } catch (e) {
+      this.polarityError = errorText(e);
     }
   }
 

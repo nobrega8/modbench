@@ -32,6 +32,7 @@ const TOOLS: ToolId[] = [
   "identify",
   "addresses",
   "network",
+  "polarity",
   "request",
   "decoder",
   "frames",
