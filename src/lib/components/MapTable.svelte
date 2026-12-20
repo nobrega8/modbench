@@ -770,7 +770,12 @@
 {#if open.version === 1}
   <div class="deprecated">
     <span>{t("maptable.this_map_uses_format")}</span>
-    <button class="btn" disabled={converting} onclick={convert}>
+    <button
+      class="btn"
+      disabled={converting}
+      aria-busy={converting}
+      onclick={convert}
+    >
       {converting
         ? t("maptable.converting")
         : t("maptable.convert_to_version_2")}

@@ -1,7 +1,8 @@
 <script lang="ts">
   // The stack of notes from lib/toast.svelte.ts. The newest is in front and
-  // the older ones peek out behind it; with the pointer over it the stack
-  // fans out so each note can be read. After EasyUI's Notification Stack.
+  // the older ones peek out behind it; with the pointer over it, or the
+  // keyboard in it, the stack fans out so each note can be read. After
+  // EasyUI's Notification Stack.
   import { t } from "#lib/i18n.svelte.ts";
   import { toasts } from "#lib/toast.svelte.ts";
   import Icon from "#lib/components/Icon.svelte";
@@ -13,6 +14,10 @@
     matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let open = $state(false);
+  // The notes wait while the pointer is over them or the keyboard is on one
+  // of their buttons, so an undo can be reached either way.
+  let hovered = false;
+  let focused = false;
   let heights = $state<Record<number, number>>({});
 
   /** Where each note sits: fanned out by the heights of the newer ones, or
@@ -33,7 +38,20 @@
       : front + (toasts.list.length - 1) * 8,
   );
 
-  function leave() {
+  // The stack goes with its last note, and the pointer or focus with it.
+  $effect(() => {
+    if (toasts.list.length) return;
+    hovered = focused = false;
+    open = false;
+  });
+
+  function hold() {
+    open = true;
+    toasts.pause();
+  }
+
+  function release() {
+    if (hovered || focused) return;
     open = false;
     toasts.resume();
   }
@@ -45,10 +63,22 @@
     aria-label={t("toaster.label")}
     style:height="{tall}px"
     onpointerenter={() => {
-      open = true;
-      toasts.pause();
+      hovered = true;
+      hold();
     }}
-    onpointerleave={leave}
+    onpointerleave={() => {
+      hovered = false;
+      release();
+    }}
+    onfocusin={() => {
+      focused = true;
+      hold();
+    }}
+    onfocusout={(e) => {
+      if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+      focused = false;
+      release();
+    }}
   >
     {#each toasts.list as n, i (n.id)}
       <div

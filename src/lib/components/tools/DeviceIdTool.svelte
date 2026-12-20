@@ -184,7 +184,12 @@
       {/each}
     </div>
   </div>
-  <button class="btn accent" disabled={cannotAsk} onclick={read}>
+  <button
+    class="btn accent"
+    disabled={cannotAsk}
+    aria-busy={busy}
+    onclick={read}
+  >
     {busy ? t("deviceidtool.asking") : t("deviceidtool.read_identification")}
   </button>
 </div>
@@ -259,7 +264,12 @@
           {t("deviceidtool.off_in_read_only")}
         </span>{/if}
     </label>
-    <button class="btn" disabled={cannotAsk} onclick={check}>
+    <button
+      class="btn"
+      disabled={cannotAsk}
+      aria-busy={checking}
+      onclick={check}
+    >
       {checking
         ? t("settingsview.checking")
         : t("deviceidtool.check_function_codes")}
@@ -316,7 +326,12 @@
         options={areas.map((a) => ({ value: a, label: AREA_NAMES[a] }))}
       />
     </label>
-    <button class="btn" disabled={cannotAsk} onclick={measure}>
+    <button
+      class="btn"
+      disabled={cannotAsk}
+      aria-busy={measuring}
+      onclick={measure}
+    >
       {measuring
         ? t("deviceidtool.reading")
         : t("deviceidtool.find_largest_read")}

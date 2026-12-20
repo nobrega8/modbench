@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from "#lib/i18n.svelte.ts";
   import Select from "./Select.svelte";
+  import Icon from "./Icon.svelte";
   import ChangedLegend from "./ChangedLegend.svelte";
   import { orderPreview } from "#lib/decoder.ts";
   import { areaAccess, formatAddress, hex } from "#lib/format.ts";
@@ -466,9 +467,7 @@
 {#if read && access}
   <div class="status">
     <span class="access" class:writable={access.writable}>
-      <span class="glyph" aria-hidden="true">
-        {access.writable ? "✎" : "🔒︎"}
-      </span>{access.text}
+      <Icon name={access.writable ? "pencil" : "lock"} size={12} />{access.text}
     </span>
     {#if selectedCell}
       <span class="picked" aria-live="polite">
@@ -744,10 +743,6 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-  }
-
-  .access .glyph {
-    font-size: 11px;
   }
 
   .picked strong {

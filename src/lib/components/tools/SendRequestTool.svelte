@@ -359,6 +359,7 @@
   <button
     class="btn accent"
     disabled={busy || bench.running || typeof built === "string"}
+    aria-busy={busy}
     title={bench.running ? t("addressscantool.stop_the_test_on") : undefined}
     onclick={sendNow}
   >

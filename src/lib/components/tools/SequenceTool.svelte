@@ -191,6 +191,7 @@
   <button
     class="btn accent"
     disabled={running || !map || !sequence.steps.length || bench.running}
+    aria-busy={running}
     title={!map
       ? t("state.choosemap")
       : bench.running

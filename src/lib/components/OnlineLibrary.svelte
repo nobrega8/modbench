@@ -387,6 +387,7 @@
                   <button
                     class="btn ghost small"
                     disabled={busy}
+                    aria-busy={busy}
                     title={t("onlinelibrary.download_it_again_and")}
                     onclick={() => add(e)}
                   >
@@ -398,6 +399,7 @@
                   <button
                     class="btn accent small"
                     disabled={busy}
+                    aria-busy={busy}
                     onclick={() => add(e)}
                   >
                     {busy ? t("onlinelibrary.adding") : t("computedform.add")}

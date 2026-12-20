@@ -625,6 +625,7 @@
 
   th.num {
     font-family: inherit;
+    font-size: 11px;
   }
 
   .act {

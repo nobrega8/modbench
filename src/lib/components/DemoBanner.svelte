@@ -49,6 +49,7 @@
     <button
       class="btn accent"
       disabled={demo.starting}
+      aria-busy={demo.starting}
       onclick={() => demo.start()}
     >
       {demo.starting ? t("demobanner.starting") : t("settingsview.start_demo")}

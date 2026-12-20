@@ -390,6 +390,7 @@
       <button
         class="btn accent"
         disabled={applying || !todo.length}
+        aria-busy={applying}
         onclick={applyTemplate}
       >
         {applying

@@ -71,6 +71,7 @@ export function smoothHeight(node: HTMLElement, enabled = true) {
   const inner = node.firstElementChild as HTMLElement | null;
   if (!inner) return {};
   let height = inner.offsetHeight;
+  let width = inner.offsetWidth;
   let on = enabled;
   node.classList.add("smooth-height");
 
@@ -84,7 +85,16 @@ export function smoothHeight(node: HTMLElement, enabled = true) {
   const sizes = new ResizeObserver(() => {
     const next = inner.offsetHeight;
     const from = node.style.height ? node.offsetHeight : height;
+    // A narrower or wider window rewraps the content: follow it at once, as
+    // easing would clip the fields while the window is being dragged.
+    const rewrapped = inner.offsetWidth !== width;
     height = next;
+    width = inner.offsetWidth;
+    if (rewrapped) {
+      node.style.height = "";
+      node.style.overflow = "";
+      return;
+    }
     if (!on || reduced() || Math.abs(next - from) < 2) return;
     node.style.overflow = "clip";
     node.style.height = `${from}px`;

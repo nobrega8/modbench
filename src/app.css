@@ -451,7 +451,9 @@ input[type="checkbox"]:focus-visible {
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-  transition: transform 0.2s var(--ease);
+  transition:
+    transform 0.2s var(--ease),
+    width 0.2s var(--ease);
 }
 
 .switch:checked {
@@ -461,6 +463,15 @@ input[type="checkbox"]:focus-visible {
 .switch:checked::after {
   transform: translateX(14px);
   background: rgb(var(--surface-rgb));
+}
+
+/* Pressed, the knob stretches toward the side it is about to go to */
+.switch:active:not(:disabled)::after {
+  width: 20px;
+}
+
+.switch:checked:active:not(:disabled)::after {
+  transform: translateX(10px);
 }
 
 /* Segmented control: filled pills on a translucent-grey track */
@@ -572,7 +583,10 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  /* The pseudo-elements too: a switch's knob is one */
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
