@@ -114,8 +114,10 @@ pub fn plan(points: &[Point], limits: PlanLimits) -> Vec<Block> {
         .max(1) as u32
     };
 
-    // Points that share words with a register read alone are that register
-    // (bit fields, alternative readings): they form one block with it.
+    // Points inside the words of a register read alone are that register (bit
+    // fields, alternative readings): they share its request. A point that only
+    // overlaps it, or is larger, is not: the alone register keeps exactly the
+    // words the map gave it, and that point is read in a request of its own.
     let mut taken = vec![false; points.len()];
     let mut blocks: Vec<Block> = Vec::new();
     let mut alone: Vec<usize> = (0..points.len())
@@ -127,24 +129,17 @@ pub fn plan(points: &[Point], limits: PlanLimits) -> Vec<Block> {
         if taken[i] {
             continue;
         }
-        let (mut lo, mut hi) = span(&points[i]);
+        let (lo, hi) = span(&points[i]);
         let mut members = vec![i];
         taken[i] = true;
-        let mut grew = true;
-        while grew {
-            grew = false;
-            for (j, q) in points.iter().enumerate() {
-                if taken[j] || q.area != points[i].area {
-                    continue;
-                }
-                let (s, e) = span(q);
-                if s < hi && e > lo {
-                    lo = lo.min(s);
-                    hi = hi.max(e);
-                    members.push(j);
-                    taken[j] = true;
-                    grew = true;
-                }
+        for (j, q) in points.iter().enumerate() {
+            if taken[j] || q.area != points[i].area {
+                continue;
+            }
+            let (s, e) = span(q);
+            if s >= lo && e <= hi {
+                members.push(j);
+                taken[j] = true;
             }
         }
         members.sort_by_key(|&j| (points[j].address, points[j].count));
@@ -250,6 +245,22 @@ mod tests {
             [(Area::Holding, 5, 2), (Area::Holding, 7, 1)]
         );
         assert_eq!(blocks[0].points, [1, 0]);
+    }
+
+    #[test]
+    fn read_alone_is_not_widened_by_a_point_that_overlaps_it() {
+        // A 32-bit value on words 10-11 and a register alone on word 11: the
+        // register is read as word 11 only (a block read of 10-11 would give it
+        // the value's high word).
+        let points = [
+            pt(Area::Holding, 10, 2),
+            joined(Area::Holding, 11, 1, Join::Alone),
+            pt(Area::Holding, 12, 2),
+        ];
+        assert_eq!(
+            spans(&plan(&points, PlanLimits::default())),
+            [(Area::Holding, 10, 4), (Area::Holding, 11, 1)]
+        );
     }
 
     #[test]
