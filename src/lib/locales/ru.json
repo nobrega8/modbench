@@ -1499,5 +1499,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "Отправить «{name}» по адресу {address}? Все значения равны 0.",
-  "legend.changed": "Изменено"
+  "legend.changed": "Изменено",
+  "libraryupdates.button": "Проверить обновления",
+  "libraryupdates.title": "Обновления библиотеки",
+  "libraryupdates.hint": "Карты онлайн-библиотеки с более новой ревизией.",
+  "libraryupdates.checking": "Проверка онлайн-библиотеки…",
+  "libraryupdates.none": "Все карты из онлайн-библиотеки актуальны.",
+  "libraryupdates.revision": "ревизия {from} → {to}",
+  "libraryupdates.edited": "Изменена здесь: обновление заменит ваши изменения (резервная копия сохранится).",
+  "libraryupdates.edited_chosen": "Изменено здесь: {count}. Их изменения будут заменены, резервная копия каждой сохранится.",
+  "libraryupdates.apply": "Обновить: {count}",
+  "libraryupdates.done": "Обновлено: {done}.",
+  "libraryupdates.partly": "Обновлено: {done}. Не обновлено: "
 }

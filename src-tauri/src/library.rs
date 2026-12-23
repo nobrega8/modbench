@@ -28,6 +28,8 @@ pub struct LibraryEntry {
     /// `x_status` of the map: "verified", "official" or "unofficial" (older maps say "unverified" for "official").
     pub status: Option<String>,
     pub registers: usize,
+    /// `revision` of the map's content, if it has one.
+    pub revision: Option<u32>,
     pub warnings: usize,
     /// Why the file cannot be used, if it has errors.
     pub error: Option<String>,
@@ -217,6 +219,7 @@ fn entry_of(vendor: &Path, path: &Path, bytes: &[u8]) -> LibraryEntry {
                 .find(|(k, _)| k == "x_status")
                 .map(|(_, v)| v.clone()),
             registers: map.registers.len(),
+            revision: map.meta.revision,
             warnings,
             error: None,
             origin: None,
@@ -242,6 +245,7 @@ fn entry_of(vendor: &Path, path: &Path, bytes: &[u8]) -> LibraryEntry {
             vendor_website: None,
             status: None,
             registers: 0,
+            revision: None,
             warnings,
             error,
             origin: None,
@@ -463,6 +467,103 @@ pub fn save_from_builder(
     })
 }
 
+/// A map of the library that the online library has a newer revision of.
+#[derive(Debug, Clone, Serialize)]
+pub struct Update {
+    /// The stored map.
+    pub path: String,
+    /// The map in the online library (`maps/<vendor>/<model>.mbmap.json`).
+    pub online_path: String,
+    pub vendor: String,
+    pub model: String,
+    pub local_revision: Option<u32>,
+    pub online_revision: u32,
+    /// The stored map was changed by the user: updating replaces their
+    /// changes, so it needs their confirmation.
+    pub edited: bool,
+}
+
+/// The online path a stored map came from: the library keeps the layout of
+/// the online one.
+fn online_path_of(root: &Path, path: &Path) -> Option<String> {
+    let k = key(root, path)?;
+    k.ends_with(".mbmap.json").then(|| format!("maps/{k}"))
+}
+
+/// The stored maps that came from the online library and whose online
+/// revision is newer than theirs. Maps the user added, and maps stored
+/// before the library remembered where they came from, are never offered.
+pub fn updates(root: &Path, online: &[crate::online::OnlineEntry]) -> std::io::Result<Vec<Update>> {
+    let origins = read_origins(root);
+    let mut out = Vec::new();
+    for entry in list(root)? {
+        let path = PathBuf::from(&entry.path);
+        let Some(k) = key(root, &path) else { continue };
+        let Some(record) = origins.get(&k) else {
+            continue;
+        };
+        if record.origin != Origin::Online || entry.error.is_some() {
+            continue;
+        }
+        let Some(online_path) = online_path_of(root, &path) else {
+            continue;
+        };
+        let Some(newer) = online
+            .iter()
+            .find(|o| o.path == online_path)
+            .and_then(|o| o.revision)
+            .filter(|r| *r > entry.revision.unwrap_or(0))
+        else {
+            continue;
+        };
+        out.push(Update {
+            path: entry.path,
+            online_path,
+            vendor: entry.vendor,
+            model: entry.model,
+            local_revision: entry.revision,
+            online_revision: newer,
+            edited: entry.edited,
+        });
+    }
+    Ok(out)
+}
+
+/// Replaces the stored copy of an online map with `bytes`, its newer
+/// revision. A map the user edited is only replaced with `replace_edited`,
+/// and its edited file is kept next to it as `*.edited-<time>.bak`.
+pub fn apply_update(
+    root: &Path,
+    online_path: &str,
+    bytes: &[u8],
+    replace_edited: bool,
+) -> Result<String, String> {
+    let map = read_valid(bytes)?;
+    let target = path_for(root, &map);
+    if online_path_of(root, &target).as_deref() != Some(online_path) {
+        return Err("the online map is stored under another name".into());
+    }
+    let k = key(root, &target).ok_or("not in the library")?;
+    let record = read_origins(root).get(&k).cloned();
+    if record.as_ref().is_none_or(|r| r.origin != Origin::Online) {
+        return Err("not a map added from the online library".into());
+    }
+    let current = std::fs::read(&target).map_err(|e| e.to_string())?;
+    let edited = record.is_some_and(|r| r.hash != hash(&current));
+    if edited {
+        if !replace_edited {
+            return Err("the map was edited here: its update needs a confirmation".into());
+        }
+        let stamp = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs());
+        let mut backup = target.clone().into_os_string();
+        backup.push(format!(".edited-{stamp}.bak"));
+        std::fs::write(backup, &current).map_err(|e| e.to_string())?;
+    }
+    write_map(root, &map, Origin::Online)
+}
+
 /// Deletes a map, refusing anything outside the library folder.
 pub fn delete(root: &Path, path: &str) -> std::io::Result<()> {
     let target = library_map(root, path)?;
@@ -490,6 +591,65 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    fn online_entry(path: &str, revision: u32) -> crate::online::OnlineEntry {
+        serde_json::from_value(serde_json::json!({
+            "path": path, "vendor": "Acme", "model": "PM", "description": null,
+            "vendor_website": null, "registers": 1, "revision": revision
+        }))
+        .unwrap()
+    }
+
+    fn json_map(revision: u32, note: &str) -> String {
+        format!(
+            r#"{{"mbmap": 2, "vendor": "Acme", "model": "PM", "revision": {revision}, "notes": ["{note}"],
+ "registers": [{{"name": "A", "area": "holding", "address": 0, "type": "uint16"}}]}}"#
+        )
+    }
+
+    #[test]
+    fn updates_offer_newer_online_maps_and_guard_edited_ones() {
+        let lib = temp_root("updates");
+        let stored = store(&lib, json_map(1, "a").as_bytes(), Origin::Online).unwrap();
+        // A map the user added is never offered, whatever the online library has.
+        store(
+            &lib,
+            json_map(1, "b").replace("\"PM\"", "\"Mine\"").as_bytes(),
+            Origin::Imported,
+        )
+        .unwrap();
+        let online = [
+            online_entry("maps/acme/pm.mbmap.json", 2),
+            online_entry("maps/acme/mine.mbmap.json", 9),
+        ];
+        let found = updates(&lib, &online).unwrap();
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].online_revision, found[0].edited), (2, false));
+        // Same or older online revision: nothing.
+        assert!(
+            updates(&lib, &[online_entry("maps/acme/pm.mbmap.json", 1)])
+                .unwrap()
+                .is_empty()
+        );
+
+        // Edited by the user: offered as edited, and not replaced unasked.
+        std::fs::write(&stored, json_map(1, "mine")).unwrap();
+        assert!(updates(&lib, &online).unwrap()[0].edited);
+        let new = json_map(2, "new");
+        assert!(apply_update(&lib, "maps/acme/pm.mbmap.json", new.as_bytes(), false).is_err());
+        assert!(std::fs::read_to_string(&stored).unwrap().contains("mine"));
+
+        // Confirmed: replaced, and the edited file is kept.
+        apply_update(&lib, "maps/acme/pm.mbmap.json", new.as_bytes(), true).unwrap();
+        assert!(std::fs::read_to_string(&stored).unwrap().contains("new"));
+        let kept = std::fs::read_dir(lib.join("acme"))
+            .unwrap()
+            .filter_map(|f| f.ok())
+            .any(|f| f.file_name().to_string_lossy().ends_with(".bak"));
+        assert!(kept);
+        assert!(updates(&lib, &online).unwrap().is_empty());
+        let _ = std::fs::remove_dir_all(&lib);
     }
 
     #[test]

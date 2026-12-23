@@ -23,6 +23,7 @@
   } from "#lib/contextmenu.svelte.ts";
   import MapStatus from "./MapStatus.svelte";
   import OnlineLibrary from "./OnlineLibrary.svelte";
+  import LibraryUpdates from "./LibraryUpdates.svelte";
   import Icon from "./Icon.svelte";
   import MapExplorer from "./MapExplorer.svelte";
   import MapExport from "./MapExport.svelte";
@@ -37,6 +38,7 @@
   let busy = $state(false);
   let menuOpen = $state(false);
   let onlineOpen = $state(false);
+  let updatesOpen = $state(false);
 
   // The map picker can send people here to browse the online library.
   $effect(() => {
@@ -271,6 +273,13 @@
   >
     <Icon name="plus" />{t("builder.title")}
   </button>
+  <button
+    class="btn"
+    title={t("libraryupdates.hint")}
+    onclick={() => (updatesOpen = true)}
+  >
+    {t("libraryupdates.button")}
+  </button>
   {#if bench.libraryFolder}
     <button
       class="btn icon"
@@ -315,6 +324,7 @@
 <MapExplorer bind:path={exploring} />
 <MapExport bind:path={exporting} name={exportName} />
 
+<LibraryUpdates bind:open={updatesOpen} />
 <OnlineLibrary bind:open={onlineOpen} onadded={(text) => toasts.show(text)} />
 
 <div class="table-wrap">

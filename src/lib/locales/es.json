@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "¿Enviar «{name}» a la dirección {address}? Todos los valores son 0.",
-  "legend.changed": "Cambiado"
+  "legend.changed": "Cambiado",
+  "libraryupdates.button": "Buscar actualizaciones",
+  "libraryupdates.title": "Actualizaciones de la biblioteca",
+  "libraryupdates.hint": "Mapas de la biblioteca en línea con una revisión más reciente.",
+  "libraryupdates.checking": "Comprobando la biblioteca en línea…",
+  "libraryupdates.none": "Todos los mapas de la biblioteca en línea están actualizados.",
+  "libraryupdates.revision": "revisión {from} → {to}",
+  "libraryupdates.edited": "Editado aquí: la actualización sustituye tus cambios (se guarda una copia de seguridad).",
+  "libraryupdates.edited_chosen": "{count} editados aquí: se sustituyen sus cambios y se guarda una copia de seguridad de cada uno.",
+  "libraryupdates.apply": "Actualizar {count}",
+  "libraryupdates.done": "{done} actualizados.",
+  "libraryupdates.partly": "{done} actualizados. No actualizados: "
 }

@@ -1484,5 +1484,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "\"{name}\"을(를) 주소 {address}에 보낼까요? 모든 값이 0입니다.",
-  "legend.changed": "변경됨"
+  "legend.changed": "변경됨",
+  "libraryupdates.button": "업데이트 확인",
+  "libraryupdates.title": "라이브러리 업데이트",
+  "libraryupdates.hint": "더 최신 리비전이 있는 온라인 라이브러리의 맵입니다.",
+  "libraryupdates.checking": "온라인 라이브러리 확인 중…",
+  "libraryupdates.none": "온라인 라이브러리의 모든 맵이 최신입니다.",
+  "libraryupdates.revision": "리비전 {from} → {to}",
+  "libraryupdates.edited": "여기서 편집됨: 업데이트하면 변경 내용이 대체됩니다(백업은 유지됩니다).",
+  "libraryupdates.edited_chosen": "여기서 편집된 {count}개: 변경 내용이 대체되며 각각의 백업이 유지됩니다.",
+  "libraryupdates.apply": "{count}개 업데이트",
+  "libraryupdates.done": "{done}개 업데이트했습니다.",
+  "libraryupdates.partly": "{done}개 업데이트했습니다. 업데이트되지 않음: "
 }

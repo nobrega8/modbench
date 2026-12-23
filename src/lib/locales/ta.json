@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "\"{name}\" ஐ முகவரி {address}-க்கு அனுப்பவா? எல்லா மதிப்புகளும் 0.",
-  "legend.changed": "மாறியது"
+  "legend.changed": "மாறியது",
+  "libraryupdates.button": "புதுப்பிப்புகளைச் சரிபார்",
+  "libraryupdates.title": "நூலகப் புதுப்பிப்புகள்",
+  "libraryupdates.hint": "புதிய திருத்தம் உள்ள இணைய நூலகத்தின் வரைபடங்கள்.",
+  "libraryupdates.checking": "இணைய நூலகம் சரிபார்க்கப்படுகிறது…",
+  "libraryupdates.none": "இணைய நூலகத்தின் அனைத்து வரைபடங்களும் புதுப்பிக்கப்பட்டுள்ளன.",
+  "libraryupdates.revision": "திருத்தம் {from} → {to}",
+  "libraryupdates.edited": "இங்கே திருத்தப்பட்டது: புதுப்பிப்பு உங்கள் மாற்றங்களை மாற்றிவிடும் (காப்புப் பிரதி வைக்கப்படும்).",
+  "libraryupdates.edited_chosen": "{count} இங்கே திருத்தப்பட்டவை: அவற்றின் மாற்றங்கள் மாற்றப்படும், ஒவ்வொன்றின் காப்புப் பிரதியும் வைக்கப்படும்.",
+  "libraryupdates.apply": "{count} புதுப்பி",
+  "libraryupdates.done": "{done} புதுப்பிக்கப்பட்டன.",
+  "libraryupdates.partly": "{done} புதுப்பிக்கப்பட்டன. புதுப்பிக்கப்படாதவை: "
 }

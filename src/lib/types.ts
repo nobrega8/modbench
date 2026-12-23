@@ -464,11 +464,27 @@ export interface LibraryEntry {
   /** x_status of the map: "verified", "official" or "unofficial" (older maps say "unverified" for "official"). */
   status: string | null;
   registers: number;
+  /** `revision` of the map's content, if it has one. */
+  revision: number | null;
   warnings: number;
   error: string | null;
   /** Where the map came from; null for maps stored by older releases. */
   origin: "online" | "imported" | null;
   /** The file changed since it was stored. */
+  edited: boolean;
+}
+
+/** A stored map that the online library has a newer revision of. */
+export interface LibraryUpdate {
+  /** The stored map. */
+  path: string;
+  /** The map in the online library. */
+  online_path: string;
+  vendor: string;
+  model: string;
+  local_revision: number | null;
+  online_revision: number;
+  /** Changed by the user: updating replaces their changes. */
   edited: boolean;
 }
 
@@ -484,6 +500,7 @@ export interface OnlineEntry {
   /** x_status of the map: "verified", "official" or "unofficial" (older maps say "unverified" for "official"). */
   status?: string | null;
   registers: number;
+  revision?: number | null;
 }
 
 /** What saving a map from the builder into the library did. */

@@ -1484,5 +1484,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "「{name}」をアドレス {address} に送信しますか？ すべての値が 0 です。",
-  "legend.changed": "変化あり"
+  "legend.changed": "変化あり",
+  "libraryupdates.button": "更新を確認",
+  "libraryupdates.title": "ライブラリの更新",
+  "libraryupdates.hint": "新しいリビジョンがあるオンラインライブラリのマップ。",
+  "libraryupdates.checking": "オンラインライブラリを確認中…",
+  "libraryupdates.none": "オンラインライブラリのマップはすべて最新です。",
+  "libraryupdates.revision": "リビジョン {from} → {to}",
+  "libraryupdates.edited": "ここで編集済み: 更新するとあなたの変更が置き換えられます(バックアップは保持されます)。",
+  "libraryupdates.edited_chosen": "ここで編集済み {count} 件: 変更は置き換えられ、それぞれのバックアップが保持されます。",
+  "libraryupdates.apply": "{count} 件を更新",
+  "libraryupdates.done": "{done} 件を更新しました。",
+  "libraryupdates.partly": "{done} 件を更新しました。更新できなかったもの: "
 }

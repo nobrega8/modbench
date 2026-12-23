@@ -917,6 +917,48 @@ pub async fn library_online_import(
     Ok(results)
 }
 
+/// The stored maps from the online library that have a newer revision online.
+#[tauri::command]
+pub async fn library_updates(app: AppHandle) -> Result<Vec<library::Update>, ModbusError> {
+    let root = library_root(&app)?;
+    let index = online::index().await.map_err(ModbusError::Invalid)?;
+    tokio::task::spawn_blocking(move || library::updates(&root, &index))
+        .await
+        .map_err(|e| ModbusError::Invalid(e.to_string()))?
+        .map_err(ModbusError::from)
+}
+
+/// Updates stored maps to their online revision. `paths` are the online
+/// paths of `Update`; a map the user edited is only replaced when its path is
+/// also in `replace_edited`, which keeps their file as a backup.
+#[tauri::command]
+pub async fn library_update_apply(
+    app: AppHandle,
+    paths: Vec<String>,
+    replace_edited: Vec<String>,
+) -> Result<Vec<ImportResult>, ModbusError> {
+    let root = library_root(&app)?;
+    let mut results = Vec::new();
+    for path in paths {
+        let outcome = match online::download(&path).await {
+            Ok(bytes) => {
+                let (root, p, replace) =
+                    (root.clone(), path.clone(), replace_edited.contains(&path));
+                tokio::task::spawn_blocking(move || {
+                    library::apply_update(&root, &p, &bytes, replace)
+                })
+                .await
+                .map_err(|e| e.to_string())
+                .and_then(|r| r)
+            }
+            Err(e) => Err(e),
+        };
+        results.push(ImportResult::new(&path, outcome));
+    }
+    let _ = app.emit("library-changed", ());
+    Ok(results)
+}
+
 /// The icon of a vendor's website as a `data:` URL (cached on disk).
 #[tauri::command]
 pub async fn vendor_icon(app: AppHandle, website: String) -> Option<String> {

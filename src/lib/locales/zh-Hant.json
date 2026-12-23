@@ -1484,5 +1484,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "將「{name}」傳送到位址 {address}？所有值均為 0。",
-  "legend.changed": "已變更"
+  "legend.changed": "已變更",
+  "libraryupdates.button": "檢查更新",
+  "libraryupdates.title": "資料庫更新",
+  "libraryupdates.hint": "線上資料庫中有較新修訂版的對應表。",
+  "libraryupdates.checking": "正在檢查線上資料庫…",
+  "libraryupdates.none": "線上資料庫中的所有對應表皆為最新。",
+  "libraryupdates.revision": "修訂版 {from} → {to}",
+  "libraryupdates.edited": "已在此處編輯:更新會取代你的變更(會保留備份)。",
+  "libraryupdates.edited_chosen": "{count} 個已在此處編輯:其變更將被取代,每個都會保留備份。",
+  "libraryupdates.apply": "更新 {count} 個",
+  "libraryupdates.done": "已更新 {done} 個。",
+  "libraryupdates.partly": "已更新 {done} 個。未更新: "
 }

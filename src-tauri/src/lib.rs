@@ -155,6 +155,8 @@ pub fn run() {
             commands::open_link,
             commands::library_online_index,
             commands::library_online_import,
+            commands::library_updates,
+            commands::library_update_apply,
             commands::library_online_map,
             commands::library_duplicate,
             commands::vendor_icon,

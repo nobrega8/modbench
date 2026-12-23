@@ -1484,5 +1484,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "将“{name}”发送到地址 {address}？所有值均为 0。",
-  "legend.changed": "已变化"
+  "legend.changed": "已变化",
+  "libraryupdates.button": "检查更新",
+  "libraryupdates.title": "库更新",
+  "libraryupdates.hint": "在线库中有较新修订版的映射。",
+  "libraryupdates.checking": "正在检查在线库…",
+  "libraryupdates.none": "在线库中的所有映射均为最新。",
+  "libraryupdates.revision": "修订版 {from} → {to}",
+  "libraryupdates.edited": "已在此处编辑:更新将替换你的更改(会保留备份)。",
+  "libraryupdates.edited_chosen": "{count} 个已在此处编辑:其更改将被替换,每个都会保留备份。",
+  "libraryupdates.apply": "更新 {count} 个",
+  "libraryupdates.done": "已更新 {done} 个。",
+  "libraryupdates.partly": "已更新 {done} 个。未更新: "
 }

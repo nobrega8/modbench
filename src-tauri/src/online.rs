@@ -30,6 +30,10 @@ pub struct OnlineEntry {
     #[serde(default)]
     pub status: Option<String>,
     pub registers: usize,
+    /// Revision of the published map; a larger one than the stored map's is an
+    /// update.
+    #[serde(default)]
+    pub revision: Option<u32>,
 }
 
 /// A list that may be missing or `null`, read as empty.

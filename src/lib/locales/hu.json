@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Egységazonosító és kapcsolat kihagyása",
   "logview.hide_site_hint": "Mentett CSV-naplóban az egységazonosító és a kapcsolati adatok kihagyása megosztott naplókhoz.",
   "state.send_zeros": "Elküldi a(z) „{name}” parancsot a(z) {address} címre? Minden érték 0.",
-  "legend.changed": "Megváltozott"
+  "legend.changed": "Megváltozott",
+  "libraryupdates.button": "Frissítések keresése",
+  "libraryupdates.title": "Könyvtárfrissítések",
+  "libraryupdates.hint": "Az online könyvtár újabb revíziójú térképei.",
+  "libraryupdates.checking": "Az online könyvtár ellenőrzése…",
+  "libraryupdates.none": "Az online könyvtár összes térképe naprakész.",
+  "libraryupdates.revision": "revízió {from} → {to}",
+  "libraryupdates.edited": "Itt szerkesztve: a frissítés felülírja a módosításaidat (biztonsági másolat marad).",
+  "libraryupdates.edited_chosen": "{count} itt szerkesztve: a módosítások felülíródnak, mindegyikről biztonsági másolat marad.",
+  "libraryupdates.apply": "{count} frissítése",
+  "libraryupdates.done": "{done} frissítve.",
+  "libraryupdates.partly": "{done} frissítve. Nem frissítve: "
 }

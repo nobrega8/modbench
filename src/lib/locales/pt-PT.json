@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Omitir ID da unidade e ligação",
   "logview.hide_site_hint": "Num registo CSV guardado, omite o ID da unidade e os dados da ligação, para registos que vão ser partilhados.",
   "state.send_zeros": "Enviar «{name}» para o endereço {address}? Todos os valores são 0.",
-  "legend.changed": "Alterado"
+  "legend.changed": "Alterado",
+  "libraryupdates.button": "Procurar atualizações",
+  "libraryupdates.title": "Atualizações da biblioteca",
+  "libraryupdates.hint": "Mapas da biblioteca online com uma revisão mais recente.",
+  "libraryupdates.checking": "A verificar a biblioteca online…",
+  "libraryupdates.none": "Todos os mapas da biblioteca online estão atualizados.",
+  "libraryupdates.revision": "revisão {from} → {to}",
+  "libraryupdates.edited": "Editado aqui: a atualização substitui as suas alterações (fica uma cópia de segurança).",
+  "libraryupdates.edited_chosen": "{count} editados aqui: as alterações são substituídas, fica uma cópia de segurança de cada um.",
+  "libraryupdates.apply": "Atualizar {count}",
+  "libraryupdates.done": "{done} atualizados.",
+  "libraryupdates.partly": "{done} atualizados. Não atualizados: "
 }

@@ -26,6 +26,7 @@ import type {
   Sequence,
   StepResult,
   LibraryEntry,
+  LibraryUpdate,
   LocalInterface,
   MapSearch,
   NetHit,
@@ -158,6 +159,12 @@ export const api = {
     invoke<Parsed>("library_online_map", { path }),
   libraryOnlineImport: (paths: string[]) =>
     invoke<ImportResult[]>("library_online_import", { paths }),
+  libraryUpdates: () => invoke<LibraryUpdate[]>("library_updates"),
+  libraryUpdateApply: (paths: string[], replaceEdited: string[]) =>
+    invoke<ImportResult[]>("library_update_apply", {
+      paths,
+      replaceEdited,
+    }),
   vendorIcon: (website: string) =>
     invoke<string | null>("vendor_icon", { website }),
   startupFile: () => invoke<string | null>("startup_file"),

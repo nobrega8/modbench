@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "\"{name}\" को पता {address} पर भेजें? सभी मान 0 हैं।",
-  "legend.changed": "बदला"
+  "legend.changed": "बदला",
+  "libraryupdates.button": "अपडेट जाँचें",
+  "libraryupdates.title": "लाइब्रेरी अपडेट",
+  "libraryupdates.hint": "ऑनलाइन लाइब्रेरी के वे मैप जिनका नया रिविज़न है।",
+  "libraryupdates.checking": "ऑनलाइन लाइब्रेरी जाँची जा रही है…",
+  "libraryupdates.none": "ऑनलाइन लाइब्रेरी के सभी मैप अद्यतन हैं।",
+  "libraryupdates.revision": "रिविज़न {from} → {to}",
+  "libraryupdates.edited": "यहाँ संपादित: अपडेट आपके बदलाव बदल देगा (बैकअप रखा जाएगा)।",
+  "libraryupdates.edited_chosen": "{count} यहाँ संपादित: उनके बदलाव बदले जाएँगे, हर एक का बैकअप रखा जाएगा।",
+  "libraryupdates.apply": "{count} अपडेट करें",
+  "libraryupdates.done": "{done} अपडेट हुए।",
+  "libraryupdates.partly": "{done} अपडेट हुए। अपडेट नहीं हुए: "
 }

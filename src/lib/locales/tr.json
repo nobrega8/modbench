@@ -1489,5 +1489,16 @@
   "logview.hide_site": "Leave out unit ID and connection",
   "logview.hide_site_hint": "In a saved CSV log, leave out the unit ID and the connection details, for logs that are shared.",
   "state.send_zeros": "\"{name}\" {address} adresine gönderilsin mi? Tüm değerler 0.",
-  "legend.changed": "Değişti"
+  "legend.changed": "Değişti",
+  "libraryupdates.button": "Güncellemeleri denetle",
+  "libraryupdates.title": "Kitaplık güncellemeleri",
+  "libraryupdates.hint": "Çevrimiçi kitaplıkta daha yeni revizyonu olan haritalar.",
+  "libraryupdates.checking": "Çevrimiçi kitaplık denetleniyor…",
+  "libraryupdates.none": "Çevrimiçi kitaplıktaki tüm haritalar güncel.",
+  "libraryupdates.revision": "revizyon {from} → {to}",
+  "libraryupdates.edited": "Burada düzenlendi: güncelleme değişikliklerinizin yerine geçer (yedek tutulur).",
+  "libraryupdates.edited_chosen": "{count} harita burada düzenlendi: değişiklikleri değiştirilir, her birinin yedeği tutulur.",
+  "libraryupdates.apply": "{count} güncelle",
+  "libraryupdates.done": "{done} güncellendi.",
+  "libraryupdates.partly": "{done} güncellendi. Güncellenmeyenler: "
 }
