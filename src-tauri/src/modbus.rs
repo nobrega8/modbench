@@ -116,6 +116,8 @@ pub enum ModbusError {
     Invalid(String),
     #[error("read-only mode is on: writes are blocked")]
     ReadOnly,
+    #[error("stopped")]
+    Cancelled,
 }
 
 impl Serialize for ModbusError {

@@ -933,6 +933,11 @@ class Bench {
       this.running = false;
       return;
     }
+    // Stop was pressed while the connection was opening.
+    if (!this.running) {
+      await this.close();
+      return;
+    }
     if (this.source === "map") await this.runMap();
     else await this.runManual();
   }
@@ -940,7 +945,8 @@ class Bench {
   async stop() {
     this.running = false;
     this.link = null;
-    if (this.source === "map") await api.stopPolling();
+    // Also ends a read still waiting for the device, whatever the source.
+    await api.stopPolling().catch(() => {});
     await this.close();
   }
 
@@ -1003,6 +1009,8 @@ class Bench {
       }
       if (this.status && !this.status.ok) this.status = null;
     } catch (e) {
+      // A read ended by Stop is not an error.
+      if (!this.running) return;
       this.status = { ok: false, text: errorText(e) };
       // A failed read leaves a gap in the charted lines.
       if (this.isRead) this.chartRead(null);
@@ -1147,9 +1155,9 @@ class Bench {
     try {
       this.onPoll(await api.pollMapOnce(this.pollRequest()));
     } catch (e) {
-      this.status = { ok: false, text: errorText(e) };
+      if (this.running) this.status = { ok: false, text: errorText(e) };
     }
-    await this.stop();
+    if (this.running) await this.stop();
   }
 
   /** Restarts map polling so a changed setting takes effect. */
@@ -1770,6 +1778,8 @@ class Bench {
   // ---- events from the backend
 
   onPoll(read: PollCycle) {
+    // A cycle that was already on its way when Stop was pressed.
+    if (!this.running) return;
     // Computed values are worked out from what was just read, and join the
     // cycle like read registers (charts, recordings, alarms)
     const cycle = this.withComputed(read);

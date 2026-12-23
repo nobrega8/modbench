@@ -42,6 +42,10 @@ fn now_ms() -> u64 {
 pub struct AppState {
     session: Arc<Mutex<Option<Session>>>,
     poller: std::sync::Mutex<Option<JoinHandle<()>>>,
+    /// Woken by Stop: a read that is waiting for the device gives up at once
+    /// instead of running its whole cycle (every request can wait out its
+    /// timeout) before the connection can be closed.
+    read_stop: tokio::sync::Notify,
     /// Set to stop a scan that is running.
     scan_cancel: Arc<std::sync::atomic::AtomicBool>,
     /// Read-only mode: shared with every session, which refuses writes while
@@ -89,6 +93,12 @@ pub const SIM_WINDOW: &str = "simulator";
 pub const BUILDER_WINDOW: &str = "map-builder";
 
 impl AppState {
+    /// Stops the polling task and any one-off read in flight.
+    fn stop_reads(&self) {
+        self.stop_poller();
+        self.read_stop.notify_waiters();
+    }
+
     fn stop_poller(&self) {
         if let Some(handle) = self.poller.lock().unwrap().take() {
             handle.abort();
@@ -242,7 +252,7 @@ pub fn set_single_write_fc16(state: State<'_, AppState>, on: bool) {
 
 #[tauri::command]
 pub async fn disconnect(state: State<'_, AppState>) -> Result<(), ModbusError> {
-    state.stop_poller();
+    state.stop_reads();
     if let Some(session) = state.session.lock().await.take() {
         session.disconnect().await;
     }
@@ -257,11 +267,20 @@ pub async fn read_raw(
     count: u16,
     max_per_request: Option<u16>,
 ) -> Result<RawData, ModbusError> {
+    let stopped = state.read_stop.notified();
+    tokio::pin!(stopped);
+    stopped.as_mut().enable();
     let mut slot = state.session.lock().await;
     let session = slot.as_mut().ok_or(ModbusError::NotConnected)?;
-    match max_per_request {
-        Some(max) => session.read_chunked(area, address, count, max).await,
-        None => session.read(area, address, count).await,
+    let read = async {
+        match max_per_request {
+            Some(max) => session.read_chunked(area, address, count, max).await,
+            None => session.read(area, address, count).await,
+        }
+    };
+    tokio::select! {
+        r = read => r,
+        () = stopped => Err(ModbusError::Cancelled),
     }
 }
 
@@ -320,10 +339,16 @@ pub async fn poll_map_once(
     state: State<'_, AppState>,
     request: PollRequest,
 ) -> Result<PollCycle, ModbusError> {
+    let stopped = state.read_stop.notified();
+    tokio::pin!(stopped);
+    stopped.as_mut().enable();
     let mut slot = state.session.lock().await;
     let session = slot.as_mut().ok_or(ModbusError::NotConnected)?;
     let started = std::time::Instant::now();
-    let (results, requests) = poller::poll_once(session, &request).await;
+    let (results, requests) = tokio::select! {
+        r = poller::poll_once(session, &request) => r,
+        () = stopped => return Err(ModbusError::Cancelled),
+    };
     Ok(PollCycle {
         cycle: 1,
         duration_ms: started.elapsed().as_secs_f64() * 1000.0,
@@ -384,7 +409,7 @@ pub fn check_html(report: check::CheckReport, context: check::ReportContext) -> 
 
 #[tauri::command]
 pub fn stop_polling(state: State<'_, AppState>) {
-    state.stop_poller();
+    state.stop_reads();
 }
 
 /// Writes an engineering value to a map register (scale and offset are
