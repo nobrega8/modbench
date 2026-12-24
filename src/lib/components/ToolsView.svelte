@@ -77,7 +77,6 @@
         <h2 class="key">{t(s.title)}</h2>
         {#each s.tools as tool (tool.id)}
           <button
-            title={t(`tools.${tool.id}.hint` as Key)}
             class:on={bench.tool === tool.id}
             aria-current={bench.tool === tool.id ? "page" : undefined}
             onclick={() => (bench.tool = tool.id)}
@@ -256,8 +255,6 @@
     padding: 6px 10px;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     white-space: nowrap;
   }

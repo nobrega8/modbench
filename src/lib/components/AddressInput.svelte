@@ -71,7 +71,7 @@
             })
           : "",
       })
-    : t("addressinput.address_on_the_wire")}
+    : undefined}
 />
 
 <style>

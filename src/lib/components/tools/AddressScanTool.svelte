@@ -64,7 +64,6 @@
 
 <header class="tool-head">
   <h1>{t("tools.addresses")}</h1>
-  <p>{t("addressscantool.which_addresses_answer_on")}</p>
 </header>
 
 <div class="row">
@@ -103,7 +102,7 @@
       }}
     />
   </label>
-  <label class="field" title={t("addressscantool.addresses_read_at_once")}>
+  <label class="field">
     <span>{t("addressscantool.block")}</span>
     <IntInput
       value={Math.min(block, maxBlock)}
@@ -115,7 +114,7 @@
       onchange={(n) => (block = n)}
     />
   </label>
-  <label class="field" title={t("serialscan.how_long_to_wait")}>
+  <label class="field">
     <span>{t("scanpanel.wait_ms")}</span>
     <IntInput
       value={wait}
@@ -228,7 +227,6 @@
             <td class="act">
               <button
                 class="btn small"
-                title={t("addressscantool.read_these_addresses_on")}
                 onclick={() =>
                   bench.readRange(bench.addressArea, r.start, r.count)}
               >

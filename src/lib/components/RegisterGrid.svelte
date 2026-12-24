@@ -436,7 +436,6 @@
         role="tab"
         aria-selected={list}
         class:on={list}
-        title={t("registergrid.one_row_per_value")}
         onclick={() => setLayout("list")}
       >
         {t("registergrid.list")}
@@ -445,7 +444,6 @@
         role="tab"
         aria-selected={!list}
         class:on={!list}
-        title={t("registergrid.ten_values_per_row")}
         onclick={() => setLayout("grid")}
       >
         {t("registergrid.grid")}

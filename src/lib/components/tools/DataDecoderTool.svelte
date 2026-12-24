@@ -28,7 +28,6 @@
 
 <header class="tool-head">
   <h1>{t("tools.decoder")}</h1>
-  <p>{t("datadecodertool.registers_as_every_type")}</p>
 </header>
 
 <div class="row">
@@ -71,7 +70,6 @@
   <button
     class="btn"
     disabled={bench.read?.data.kind !== "registers"}
-    title={t("datadecodertool.use_the_registers_last")}
     onclick={fromRead}
   >
     {t("datadecodertool.use_last_read")}

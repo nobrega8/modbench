@@ -5,7 +5,7 @@
   import Select from "./Select.svelte";
 </script>
 
-<label class="inline" title={t("addressformat.how_addresses_are_shown")}>
+<label class="inline">
   <span>{t("addressformat.addresses")}</span>
   <Select
     bind:value={settings.addressFormat}

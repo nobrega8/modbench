@@ -44,7 +44,7 @@
   );
 </script>
 
-<div class="stat" title={t("time.hint")}>
+<div class="stat">
   <span class="label">{t("time.title")}</span>
   <div class="body">
     <span class="lcd">
@@ -66,15 +66,6 @@
       <button
         class="use"
         disabled={locked || suggested === timeout}
-        title={t("time.suggested", {
-          ms: ms(times.max),
-          note:
-            suggested === timeout
-              ? t("time.used")
-              : locked
-                ? t("time.locked")
-                : t("time.click"),
-        })}
         onclick={() => onuse?.(suggested)}
       >
         {t("time.use", { ms: suggested })}
@@ -93,8 +84,6 @@
   .label {
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
   }
 

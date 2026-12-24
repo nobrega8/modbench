@@ -105,7 +105,7 @@
           onchange={(n) => (to = n)}
         />
       </label>
-      <label class="field" title={t("scanpanel.how_long_to_wait")}>
+      <label class="field">
         <span>{t("scanpanel.wait_ms")}</span>
         <IntInput
           value={timeout}
@@ -117,12 +117,12 @@
           onchange={(n) => (timeout = n)}
         />
       </label>
-      <label class="check stop" title={t("scanpanel.identify_hint")}>
+      <label class="check stop">
         <input type="checkbox" bind:checked={identify} disabled={busy} />
         {t("scanpanel.identify")}
       </label>
       {#if bench.isSerialRtu}
-        <label class="check stop" title={t("polarity.check_hint")}>
+        <label class="check stop">
           <input type="checkbox" bind:checked={polarity} disabled={busy} />
           {t("polarity.check_ab")}
         </label>

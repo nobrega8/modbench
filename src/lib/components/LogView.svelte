@@ -111,7 +111,7 @@
   {#if saveError}<span class="bad">
       {t("logview.could_not_save_error", { error: saveError })}
     </span>{/if}
-  <label class="check" title={t("logview.hide_site_hint")}>
+  <label class="check">
     <input type="checkbox" bind:checked={hideSite} />
     {t("logview.hide_site")}
   </label>
@@ -213,8 +213,6 @@
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     text-align: left;
     padding: 5px 10px;

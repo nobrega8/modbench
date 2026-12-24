@@ -360,39 +360,22 @@
           {sim.setupNote.text}
         </span>
       {/if}
-      <button
-        class="btn ghost"
-        title={t("simulatortool.load_the_interface_devices")}
-        onclick={openSetup}
-      >
+      <button class="btn ghost" onclick={openSetup}>
         {t("simulatortool.open_setup")}
       </button>
-      <button
-        class="btn ghost"
-        title={t("simulatortool.save_the_interface_devices")}
-        onclick={saveSetup}
-      >
+      <button class="btn ghost" onclick={saveSetup}>
         {t("simulatortool.save_setup")}
       </button>
       {#if IN_SIM_WINDOW}
-        <button
-          class="btn ghost"
-          title={t("simulatortool.close_this_window_and")}
-          onclick={() => api.simCloseWindow()}
-        >
+        <button class="btn ghost" onclick={() => api.simCloseWindow()}>
           {t("simulatortool.back_to_the_main")}
         </button>
       {:else}
-        <button
-          class="btn ghost"
-          title={t("simulatortool.open_the_simulator_in")}
-          onclick={() => api.simOpenWindow()}
-        >
+        <button class="btn ghost" onclick={() => api.simOpenWindow()}>
           <Icon name="popout" />{t("simulatortool.pop_out")}
         </button>
       {/if}
     </div>
-    <p>{t("simulatortool.devices_on_this_computer")}</p>
   </header>
 
   <div class="row">
@@ -486,10 +469,7 @@
           onchange={(n) => (sim.port = n)}
         />
       </label>
-      <label
-        class="check switch-row"
-        title={t("simulatortool.let_other_computers_on")}
-      >
+      <label class="check switch-row">
         <input
           type="checkbox"
           class="switch"
@@ -549,17 +529,13 @@
         {deviceLabel(d)}
       </button>
     {/each}
-    <button
-      class="btn ghost"
-      title={t("simulatortool.another_device_at_the")}
-      onclick={() => sim.addDevice()}
-    >
+    <button class="btn ghost" onclick={() => sim.addDevice()}>
       {t("simulatortool.add_device")}
     </button>
   </div>
 
   <div class="row source">
-    <label class="field" title={t("simulatortool.leave_empty_to_answer")}>
+    <label class="field">
       <span>{t("networkscantool.unit_id")}</span>
       {#key sim.selected}
         <input
@@ -589,7 +565,7 @@
         />
       {/key}
     </label>
-    <label class="check" title={t("simulatortool.only_the_map_s")}>
+    <label class="check">
       <input
         type="checkbox"
         bind:checked={sim.strict}
@@ -600,20 +576,12 @@
     </label>
     <span class="spacer"></span>
     {#if sim.devices.length > 1}
-      <button
-        class="btn ghost"
-        title={t("simulatortool.remove_this_device_its")}
-        onclick={() => sim.removeDevice()}
-      >
+      <button class="btn ghost" onclick={() => sim.removeDevice()}>
         {t("simulatortool.remove_device")}
       </button>
     {/if}
     {#if sim.map}
-      <button
-        class="btn ghost"
-        title={t("simulatortool.back_to_the_map")}
-        onclick={() => sim.reload()}
-      >
+      <button class="btn ghost" onclick={() => sim.reload()}>
         {t("simulatortool.reset_values")}
       </button>
       <div

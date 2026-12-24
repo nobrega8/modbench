@@ -388,7 +388,6 @@
                     class="btn ghost small"
                     disabled={busy}
                     aria-busy={busy}
-                    title={t("onlinelibrary.download_it_again_and")}
                     onclick={() => add(e)}
                   >
                     {busy

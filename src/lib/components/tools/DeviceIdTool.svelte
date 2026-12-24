@@ -225,8 +225,6 @@
       text: conformity(result.conformity),
     })}
   </p>
-{:else}
-  <p class="empty">{t("deviceidtool.devices_without_fc43_answer")}</p>
 {/if}
 
 <section class="functions">

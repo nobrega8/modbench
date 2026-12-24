@@ -411,7 +411,7 @@
           {#each ORDERS as o (o)}<option value={o}>{o}</option>{/each}
         </select>
       </label>
-      <label class="field" title={t("builder.address_base_hint")}>
+      <label class="field">
         <span>{t("builder.address_base")}</span>
         <select
           class="input"

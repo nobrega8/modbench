@@ -321,8 +321,6 @@
     padding: 10px 10px 4px;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
   }
 

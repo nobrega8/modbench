@@ -56,7 +56,7 @@
         onchange={(n) => (to = n)}
       />
     </label>
-    <label class="field" title={t("scanpanel.how_long_to_wait")}>
+    <label class="field">
       <span>{t("scanpanel.wait_ms")}</span>
       <IntInput
         value={timeout}

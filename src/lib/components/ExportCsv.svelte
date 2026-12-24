@@ -31,12 +31,7 @@
   }
 </script>
 
-<button
-  class="btn"
-  {disabled}
-  title={t("exportcsv.save_the_results_shown")}
-  onclick={exportCsv}
->
+<button class="btn" {disabled} onclick={exportCsv}>
   {t("exportcsv.export_csv")}
 </button>
 {#if error}

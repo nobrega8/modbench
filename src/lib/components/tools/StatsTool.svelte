@@ -33,7 +33,6 @@
 
 <header class="tool-head">
   <h1>{t("tools.stats")}</h1>
-  <p>{t("statstool.requests_since_the_last")}</p>
 </header>
 
 <div class="row">

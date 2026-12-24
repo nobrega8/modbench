@@ -181,7 +181,7 @@
       }}
     />
   </label>
-  <label class="field" title={t("serialscan.how_long_to_wait")}>
+  <label class="field">
     <span>{t("scanpanel.wait_ms")}</span>
     <IntInput
       value={timeout}
@@ -197,7 +197,7 @@
     <input type="checkbox" bind:checked={first} disabled={busy} />
     {t("serialscan.stop_at_the_first")}
   </label>
-  <label class="check stop" title={t("scanpanel.identify_hint")}>
+  <label class="check stop">
     <input type="checkbox" bind:checked={identify} disabled={busy} />
     {t("scanpanel.identify")}
   </label>

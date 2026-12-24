@@ -631,8 +631,6 @@
     margin: 16px 0 6px;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
   }
 
@@ -671,8 +669,6 @@
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     text-align: left;
     padding: 6px 8px;
@@ -745,8 +741,6 @@
     margin: 12px 0 4px;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
   }
 

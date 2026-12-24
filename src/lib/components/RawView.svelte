@@ -89,7 +89,6 @@
 </script>
 
 <div class="toolbar">
-  <span class="hint">{t("rawview.bytes_exactly_as_sent")}</span>
   <span class="spacer"></span>
   <label class="check">
     <input type="checkbox" bind:checked={decode} />
@@ -184,10 +183,6 @@
     align-items: center;
     gap: 10px;
     padding-bottom: 10px;
-  }
-
-  .hint {
-    color: var(--text-2);
   }
 
   .spacer {

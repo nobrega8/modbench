@@ -289,18 +289,10 @@
     })}
   </span>
   <span class="spacer"></span>
-  <button
-    class="btn"
-    title={t("mapwritelist.save_the_values_last")}
-    onclick={saveTemplate}
-  >
+  <button class="btn" onclick={saveTemplate}>
     {t("mapwritelist.save_template")}
   </button>
-  <button
-    class="btn"
-    title={t("mapwritelist.write_the_values_of")}
-    onclick={loadTemplate}
-  >
+  <button class="btn" onclick={loadTemplate}>
     {t("mapwritelist.load_template")}
   </button>
   <input
@@ -666,8 +658,6 @@
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     text-align: left;
     padding: 6px 10px;

@@ -1,5 +1,6 @@
 // App state for the three-step workflow: connection, request, test.
 
+import { failure, type Answer, type DeviceId } from "#lib/device-id.ts";
 import { t } from "./i18n.svelte.ts";
 import { ask } from "@tauri-apps/plugin-dialog";
 import { api, errorText } from "./api";
@@ -291,6 +292,10 @@ class Bench {
 
   // Step 3 — test
   running = $state(false);
+  /** What the device answered to FC17 and FC43 when reading last started. */
+  deviceId = $state.raw<DeviceId | null>(null);
+  /** Counts the presses of Start, to drop one that was stopped meanwhile. */
+  private runs = 0;
   connected = $state(false);
   status = $state<{ ok: boolean; text: string } | null>(null);
   /** Set while a lost link is being opened again. */
@@ -928,6 +933,7 @@ class Bench {
     }
     this.status = null;
     this.running = true;
+    const run = ++this.runs;
     this.saveConnection();
     if (!(await this.open())) {
       this.running = false;
@@ -938,8 +944,45 @@ class Bench {
       await this.close();
       return;
     }
+    if (this.source === "map" || this.isRead) {
+      await this.askDeviceId(run);
+      if (!this.running || run !== this.runs) return;
+    }
     if (this.source === "map") await this.runMap();
     else await this.runManual();
+  }
+
+  get deviceIdWhere(): string {
+    return `${this.connectionText} #${this.unitId}`;
+  }
+
+  /** Asks the device what it is (FC17, then FC43), once per Start and before
+   * the first read. A device without these functions just says so. */
+  private async askDeviceId(run: number) {
+    const where = this.deviceIdWhere;
+    let found: DeviceId = { where, serverId: null, identification: null };
+    /** Shows what is known, unless this Start was stopped. */
+    const show = (part: Partial<DeviceId>) => {
+      if (run !== this.runs || !this.running) return false;
+      this.deviceId = found = { ...found, ...part };
+      return true;
+    };
+    const ask = <T>(request: () => Promise<T>): Promise<Answer<T>> =>
+      request().then(
+        (ok) => ({ ok }),
+        (e) => ({ error: errorText(e) }),
+      );
+    if (!show({})) return;
+    if (!show({ serverId: await ask(() => api.readServerId()) })) return;
+    // Regular objects name the product; some devices only give the basic ones.
+    let identification = await ask(() => api.readDeviceId(2));
+    if (
+      "error" in identification &&
+      failure(identification.error) === "other" &&
+      this.running
+    )
+      identification = await ask(() => api.readDeviceId(1));
+    show({ identification });
   }
 
   async stop() {
@@ -1937,6 +1980,13 @@ class Bench {
   onTraffic(entry: TrafficEntry) {
     if (entry.note) {
       // Not a Modbus request (raw bytes): logged, not counted
+      this.pendingLog.push(entry);
+      this.scheduleFlush();
+      return;
+    }
+    // Asking the device what it is (FC17, FC43) is not one of the loop's
+    // reads: logged, not counted.
+    if (this.running && (entry.function === 17 || entry.function === 43)) {
       this.pendingLog.push(entry);
       this.scheduleFlush();
       return;

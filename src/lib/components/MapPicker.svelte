@@ -33,6 +33,8 @@
   }
 
   let isOpen = $state(false);
+  /** Where the list opens, in viewport pixels. */
+  let at = $state({ left: 0, top: 0 });
   let query = $state("");
   let cursor = $state<string | null>(null);
   let failure = $state<{ name: string; text: string } | null>(null);
@@ -144,6 +146,11 @@
     if (disabled) return;
     if (isOpen) close();
     else {
+      const r = root!.getBoundingClientRect();
+      at = {
+        left: Math.max(8, Math.min(r.right + 14, window.innerWidth - 468)),
+        top: Math.max(8, Math.min(r.top, window.innerHeight - 460)),
+      };
       isOpen = true;
       query = "";
       failure = null;
@@ -309,7 +316,6 @@
     {:else}
       <span class="txt">
         <span class="model">{t("mappicker.choose_a_map")}</span>
-        <span class="sub">{t("mappicker.from_your_library_a")}</span>
       </span>
     {/if}
     <svg class="chev" viewBox="0 0 10 6" aria-hidden="true">
@@ -336,6 +342,8 @@
     <div
       class="panel"
       role="presentation"
+      style:left="{at.left}px"
+      style:top="{at.top}px"
       onkeydown={onKey}
       in:popIn
       out:popOut
@@ -388,7 +396,7 @@
 <style>
   .picker {
     position: relative;
-    width: 330px;
+    width: 100%;
     min-width: 0;
   }
 
@@ -478,9 +486,7 @@
   }
 
   .panel {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
+    position: fixed;
     z-index: 30;
     width: 460px;
     max-width: calc(100vw - 48px);
@@ -544,8 +550,6 @@
     color: var(--on-accent);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .tag.soft {

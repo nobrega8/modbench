@@ -6,6 +6,9 @@
   import ConnectionStep from "#lib/components/ConnectionStep.svelte";
   import RequestStep from "#lib/components/RequestStep.svelte";
   import TestStep from "#lib/components/TestStep.svelte";
+  import DeviceIdLine from "#lib/components/DeviceIdLine.svelte";
+  import RunPanel from "#lib/components/RunPanel.svelte";
+  import ScanPanel from "#lib/components/ScanPanel.svelte";
   import UpdateBanner from "#lib/components/UpdateBanner.svelte";
   import DemoBanner from "#lib/components/DemoBanner.svelte";
   import AssistantBar from "#lib/components/AssistantBar.svelte";
@@ -114,6 +117,7 @@
   const mac = navigator.userAgent.includes("Mac OS X");
 
   let commandOpen = $state(false);
+  let scanOpen = $state(false);
 
   /** A file given to Modbench (double-click): a simulator setup opens in
    * the simulator, anything else as a map. */
@@ -170,32 +174,45 @@
     <main class="page" in:viewIn><SettingsView /></main>
   {:else}
     <main class="main" in:viewIn>
-      <DemoBanner />
-      <ConnectionStep />
-      <RequestStep />
-      {#if bench.mapError}
-        <section class="map-error" role="alert">
-          <header>
-            <strong>
-              {t("map.error", { file: fileName(bench.mapError.path) })}
-            </strong>
-            {t("map.error.fix")}
-            <button class="btn" onclick={() => (bench.mapError = null)}>
-              {t("action.dismiss")}
-            </button>
-          </header>
-          <ul>
-            {#each bench.mapError.diagnostics as d, i (i)}
-              <li class={d.severity}>
-                <span class="where">{diagnosticWhere(d)}</span>
-                <span>{d.message}</span>
-                <span class="code">{d.code}</span>
-              </li>
-            {/each}
-          </ul>
-        </section>
-      {/if}
-      <TestStep />
+      <aside class="side">
+        <RunPanel />
+        <div class="setup">
+          <ConnectionStep />
+          <RequestStep bind:scanOpen />
+          <DeviceIdLine />
+        </div>
+      </aside>
+      <div class="content">
+        <DemoBanner />
+        {#if scanOpen}
+          <div class="scan">
+            <ScanPanel onclose={() => (scanOpen = false)} />
+          </div>
+        {/if}
+        {#if bench.mapError}
+          <section class="map-error" role="alert">
+            <header>
+              <strong>
+                {t("map.error", { file: fileName(bench.mapError.path) })}
+              </strong>
+              {t("map.error.fix")}
+              <button class="btn" onclick={() => (bench.mapError = null)}>
+                {t("action.dismiss")}
+              </button>
+            </header>
+            <ul>
+              {#each bench.mapError.diagnostics as d, i (i)}
+                <li class={d.severity}>
+                  <span class="where">{diagnosticWhere(d)}</span>
+                  <span>{d.message}</span>
+                  <span class="code">{d.code}</span>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+        <TestStep />
+      </div>
     </main>
   {/if}
 </div>
@@ -319,10 +336,54 @@
     flex: 1;
     min-height: 0;
     display: flex;
+    gap: 8px;
+  }
+
+  /* Everything that sets a test up, beside the values it reads */
+  .side {
+    flex: none;
+    width: 272px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: var(--card);
+    border-radius: var(--r-xl);
+    box-shadow: var(--e2);
+    /* A very short window scrolls the whole column */
+    overflow-y: auto;
+  }
+
+  /* Start stays put; the settings scroll under it */
+  .setup {
+    flex: 1;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    margin: 0 -12px;
+    padding: 2px 12px;
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
     flex-direction: column;
     gap: 8px;
     /* A short window scrolls rather than squeezing the values away */
     overflow-y: auto;
+  }
+
+  .scan {
+    flex-shrink: 0;
+    padding: 0 12px 12px;
+    background: var(--card);
+    border-radius: var(--r-xl);
+    box-shadow: var(--e2);
   }
 
   .page {

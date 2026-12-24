@@ -54,22 +54,24 @@
     {
       field: "tlsCa" as const,
       label: t("conn.tls_ca"),
-      hint: t("conn.tls_ca.hint"),
     },
     {
       field: "tlsCert" as const,
       label: t("conn.tls_cert"),
-      hint: t("conn.tls_cert.hint"),
     },
     {
       field: "tlsKey" as const,
       label: t("conn.tls_key"),
-      hint: t("conn.tls_cert.hint"),
     },
   ]);
 </script>
 
-<StepCard step={1} title={t("step.connection")}>
+<StepCard
+  step={1}
+  title={t("step.connection")}
+  summary={bench.connectionText}
+  fold={bench.running}
+>
   <div class="row">
     <div class="field">
       <span>{t("conn.interface")}</span>
@@ -121,7 +123,7 @@
           </button>
         </span>
       </label>
-      <label in:fieldIn class="field" title={t("conn.framing.hint")}>
+      <label in:fieldIn class="field">
         <span>{t("conn.framing")}</span>
         <Select
           bind:value={bench.framing}
@@ -180,7 +182,7 @@
         />
       </label>
     {:else}
-      <label in:fieldIn class="field">
+      <label in:fieldIn class="field protocol">
         <span>{t("conn.protocol")}</span>
         <Select
           bind:value={bench.transport}
@@ -203,7 +205,7 @@
           spellcheck="false"
         />
       </label>
-      <label in:fieldIn class="field">
+      <label in:fieldIn class="field tcp-port">
         <span>{t("conn.port")}</span>
         <input
           class="input num short"
@@ -216,7 +218,7 @@
       </label>
       <InterfaceSelect disabled={locked} />
       {#if bench.transport === "tcp"}
-        <label in:fieldIn class="check tls-switch" title={t("conn.tls.hint")}>
+        <label in:fieldIn class="check tls-switch">
           <input
             type="checkbox"
             class="switch"
@@ -230,7 +232,7 @@
         {#if bench.tls}
           <div class="tls-files">
             {#each TLS_FILES as f (f.field)}
-              <label in:fieldIn class="field file" title={f.hint}>
+              <label in:fieldIn class="field file">
                 <span>{f.label}</span>
                 <span class="with-btn">
                   <input
@@ -258,7 +260,7 @@
         {/if}
       {/if}
     {/if}
-    <label class="field" title={t("conn.delay.hint")}>
+    <label class="field">
       <span>{t("conn.delay")}</span>
       <input
         class="input num short"
@@ -269,7 +271,7 @@
         disabled={locked}
       />
     </label>
-    <label class="field" title={t("conn.maxRegs.hint")}>
+    <label class="field">
       <span>{t("conn.maxRegs")}</span>
       <input
         class="input num short"
@@ -285,7 +287,7 @@
         disabled={locked}
       />
     </label>
-    <label class="field" title={t("conn.timeout.hint")}>
+    <label class="field">
       <span>{t("conn.timeout")}</span>
       <input
         class="input num short"
@@ -301,18 +303,63 @@
 
 <style>
   .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
   }
 
+  .row > :global(*) {
+    grid-column: span 3;
+    min-width: 0;
+  }
+
+  /* Delay, block size and timeout share a line */
+  .row > :global(.field:nth-last-child(-n + 3)) {
+    grid-column: span 2;
+  }
+
+  .row > :global(.field:nth-last-child(-n + 3) > span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .row :global(.input),
   .row :global(.select) {
-    min-width: 110px;
+    width: 100% !important;
   }
 
-  .port :global(.select) {
-    min-width: 120px;
+  .row > :global(.field:first-child),
+  .row > .port {
+    grid-column: 1 / -1;
+  }
+
+  /* The address beside its port, the protocol beside TLS */
+  .row > .protocol,
+  .row > .host {
+    grid-column: span 4;
+  }
+
+  .row > .tcp-port,
+  .row > .tls-switch {
+    grid-column: span 2;
+  }
+
+  .row > .host + .tcp-port + :global(.field) {
+    grid-column: 1 / -1;
+  }
+
+  .row > .protocol {
+    order: -2;
+  }
+
+  .row > :global(.field:first-child) {
+    order: -3;
+  }
+
+  .row > .tls-switch {
+    order: -1;
   }
 
   .with-btn {
@@ -320,37 +367,26 @@
     gap: 4px;
   }
 
+  .with-btn :global(.input),
+  .with-btn :global(.select) {
+    flex: 1;
+    min-width: 0;
+  }
+
   .icon {
+    flex: none;
     padding: 0;
     width: 30px;
   }
 
-  .host input {
-    width: 150px;
-  }
-
-  .short {
-    width: 96px;
-  }
-
   .tls-switch {
-    height: 30px;
-    align-self: flex-end;
+    height: 28px;
   }
 
   .tls-files {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-  }
-
-  .file .input {
-    width: 220px;
-  }
-
-  .with-btn {
-    display: flex;
-    gap: 4px;
+    flex-direction: column;
+    gap: 8px;
   }
 </style>

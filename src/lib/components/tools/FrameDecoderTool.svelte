@@ -39,7 +39,6 @@
 
 <header class="tool-head">
   <h1>{t("tools.frames")}</h1>
-  <p>{t("framedecodertool.a_frame_field_by")}</p>
 </header>
 
 <div class="row">

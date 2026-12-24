@@ -42,7 +42,7 @@
   ]);
 </script>
 
-<label class="field" title={t("conn.interface.hint")}>
+<label class="field">
   <span>{t("conn.sendFrom")}</span>
   <Select
     bind:value={bench.localAddress}

@@ -7,86 +7,109 @@
     step,
     title,
     children,
-    grow = false,
+    summary,
+    fold = false,
   }: {
     step: number;
     title: string;
     children: Snippet;
-    grow?: boolean;
+    /** What the folded section says about itself. */
+    summary?: string;
+    /** Folds the section when this turns true; a click opens it again. */
+    fold?: boolean;
   } = $props();
+
+  // Follows `fold`, and keeps the user's own click until `fold` next changes.
+  let open = $derived(!fold);
 </script>
 
 <section
   class="step"
-  class:grow
   aria-label={t("stepcard.step_step_title", { step, title })}
 >
-  <header class="rail">
+  <button
+    type="button"
+    class="head"
+    aria-expanded={open}
+    onclick={() => (open = !open)}
+  >
     <span class="num">{step}</span>
     <span class="title">{title}</span>
-  </header>
-  {#if grow}
-    <div class="body">
+    {#if !open && summary}<span class="summary">{summary}</span>{/if}
+    <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M3 4.5l3 3 3-3" />
+    </svg>
+  </button>
+  <div class="clip" use:smoothHeight>
+    <!-- Kept in place while folded: the fields keep their state -->
+    <div class="body" hidden={!open}>
       {@render children()}
     </div>
-  {:else}
-    <div class="clip" use:smoothHeight>
-      <div class="body">
-        {@render children()}
-      </div>
-    </div>
-  {/if}
+  </div>
 </section>
 
 <style>
   .step {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    background: var(--card);
-    border-radius: var(--r-xl);
-    box-shadow: var(--e2);
-    min-height: 0;
-  }
-
-  .step:not(.grow) {
     flex-shrink: 0;
-  }
-
-  .step.grow {
-    flex: 1;
-    /* Room for the results in a short window: the page scrolls instead */
-    min-height: 440px;
-  }
-
-  .rail {
     display: flex;
     flex-direction: column;
+    gap: 8px;
+  }
+
+  .head {
+    display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
-    padding: 12px 6px;
+    gap: 8px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .summary {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-2);
+    font-size: 12px;
+  }
+
+  .chevron {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-left: auto;
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s var(--ease);
+  }
+
+  [aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
   }
 
   .num {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 600;
-    font-size: 13px;
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
   }
 
   .title {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    text-align: center;
+    font-weight: 600;
   }
 
   .clip {
@@ -94,10 +117,26 @@
   }
 
   .body {
-    padding: 10px 16px 12px 4px;
     min-width: 0;
-    min-height: 0;
     display: flex;
     flex-direction: column;
+    /* Keeps the focus ring of the controls at the edges from being clipped */
+    padding: 2px;
+    margin: -2px;
+  }
+
+  .body[hidden] {
+    display: none;
+  }
+
+  /* Shorter controls than elsewhere: the column holds many of them */
+  .body :global(.field) {
+    gap: 2px;
+  }
+
+  .body :global(.input),
+  .body :global(.btn),
+  .body :global(.segmented button) {
+    height: 28px;
   }
 </style>

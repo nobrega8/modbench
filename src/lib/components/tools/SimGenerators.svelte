@@ -159,7 +159,6 @@
 <section class="generators">
   <div class="row head">
     <h2 class="key">{t("simgenerators.generators")}</h2>
-    <span class="dim">{t("simgenerators.values_that_change_on")}</span>
     <span class="spacer"></span>
     <button class="btn" disabled={editing === "new"} onclick={add}>
       {t("simgenerators.add_generator")}

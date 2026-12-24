@@ -28,7 +28,6 @@
 
 <header class="tool-head">
   <h1>{t("tools.network")}</h1>
-  <p>{t("networkscantool.modbus_tcp_devices_on")}</p>
 </header>
 
 <div class="row">
@@ -40,7 +39,6 @@
       disabled={scan.running}
       spellcheck="false"
       placeholder="192.168.1.0/24"
-      title={t("networkscantool.a_subnet_192_168")}
     />
   </label>
   <label class="field">
@@ -80,7 +78,6 @@
         aria-selected={scan.mode === "fast"}
         class:on={scan.mode === "fast"}
         disabled={scan.running}
-        title={t("networkscantool.a_short_wait_and")}
         onclick={() => (scan.mode = "fast")}
       >
         {t("networkscantool.fast")}
@@ -90,14 +87,13 @@
         aria-selected={scan.mode === "thorough"}
         class:on={scan.mode === "thorough"}
         disabled={scan.running}
-        title={t("networkscantool.a_longer_wait_and")}
         onclick={() => (scan.mode = "thorough")}
       >
         {t("networkscantool.thorough")}
       </button>
     </div>
   </div>
-  <label class="field" title={t("networkscantool.how_long_to_wait")}>
+  <label class="field">
     <span>{t("scanpanel.wait_ms")}</span>
     <IntInput
       value={scan.timeoutMs}
@@ -110,7 +106,7 @@
     />
   </label>
   <InterfaceSelect disabled={scan.running} />
-  <label class="check" title={t("networkscantool.read_vendor_and_product")}>
+  <label class="check">
     <input
       type="checkbox"
       bind:checked={scan.identify}

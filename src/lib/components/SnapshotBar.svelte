@@ -116,7 +116,6 @@
 <button
   class="btn icon"
   aria-haspopup="menu"
-  title={t("snapshotbar.keep_the_values_shown")}
   aria-label={t("snapshotbar.snapshot")}
   onclick={menu}
 >

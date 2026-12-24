@@ -266,18 +266,10 @@
       <Icon name="plus" />{current.map.meta.model}
     </button>
   {/if}
-  <button
-    class="btn"
-    title={t("builder.open_hint")}
-    onclick={() => api.builderOpenWindow().catch(() => {})}
-  >
+  <button class="btn" onclick={() => api.builderOpenWindow().catch(() => {})}>
     <Icon name="plus" />{t("builder.title")}
   </button>
-  <button
-    class="btn"
-    title={t("libraryupdates.hint")}
-    onclick={() => (updatesOpen = true)}
-  >
+  <button class="btn" onclick={() => (updatesOpen = true)}>
     {t("libraryupdates.button")}
   </button>
   {#if bench.libraryFolder}
@@ -595,8 +587,6 @@
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     text-align: left;
     padding: 6px 10px;

@@ -156,10 +156,7 @@
         onchange={(n) => (gateway.port = n)}
       />
     </label>
-    <label
-      class="check switch-row"
-      title={t("simulatortool.let_other_computers_on")}
-    >
+    <label class="check switch-row">
       <input
         type="checkbox"
         class="switch"
@@ -173,7 +170,7 @@
 </div>
 
 <div class="row">
-  <label class="field" title={t("gateway.unit_hint")}>
+  <label class="field">
     <span>{t("gateway.unit")}</span>
     <input
       class="input num"
@@ -189,7 +186,7 @@
       }}
     />
   </label>
-  <label class="check switch-row" title={t("gateway.read_only_hint")}>
+  <label class="check switch-row">
     <input
       type="checkbox"
       class="switch"

@@ -8,7 +8,6 @@
   import AddressInput from "./AddressInput.svelte";
   import IntInput from "./IntInput.svelte";
   import MapPicker from "./MapPicker.svelte";
-  import ScanPanel from "./ScanPanel.svelte";
   import StepCard from "./StepCard.svelte";
   import Select from "./Select.svelte";
 
@@ -18,7 +17,8 @@
     bench.fc <= 2 ? 2000 : bench.fc === 15 ? 1968 : bench.fc === 16 ? 123 : 125,
   );
   const single = $derived(bench.fc === 5 || bench.fc === 6);
-  let scanOpen = $state(false);
+  /** The Find panel is shown beside the side column, where it has room. */
+  let { scanOpen = $bindable(false) }: { scanOpen?: boolean } = $props();
 
   /** A wide register already read, whose value shows what each order gives. */
   const sample = $derived.by(() => {
@@ -97,9 +97,6 @@
     </label>
     <button
       class="btn"
-      title={bench.transport === "rtu"
-        ? t("req.find.serial")
-        : t("req.find.net")}
       disabled={locked}
       onclick={() => (scanOpen = !scanOpen)}
     >
@@ -184,7 +181,7 @@
         <span>{t("req.mapField")}</span>
         <MapPicker disabled={locked} />
       </div>
-      <label in:fieldIn class="field" title={t("req.byteOrder.hint")}>
+      <label in:fieldIn class="field">
         <span>{t("req.byteOrder")}</span>
         <Select
           value={bench.orderOverride ?? ""}
@@ -221,7 +218,6 @@
         class:off={!bench.looping}
         inert={!bench.looping}
         aria-hidden={!bench.looping}
-        title={t("req.every.hint")}
       >
         {t("req.every")}
         <input
@@ -240,22 +236,50 @@
       </label>
     </div>
   </div>
-  {#if scanOpen}<ScanPanel onclose={() => (scanOpen = false)} />{/if}
 </StepCard>
 
 <style>
   .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
+  }
+
+  .row :global(.field) {
+    min-width: 0;
+  }
+
+  .row :global(.input),
+  .row :global(.select) {
+    width: 100% !important;
+  }
+
+  .row > :global(.field:has(.segmented)),
+  .row > :global(.field:has(.select)),
+  .row > :global(.field:has(.picker)),
+  .options {
+    grid-column: 1 / -1;
+  }
+
+  .row :global(.segmented) {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    align-items: flex-end;
+  }
+
+  .row :global(.segmented button) {
+    flex: 1 1 auto;
+    padding: 0 6px;
+    white-space: nowrap;
+    font-size: 12px;
   }
 
   .options {
-    margin-left: auto;
-    height: 30px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 30px;
   }
 
   .loop {
@@ -266,8 +290,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-left: 12px;
     color: var(--text-2);
+    white-space: nowrap;
     transition:
       opacity 0.2s var(--ease),
       transform 0.2s var(--ease);
@@ -286,6 +310,6 @@
   }
 
   .every input {
-    width: 84px;
+    width: 72px !important;
   }
 </style>

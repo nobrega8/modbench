@@ -84,6 +84,10 @@ Statistics tool suggests a timeout from the measured response times
 (Section~\ref{sec:statistics}).
 \end{tip}
 
+The column on the left holds \uiaccent{Start} and steps~1 and~2; the results of
+step~3 take the rest of the window, with the counters below them. Step~1 folds
+to one line while a test runs; click its title to open it.
+
 \section{Step 2: Request}
 
 \field{Source} chooses between a \emph{manual request} and a \emph{device map}.
@@ -159,6 +163,11 @@ and \field{Timeouts}; the button next to each counter sets it back to zero.
 \screenshot[2.5cm]{test-controls}{Start, Stop and the counters.}
   {The top of step 3 during a test: Start, Stop and the three counters with
    some values.}
+
+Before the first read, each \uiaccent{Start} also asks the device once what it
+is: Report Server ID (FC17) and Read Device Identification (FC43). Their
+answers show below step~2 and in the log, and do not count as valid or
+error responses.
 
 The tabs below show the results:
 

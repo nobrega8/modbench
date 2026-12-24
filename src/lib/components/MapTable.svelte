@@ -607,11 +607,7 @@
     </span>
   {/if}
   {#if refs.total}
-    <span
-      class="refs"
-      class:bad={refs.mismatch > 0 || refs.failed > 0}
-      title={t("maptable.registers_with_a_known")}
-    >
+    <span class="refs" class:bad={refs.mismatch > 0 || refs.failed > 0}>
       {t("maptable.reference_match_total", {
         match: refs.match,
         total: refs.total,
@@ -663,7 +659,6 @@
   </button>
   <button
     class="btn icon"
-    title={t("maptable.save_the_values_shown")}
     aria-label={t("maptable.export")}
     disabled={!bench.mapResults.size}
     onclick={exportValues}
@@ -853,7 +848,7 @@
       <tr>
         <th class="read">{t("maptable.read")}</th>
         <th class="addr">{t("req.address")}</th>
-        <th class="fc" title={t("maptable.fc_title")}>{t("maptable.fc")}</th>
+        <th class="fc">{t("maptable.fc")}</th>
         <th>{t("computedform.name")}</th>
         <th>{t("customregisterform.type")}</th>
         <th class="val">{t("maptable.value")}</th>
@@ -946,9 +941,7 @@
                 –
               </span>{:else}
               {@const f = readFc(reg, index)}
-              {#if f.fc === f.own}<span
-                  title={t("maptable.fc_map", { fc: fcText(f.fc) })}
-                >
+              {#if f.fc === f.own}<span>
                   {fcText(f.fc)}
                 </span>{:else}<span
                   class="forced"
@@ -1446,8 +1439,6 @@
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--text-3);
     text-align: left;
     padding: 6px 10px;
@@ -1571,8 +1562,6 @@
     border-radius: var(--r-xs);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     background: var(--field);
     color: var(--text-3);
   }

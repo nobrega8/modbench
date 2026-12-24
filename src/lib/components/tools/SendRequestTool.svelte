@@ -259,7 +259,7 @@
         ]}
       />
     </label>
-    <label class="check" title={t("sendrequesttool.unit_0_every_device")}>
+    <label class="check">
       <input type="checkbox" bind:checked={broadcast} />
       {t("sendrequesttool.broadcast_unit_0")}
     </label>
@@ -323,7 +323,7 @@
         spellcheck="false"
         placeholder="00 01 00 00 00 06 01 03 00 00 00 0A"></textarea>
     </label>
-    <label class="field" title={t("sendrequesttool.how_long_to_collect")}>
+    <label class="field">
       <span>{t("scanpanel.wait_ms")}</span>
       <IntInput
         value={waitMs}
