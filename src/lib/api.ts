@@ -160,9 +160,12 @@ export const api = {
   libraryOnlineImport: (paths: string[]) =>
     invoke<ImportResult[]>("library_online_import", { paths }),
   libraryUpdates: () => invoke<LibraryUpdate[]>("library_updates"),
-  libraryUpdateApply: (paths: string[], replaceEdited: string[]) =>
+  libraryUpdateApply: (
+    maps: Pick<LibraryUpdate, "path" | "online_path">[],
+    replaceEdited: string[],
+  ) =>
     invoke<ImportResult[]>("library_update_apply", {
-      paths,
+      maps,
       replaceEdited,
     }),
   vendorIcon: (website: string) =>

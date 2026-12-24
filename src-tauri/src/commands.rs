@@ -909,7 +909,7 @@ pub async fn library_online_import(
     let mut results = Vec::new();
     for path in paths {
         let outcome = match online::download_picked(&path).await {
-            Ok(bytes) => library::store(&root, &bytes, library::Origin::Online),
+            Ok(bytes) => library::store_online(&root, &path, &bytes),
             Err(e) => Err(e),
         };
         results.push(ImportResult::new(&path, outcome));
@@ -928,24 +928,32 @@ pub async fn library_updates(app: AppHandle) -> Result<Vec<library::Update>, Mod
         .map_err(ModbusError::from)
 }
 
-/// Updates stored maps to their online revision. `paths` are the online
-/// paths of `Update`; a map the user edited is only replaced when its path is
-/// also in `replace_edited`, which keeps their file as a backup.
+/// A stored map to update and the online map to update it from, as in
+/// `Update`.
+#[derive(serde::Deserialize)]
+pub struct UpdateTarget {
+    path: String,
+    online_path: String,
+}
+
+/// Updates stored maps to their online revision. A map the user edited is only
+/// replaced when its path is also in `replace_edited`, which keeps their file
+/// as a backup.
 #[tauri::command]
 pub async fn library_update_apply(
     app: AppHandle,
-    paths: Vec<String>,
+    maps: Vec<UpdateTarget>,
     replace_edited: Vec<String>,
 ) -> Result<Vec<ImportResult>, ModbusError> {
     let root = library_root(&app)?;
     let mut results = Vec::new();
-    for path in paths {
-        let outcome = match online::download_picked(&path).await {
+    for UpdateTarget { path, online_path } in maps {
+        let outcome = match online::download_picked(&online_path).await {
             Ok(bytes) => {
-                let (root, p, replace) =
-                    (root.clone(), path.clone(), replace_edited.contains(&path));
+                let replace = replace_edited.contains(&path);
+                let (root, online_path) = (root.clone(), online_path.clone());
                 tokio::task::spawn_blocking(move || {
-                    library::apply_update(&root, &p, &bytes, replace)
+                    library::apply_update(&root, &path, &online_path, &bytes, replace)
                 })
                 .await
                 .map_err(|e| e.to_string())
@@ -953,7 +961,7 @@ pub async fn library_update_apply(
             }
             Err(e) => Err(e),
         };
-        results.push(ImportResult::new(&path, outcome));
+        results.push(ImportResult::new(&online_path, outcome));
     }
     let _ = app.emit("library-changed", ());
     Ok(results)

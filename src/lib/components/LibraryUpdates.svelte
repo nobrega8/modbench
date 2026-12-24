@@ -17,7 +17,7 @@
   let loadError = $state<string | null>(null);
   let loading = $state(false);
   let applying = $state(false);
-  /** Online paths of the maps ticked. Edited maps start unticked. */
+  /** Stored paths of the maps ticked. Edited maps start unticked. */
   let chosen = $state<Set<string>>(new Set());
 
   $effect(() => {
@@ -37,9 +37,7 @@
     try {
       const found = await api.libraryUpdates();
       updates = found;
-      chosen = new Set(
-        found.filter((u) => !u.edited).map((u) => u.online_path),
-      );
+      chosen = new Set(found.filter((u) => !u.edited).map((u) => u.path));
     } catch (e) {
       loadError = errorText(e);
     } finally {
@@ -53,17 +51,15 @@
     chosen = next;
   }
 
-  const picked = $derived(
-    (updates ?? []).filter((u) => chosen.has(u.online_path)),
-  );
+  const picked = $derived((updates ?? []).filter((u) => chosen.has(u.path)));
   const editedPicked = $derived(picked.filter((u) => u.edited));
 
   async function apply() {
     applying = true;
     try {
       const results = await api.libraryUpdateApply(
-        picked.map((u) => u.online_path),
-        editedPicked.map((u) => u.online_path),
+        picked.map(({ path, online_path }) => ({ path, online_path })),
+        editedPicked.map((u) => u.path),
       );
       await bench.refreshLibrary();
       const failed = results.filter((r) => r.error);
@@ -114,13 +110,13 @@
       <p class="dim">{t("libraryupdates.none")}</p>
     {:else if updates}
       <ul>
-        {#each updates as u (u.online_path)}
+        {#each updates as u (u.path)}
           <li>
             <label>
               <input
                 type="checkbox"
-                checked={chosen.has(u.online_path)}
-                onchange={() => toggle(u.online_path)}
+                checked={chosen.has(u.path)}
+                onchange={() => toggle(u.path)}
               />
               <span class="name">{u.vendor} {u.model}</span>
               <span class="rev dim">
