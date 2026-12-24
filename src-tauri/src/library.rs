@@ -357,7 +357,11 @@ pub fn store_online(root: &Path, online_path: &str, bytes: &[u8]) -> Result<Stri
     let target = read_origins(root)
         .into_iter()
         .find(|(_, r)| r.source.as_deref() == Some(online_path))
-        .map(|(k, _)| root.join(k))
+        // Part by part: the key has `/`, the paths on Windows have `\`.
+        .map(|(k, _)| {
+            k.split('/')
+                .fold(root.to_path_buf(), |dir, part| dir.join(part))
+        })
         .filter(|p| p.exists())
         .unwrap_or_else(|| path_for(root, &map));
     write_map_at(root, &target, &map, Origin::Online, Some(online_path))
