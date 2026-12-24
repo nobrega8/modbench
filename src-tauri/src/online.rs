@@ -4,10 +4,15 @@
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-use reqwest::{Client, Url};
+use reqwest::{Client, RequestBuilder, Url};
 use serde::{Deserialize, Serialize};
 
 const LIBRARY_RAW: &str = "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/";
+/// The library's download API, which counts downloads per map and app name (no
+/// identifier is stored).
+const LIBRARY_API: &str = "https://mbmap-api.nobrega.me/v1/maps/";
+/// Shorter than the client's timeout: GitHub is still to be tried after it.
+const API_TIMEOUT: Duration = Duration::from_secs(8);
 const MAX_MAP_BYTES: usize = 4 * 1024 * 1024;
 const MAX_PAGE_BYTES: usize = 1024 * 1024;
 const MAX_ICON_BYTES: usize = 512 * 1024;
@@ -59,20 +64,18 @@ fn client() -> Result<Client, String> {
 
 /// GET with a size cap; returns the final URL, the content type and the body.
 async fn get(client: &Client, url: Url, cap: usize) -> Result<(Url, String, Vec<u8>), String> {
-    get_up_to(client, url, cap, false).await
+    get_up_to(client.get(url), cap, false).await
 }
 
 /// Like `get`, but with `head_only` the body is cut at `</head>` (or at the
 /// cap) instead of failing: icon links live there, and some home pages are
 /// megabytes long.
 async fn get_up_to(
-    client: &Client,
-    url: Url,
+    request: RequestBuilder,
     cap: usize,
     head_only: bool,
 ) -> Result<(Url, String, Vec<u8>), String> {
-    let mut response = client
-        .get(url)
+    let mut response = request
         .send()
         .await
         .and_then(|r| r.error_for_status())
@@ -139,7 +142,8 @@ pub fn is_library_path(path: &str) -> bool {
             .is_some_and(slug)
 }
 
-/// Downloads one map of the online library.
+/// Reads one map of the online library from GitHub. For looking at a map; one
+/// the user takes into their library comes through `download_picked`.
 pub async fn download(path: &str) -> Result<Vec<u8>, String> {
     if !is_library_path(path) {
         return Err(format!("{path} is not a map of the online library"));
@@ -150,6 +154,31 @@ pub async fn download(path: &str) -> Result<Vec<u8>, String> {
         .map_err(|e| e.to_string())?;
     let (_, _, body) = get(&client, url, MAX_MAP_BYTES).await?;
     Ok(body)
+}
+
+/// Downloads a map the user chose to add or update, through the library's API
+/// so that it is counted, and from GitHub when the API fails.
+pub async fn download_picked(path: &str) -> Result<Vec<u8>, String> {
+    if let Some(url) = api_url(path) {
+        let request = client()?.get(url).timeout(API_TIMEOUT);
+        if let Ok((_, _, body)) = get_up_to(request, MAX_MAP_BYTES, false).await {
+            return Ok(body);
+        }
+    }
+    download(path).await
+}
+
+/// The API's download address of a library map:
+/// `maps/<vendor>/<model>.mbmap.json` is `<vendor>/<model>` there. The API only
+/// serves `.mbmap.json` files.
+fn api_url(path: &str) -> Option<Url> {
+    if !is_library_path(path) {
+        return None;
+    }
+    let id = path.strip_prefix("maps/")?.strip_suffix(".mbmap.json")?;
+    let mut url = Url::parse(LIBRARY_API).ok()?.join(id).ok()?;
+    url.set_query(Some("app=modbench"));
+    Some(url)
 }
 
 /// `se.com` or `https://www.se.com/x` → the site's host and its home page.
@@ -394,7 +423,7 @@ fn site_variants(home: &Url) -> Vec<Url> {
 async fn icon_from_site(client: &Client, home: &Url) -> Option<(&'static str, Vec<u8>)> {
     let mut candidates: Vec<Url> = Vec::new();
     if let Ok((page_url, content_type, body)) =
-        get_up_to(client, home.clone(), MAX_PAGE_BYTES, true).await
+        get_up_to(client.get(home.clone()), MAX_PAGE_BYTES, true).await
         && (content_type.contains("html") || content_type.is_empty())
     {
         let html = String::from_utf8_lossy(&body);
@@ -441,6 +470,18 @@ mod tests {
         assert!(!is_library_path("examples/x/y.mbmap"));
         assert!(!is_library_path("maps/a/b.txt"));
         assert!(!is_library_path("https://evil.example/maps/a/b.mbmap"));
+    }
+
+    #[test]
+    fn api_urls() {
+        assert_eq!(
+            api_url("maps/eastron/sdm630-di.mbmap.json")
+                .unwrap()
+                .as_str(),
+            "https://mbmap-api.nobrega.me/v1/maps/eastron/sdm630-di?app=modbench"
+        );
+        assert_eq!(api_url("maps/a/b.mbmap"), None);
+        assert_eq!(api_url("maps/../b.mbmap.json"), None);
     }
 
     #[test]

@@ -908,7 +908,7 @@ pub async fn library_online_import(
     let root = library_root(&app)?;
     let mut results = Vec::new();
     for path in paths {
-        let outcome = match online::download(&path).await {
+        let outcome = match online::download_picked(&path).await {
             Ok(bytes) => library::store(&root, &bytes, library::Origin::Online),
             Err(e) => Err(e),
         };
@@ -940,7 +940,7 @@ pub async fn library_update_apply(
     let root = library_root(&app)?;
     let mut results = Vec::new();
     for path in paths {
-        let outcome = match online::download(&path).await {
+        let outcome = match online::download_picked(&path).await {
             Ok(bytes) => {
                 let (root, p, replace) =
                     (root.clone(), path.clone(), replace_edited.contains(&path));
