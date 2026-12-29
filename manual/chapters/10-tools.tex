@@ -12,6 +12,18 @@ going on (the simulator running, a scan in progress).
 Tools that talk to a device use the connection of step 1 on the Main page, and
 only read.
 
+\section{Devices}
+
+Reads several devices at once, each with its own connection, unit ID and map.
+Set a device up on the Main page, then add it with \ui{Add the Main page's
+device}: its connection, unit ID, map, byte order and the registers switched on
+are taken as they are. \uiaccent{Start} reads all of them; a device picked in
+the list shows its values below. Devices on the same serial port or the same
+host and port share one connection and are read in turn, so a silent one slows
+the others on it; different connections are read in parallel. These devices are
+only read, never written. A serial port open here cannot be opened by the Main
+page at the same time.
+
 \section{Identify}
 
 Asks the device for its vendor, product code and revision with \emph{Read

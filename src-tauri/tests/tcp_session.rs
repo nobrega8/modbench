@@ -650,3 +650,72 @@ fn local_interfaces_include_the_loopback() {
         assert!(list[first_loopback..].iter().all(|i| i.loopback));
     }
 }
+
+#[tokio::test]
+async fn the_devices_tool_reads_several_devices_at_once() {
+    use modbench_lib::devices::{DeviceReport, DeviceSpec, by_link, run_link};
+
+    let device = FakeDevice::default();
+    device.holding.lock().unwrap().insert(0, 42);
+    let addr = start_device(device).await;
+    // Nothing listens here.
+    let dead = TcpListener::bind("127.0.0.1:0")
+        .await
+        .unwrap()
+        .local_addr()
+        .unwrap();
+    let map = modbench_lib::mbmap::parse(include_bytes!("../src/demo.mbmap.json"))
+        .map
+        .unwrap();
+    let register = map
+        .registers
+        .iter()
+        .find(|r| r.area == Area::Holding)
+        .unwrap();
+    let mut register = register.clone();
+    register.address = 0;
+    let spec = |id: u32, addr: SocketAddr, unit: u8| {
+        let mut config = config(addr);
+        config.unit_id = unit;
+        let request = serde_json::from_value(serde_json::json!({
+            "registers": [], "byte_order": "ABCD", "byte_order_override": null,
+            "interval_ms": 50, "delay_ms": 0,
+            "limits": { "max_registers": 125, "max_bits": 2000, "max_gap": 0 }
+        }))
+        .map(|mut r: modbench_lib::poller::PollRequest| {
+            r.registers = vec![register.clone()];
+            r
+        })
+        .unwrap();
+        DeviceSpec {
+            id,
+            config,
+            request,
+        }
+    };
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<DeviceReport>();
+    let tasks: Vec<_> = by_link(vec![spec(1, addr, 1), spec(2, dead, 1), spec(3, addr, 2)])
+        .into_iter()
+        .map(|link| {
+            let tx = tx.clone();
+            tokio::spawn(run_link(link, move |r| {
+                let _ = tx.send(r);
+            }))
+        })
+        .collect();
+    let mut seen = HashMap::new();
+    tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        while seen.len() < 3 {
+            let r = rx.recv().await.unwrap();
+            seen.insert(r.id, r);
+        }
+    })
+    .await
+    .unwrap();
+    tasks.iter().for_each(|t| t.abort());
+    for id in [1, 3] {
+        assert!(seen[&id].error.is_none());
+        assert!(seen[&id].results[0].error.is_none());
+    }
+    assert!(seen[&2].error.is_some());
+}

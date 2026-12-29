@@ -28,9 +28,17 @@
   import { gateway } from "#lib/gateway.svelte.ts";
   import { busMonitor } from "#lib/bus-monitor.svelte.ts";
   import { SETUP_EXTENSION } from "#lib/sim-setup.ts";
+  import { SESSION_EXTENSION } from "#lib/session.ts";
+  import {
+    openSession,
+    openSessionFile,
+    saveSession,
+  } from "#lib/session-actions.svelte.ts";
+  import { devices } from "#lib/devices.svelte.ts";
   import {
     diagnosticWhere,
     type AddressProgress,
+    type DeviceReport,
     type LinkEvent,
     type NetHit,
     type NetProgress,
@@ -66,6 +74,7 @@
         netScanner.onProgress(e.payload),
       ),
       listen<string>("open-file", (e) => openFile(e.payload)),
+      listen<DeviceReport>("device-poll", (e) => devices.onReport(e.payload)),
       listen("library-changed", () => bench.refreshLibrary().catch(() => {})),
     ];
     return () => stops.forEach((p) => p.then((stop) => stop()));
@@ -100,6 +109,7 @@
     // After a page reload the backend may still be polling a device the UI no
     // longer knows about: start from a clean state.
     api.disconnect().catch(() => {});
+    api.devicesStop().catch(() => {});
     bench.refreshLibrary();
     api.startupFile().then((path) => {
       if (path) openFile(path);
@@ -119,9 +129,11 @@
   let commandOpen = $state(false);
   let scanOpen = $state(false);
 
-  /** A file given to Modbench (double-click): a simulator setup opens in
-   * the simulator, anything else as a map. */
+  /** A file given to Modbench (double-click): a session, a simulator setup
+   * (in the simulator), or else a map. */
   function openFile(path: string) {
+    if (path.toLowerCase().endsWith(`.${SESSION_EXTENSION}`))
+      return openSessionFile(path);
     if (!path.toLowerCase().endsWith(`.${SETUP_EXTENSION}`))
       return bench.openMap(path);
     bench.page = "tools";
@@ -152,6 +164,22 @@
       {/each}
     </nav>
     <div class="drag" data-tauri-drag-region></div>
+    <button
+      class="btn ghost icon"
+      title={t("session.open")}
+      aria-label={t("session.open")}
+      onclick={openSession}
+    >
+      <Icon name="folder" size={15} />
+    </button>
+    <button
+      class="btn ghost icon"
+      title={t("session.save")}
+      aria-label={t("session.save")}
+      onclick={saveSession}
+    >
+      <Icon name="save" size={15} />
+    </button>
     <button
       class="cmd"
       class:mac

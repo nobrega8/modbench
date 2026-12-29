@@ -4,6 +4,7 @@ pub mod ascii;
 pub mod check;
 pub mod codec;
 mod commands;
+pub mod devices;
 pub mod export;
 pub mod fingerprint;
 pub mod firmware;
@@ -23,6 +24,7 @@ pub mod parts;
 pub mod planner;
 pub mod polarity;
 pub mod poller;
+pub mod record;
 pub mod sequence;
 pub mod serve;
 pub mod simulator;
@@ -36,8 +38,8 @@ Modbus client and simulator, with device maps (.mbmap)
 Usage: modbench [FILE]
 
 Arguments:
-  [FILE]  A device map (.mbmap.json, .mbmap) or a simulator setup
-          (.mbsim) to open
+  [FILE]  A device map (.mbmap.json, .mbmap), a session (.mbsession) or a
+          simulator setup (.mbsim) to open
 
 Options:
   -h, --help     Print help
@@ -145,6 +147,8 @@ pub fn run() {
             commands::send_pdu,
             commands::send_raw,
             commands::startup_file,
+            commands::devices_start,
+            commands::devices_stop,
             commands::library_folder,
             commands::library_list,
             commands::library_import,

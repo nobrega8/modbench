@@ -14,6 +14,7 @@ modbench-cli read --udp 192.168.1.10 holding 0 10
 modbench-cli read --tcp 192.168.1.10 --source 192.168.1.5 holding 0 2
 modbench-cli read --tcp 192.168.1.10 --tls --ca ca.pem --cert me.pem --key me.key holding 0 1
 modbench-cli map --rtu COM3 --unit 18 device.mbmap.json --filter voltage
+modbench-cli log --tcp 192.168.1.10 device.mbmap.json --out meter.csv --every 10s --for 8h
 modbench-cli check --tcp 192.168.1.10 device.mbmap.json --report out.html
 modbench-cli scan --rtu COM3 --baud 9600 --from 1 --to 32
 modbench-cli scan-serial --rtu COM3 --first
@@ -39,6 +40,15 @@ modbench-cli export device.mbmap.json -f home-assistant --tcp 192.168.1.10
   \val{read} & Reads coils or registers, like a manual request. \\
   \val{map} & Reads every register of a map from a device, by name;
     \val{--filter} keeps the names that match. \\
+  \val{log} & Reads a map again and again into the CSV file of \val{--out},
+    one row every \val{--every} (1\,s unless given; \val{500ms}, \val{10s},
+    \val{5m}), until Ctrl+C, the time of \val{--for} or the rows of
+    \val{--count}. A lost link is opened again, and what could not be read
+    is written as \val{\#failed}. An existing file is not replaced:
+    \val{--append} adds to a recording of the same registers.
+    \val{--max-mb} and \val{--daily} move on to new files
+    (\file{meter-2.csv}, …), and \val{--semicolon} separates with
+    semicolons. The Trend player opens these files. \\
   \val{check} & Reads every register of a map once, as \val{map} does, and
     reports for each one whether it passed, failed or was not read, like the
     Check device button of the Device map tab (Section~\ref{sec:check}); it exits with 1

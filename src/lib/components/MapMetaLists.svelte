@@ -283,6 +283,6 @@
   }
 
   input[aria-invalid="true"] {
-    outline: 1px solid var(--danger, #c0392b);
+    outline: 1px solid var(--bad);
   }
 </style>

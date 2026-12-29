@@ -833,13 +833,13 @@
   }
 
   .bad {
-    color: var(--bad, #c0392b);
+    color: var(--bad);
   }
 
   .note {
     margin: 0;
     font-size: 13px;
-    color: var(--bad, #c0392b);
+    color: var(--bad);
   }
 
   .note.ok {
@@ -1012,7 +1012,7 @@
   }
 
   tr.bad .input {
-    border-color: var(--bad, #c0392b);
+    border-color: var(--bad);
   }
 
   .msgs td {
@@ -1022,7 +1022,7 @@
   .msg {
     margin: 0;
     font-size: 12px;
-    color: var(--bad, #c0392b);
+    color: var(--bad);
   }
 
   .msg.warn {
@@ -1035,7 +1035,7 @@
   }
 
   [aria-invalid="true"] {
-    border-color: var(--bad, #c0392b);
+    border-color: var(--bad);
   }
   .opt {
     margin-top: 12px;

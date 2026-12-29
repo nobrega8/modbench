@@ -8,6 +8,7 @@ use tokio::sync::Mutex;
 
 use crate::check;
 use crate::codec::{self, ByteOrder, DataType, Value};
+use crate::devices::{self, DeviceSpec};
 use crate::export;
 use crate::gateway;
 use crate::generators::{self, Generator};
@@ -42,6 +43,8 @@ fn now_ms() -> u64 {
 pub struct AppState {
     session: Arc<Mutex<Option<Session>>>,
     poller: std::sync::Mutex<Option<JoinHandle<()>>>,
+    /// One task per link of the Devices tool.
+    devices: std::sync::Mutex<Vec<JoinHandle<()>>>,
     /// Woken by Stop: a read that is waiting for the device gives up at once
     /// instead of running its whole cycle (every request can wait out its
     /// timeout) before the connection can be closed.
@@ -99,6 +102,15 @@ impl AppState {
         self.read_stop.notify_waiters();
     }
 
+    /// Stops the Devices tool and waits until its ports are free.
+    async fn stop_devices(&self) {
+        let tasks = std::mem::take(&mut *self.devices.lock().unwrap());
+        for task in tasks {
+            task.abort();
+            let _ = task.await;
+        }
+    }
+
     fn stop_poller(&self) {
         if let Some(handle) = self.poller.lock().unwrap().take() {
             handle.abort();
@@ -108,6 +120,7 @@ impl AppState {
     /// Stops polling and closes the connection, freeing its port. Called
     /// when the app exits.
     pub async fn shut_down(&self) {
+        self.stop_devices().await;
         self.stop_poller();
         if let Some(session) = self.session.lock().await.take() {
             session.disconnect().await;
@@ -974,9 +987,39 @@ pub async fn vendor_icon(app: AppHandle, website: String) -> Option<String> {
     online::vendor_icon(&dir, &website).await
 }
 
-/// A file Modbench opens when given one: a map, or a simulator setup.
+/// Reads several devices at once; each read is emitted as a `device-poll`
+/// event. Replaces the devices being read.
+#[tauri::command]
+pub async fn devices_start(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    devices: Vec<DeviceSpec>,
+) -> Result<(), ModbusError> {
+    state.stop_devices().await;
+    let tasks = devices::by_link(devices)
+        .into_iter()
+        .map(|link| {
+            let app = app.clone();
+            tauri::async_runtime::spawn(devices::run_link(link, move |report| {
+                let _ = app.emit("device-poll", report);
+            }))
+        })
+        .collect();
+    *state.devices.lock().unwrap() = tasks;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn devices_stop(state: State<'_, AppState>) -> Result<(), ModbusError> {
+    state.stop_devices().await;
+    Ok(())
+}
+
+/// A file Modbench opens when given one: a map, a session or a simulator
+/// setup.
 pub fn is_openable_file(name: &str) -> bool {
-    mbmap::is_map_file(name) || name.to_ascii_lowercase().ends_with(".mbsim")
+    let lower = name.to_ascii_lowercase();
+    mbmap::is_map_file(name) || lower.ends_with(".mbsim") || lower.ends_with(".mbsession")
 }
 
 /// A map or simulator setup passed on the command line (e.g. by

@@ -171,6 +171,10 @@ export const api = {
   vendorIcon: (website: string) =>
     invoke<string | null>("vendor_icon", { website }),
   startupFile: () => invoke<string | null>("startup_file"),
+  devicesStart: (
+    devices: { id: number; config: ConnectionConfig; request: PollRequest }[],
+  ) => invoke<void>("devices_start", { devices }),
+  devicesStop: () => invoke<void>("devices_stop"),
   /** `paths`: maps to check each device found against (none: not checked). */
   scanUnits: (from: number, to: number, timeoutMs: number, paths: string[]) =>
     invoke<ScanHit[]>("scan_units", { from, to, timeoutMs, paths }),

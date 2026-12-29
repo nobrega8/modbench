@@ -9,6 +9,8 @@
   import { bench, type ToolId } from "#lib/state.svelte.ts";
   import AddressScanTool from "./tools/AddressScanTool.svelte";
   import AlarmsTool from "./tools/AlarmsTool.svelte";
+  import DevicesTool from "./tools/DevicesTool.svelte";
+  import { devices } from "#lib/devices.svelte.ts";
   import DataDecoderTool from "./tools/DataDecoderTool.svelte";
   import DeviceIdTool from "./tools/DeviceIdTool.svelte";
   import FrameDecoderTool from "./tools/FrameDecoderTool.svelte";
@@ -33,6 +35,7 @@
     {
       title: "tools.device",
       tools: [
+        { id: "devices" },
         { id: "identify" },
         { id: "addresses" },
         { id: "network" },
@@ -59,6 +62,7 @@
 
   /** A dot next to tools that have something going on. */
   function busy(id: ToolId): boolean {
+    if (id === "devices") return devices.running;
     if (id === "simulator") return sim.running !== null;
     if (id === "gateway") return gateway.running !== null;
     if (id === "monitor") return busMonitor.listening;
@@ -96,7 +100,9 @@
 
   {#key tool}
     <div class="panel" in:viewIn>
-      {#if tool === "simulator"}
+      {#if tool === "devices"}
+        <DevicesTool />
+      {:else if tool === "simulator"}
         <SimulatorTool />
       {:else if tool === "gateway"}
         <GatewayTool />

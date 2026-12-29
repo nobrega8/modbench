@@ -1466,7 +1466,7 @@
   }
 
   .checked.bad {
-    outline: 1px solid var(--danger, #c0392b);
+    outline: 1px solid var(--bad);
   }
 
   .checked ul {

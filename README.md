@@ -75,6 +75,8 @@ Run the same command to update.
   - **Trend player**: play back a CSV recording with a scrub bar and up to 60× speed, and save the charts as an image.
 - **Bit view**: see the 16 bits of each register and switch a single bit of a holding register.
 - **Export to other software**: write a map as a Home Assistant Modbus configuration, ESPHome sensors, a Telegraf input, a Node-RED flow or a CSV tag list, with the device's address from the connection (right-click a map in the Library).
+- **Several devices at once**: the Devices tool reads devices on different connections, or different unit IDs on one, side by side, each with its own map.
+- **Sessions**: save the connection, the open maps, the chart and the device list to a `.mbsession` file, and open it again later or on another computer.
 - **Value templates**: copy the settings of one device to another of the same model.
 - **Reconnects by itself** when a link drops during a test.
 - Light and dark themes, adjustable text size, and small installers (about 2 MB on Windows).
@@ -101,6 +103,7 @@ Read the [user manual (PDF)](https://raw.githubusercontent.com/nobrega8/modbench
 modbench-cli read --tcp 192.168.1.10 holding 0x0405 1
 modbench-cli map --rtu COM3 --unit 18 device.mbmap.json --filter voltage
 modbench-cli scan --rtu COM3 --baud 9600 --from 1 --to 32
+modbench-cli log --tcp 192.168.1.10 device.mbmap.json --out meter.csv --every 10s --for 8h --daily
 modbench-cli id --tcp 192.168.1.10               # FC43 device identification
 modbench-cli read --udp 192.168.1.10 holding 0 10   # Modbus UDP
 modbench-cli read --tcp 192.168.1.10 --tls --ca ca.pem --cert me.pem --key me.key holding 0 1   # Modbus/TCP Security, port 802

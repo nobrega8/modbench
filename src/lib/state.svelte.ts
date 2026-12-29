@@ -6,13 +6,7 @@ import { ask } from "@tauri-apps/plugin-dialog";
 import { api, errorText } from "./api";
 import { FUNCTION_NAME, otherReadArea } from "./format";
 import type { Mark, MarksView } from "./highlights";
-import {
-  appliesTo,
-  identify,
-  rangeText,
-  versionText,
-  type Identity,
-} from "./identity";
+import { identify, rangeText, versionText, type Identity } from "./identity";
 import { settings } from "./settings.svelte";
 import {
   NO_BREAKDOWN,
@@ -27,6 +21,7 @@ import { isCustom, loadCustom, saveCustom } from "./custom-registers";
 import { recordHeader, recordRow } from "./csv";
 import { qualityNotes } from "./quality";
 import { computeResults, isComputed } from "./computed";
+import { pollRequestFor } from "./poll-request";
 import { snapMap, snapRead, type Snapshot } from "./snapshots";
 import {
   addRead,
@@ -101,6 +96,7 @@ export type ToolId =
   | "simulator"
   | "gateway"
   | "monitor"
+  | "devices"
   | "identify"
   | "addresses"
   | "network"
@@ -1127,53 +1123,29 @@ class Bench {
 
   private pollRequest(ignoreSkipped = false) {
     const open = this.map!;
-    const m = open.map.meta;
-    const all = $state.snapshot(open.map.registers);
     // Registers the device's firmware does not have are not read.
     const version = this.identity?.firmware.version ?? null;
     this.readFor = version ? versionText(version) : null;
-    const indexes = all
-      .map((_, i) => i)
-      .filter(
-        (i) =>
-          (ignoreSkipped || !this.skipped.has(i)) &&
-          !isComputed(all[i]) &&
-          (settings.ignoreFirmwareRange || appliesTo(all[i], version)),
-      );
-    const registers = indexes.map((i) => {
-      const area = this.readAs.get(i);
-      return area ? { ...all[i], area } : all[i];
-    });
-    // Scale factors of read registers are read too, even when switched off.
-    const names = new Set(registers.map((r) => r.name));
-    const scale_registers = [];
-    for (const r of registers) {
-      const sf = r.scale_factor;
-      if (!sf || names.has(sf)) continue;
-      const target = all.find((x) => x.name === sf);
-      if (target) {
-        scale_registers.push(target);
-        names.add(sf);
-      }
-    }
-    return {
-      indexes,
-      sentinels: $state.snapshot(m.sentinels),
-      registers,
-      scale_registers,
-      byte_order: m.byte_order ?? "ABCD",
-      byte_order_override: this.orderOverride,
-      // Like a manual loop: Delay is the pause between every two requests,
-      // and a cycle starts at most every loopMs.
-      interval_ms: Math.max(0, Math.round(this.loopMs) || 0),
-      delay_ms: this.delayMs,
-      reconnect: settings.autoReconnect,
-      limits: {
-        max_registers: Math.min(m.max_read_registers ?? 125, this.maxRegisters),
-        max_bits: m.max_read_bits ?? 2000,
-        max_gap: 0,
+    return pollRequestFor(
+      {
+        ...open.map,
+        meta: {
+          ...open.map.meta,
+          sentinels: $state.snapshot(open.map.meta.sentinels),
+        },
+        registers: $state.snapshot(open.map.registers),
       },
-    };
+      {
+        skipped: ignoreSkipped ? new Set() : this.skipped,
+        readAs: this.readAs,
+        order: this.orderOverride,
+        version: settings.ignoreFirmwareRange ? null : version,
+        intervalMs: this.loopMs,
+        delayMs: this.delayMs,
+        maxRegisters: this.maxRegisters,
+        reconnect: settings.autoReconnect,
+      },
+    );
   }
 
   private async runMap() {

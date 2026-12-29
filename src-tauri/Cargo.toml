@@ -43,6 +43,8 @@ tauri-plugin-clipboard-manager = "2"
 if-addrs = "0.15"
 # Random token of the GUI control channel (already in the tree through tauri)
 getrandom = "0.4"
+# Local time in the recordings of `modbench-cli log` (already in the tree)
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
 
 # https://tauri.app/concept/size/#cargo-configuration
 [profile.release]

@@ -6,13 +6,16 @@
 //! except a test sequence's write steps when `test` is given
 //! `--allow-writes`.
 
+use std::cell::RefCell;
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Duration;
 
 use clap::{Args, Parser, Subcommand};
 use serde::Serialize;
 use serde_json::{Value as Json, json};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+use tokio::sync::{Mutex, Notify};
 
 use modbench_lib::check::{self, format_raw, format_value};
 use modbench_lib::export;
@@ -22,6 +25,7 @@ use modbench_lib::modbus::{self, ConnectionConfig, Parity, RawData, Session, Tra
 use modbench_lib::monitor;
 use modbench_lib::planner::{Area, PlanLimits};
 use modbench_lib::poller::{self, PollRequest};
+use modbench_lib::record;
 
 #[derive(Parser)]
 #[command(
@@ -65,6 +69,42 @@ enum Command {
         /// Print JSON
         #[arg(long)]
         json: bool,
+    },
+    /// Read a map again and again into a CSV file, until stopped (Ctrl+C),
+    /// for a time or a number of rows. A lost link is opened again. The file
+    /// is the one the app's Record button writes
+    Log {
+        #[command(flatten)]
+        conn: Conn,
+        /// Path to the .mbmap file
+        map: String,
+        /// CSV file to write
+        #[arg(long, short)]
+        out: String,
+        /// Only registers whose name or group contains this text
+        #[arg(long)]
+        filter: Option<String>,
+        /// Time between rows, e.g. 500ms, 10s, 5m or 1h
+        #[arg(long, default_value = "1s", value_parser = parse_duration)]
+        every: Duration,
+        /// Stop after this long, e.g. 30m or 8h
+        #[arg(long = "for", value_parser = parse_duration)]
+        duration: Option<Duration>,
+        /// Stop after this many rows
+        #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]
+        count: Option<u64>,
+        /// Start a new file (name-2.csv, …) before one grows past this many MB
+        #[arg(long, value_parser = clap::value_parser!(u64).range(1..=4096))]
+        max_mb: Option<u64>,
+        /// Start a new file each day
+        #[arg(long)]
+        daily: bool,
+        /// Add to an existing recording of the same registers
+        #[arg(long)]
+        append: bool,
+        /// Separate the columns with ";" instead of ","
+        #[arg(long)]
+        semicolon: bool,
     },
     /// Check a device against its .mbmap: read every register once and
     /// report pass, fail or not read; exits with 1 when any check fails
@@ -597,13 +637,12 @@ struct MapRow {
     reference: Option<&'static str>,
 }
 
-/// Reads the registers of a map once. Returns the map, the connection it
-/// used and what each register gave (by position in the map).
-async fn poll_map(
+/// The map, the connection and the request that reads its registers.
+fn map_request(
     conn: &Conn,
     path: &str,
     filter: Option<&str>,
-) -> Result<(DeviceMap, ConnectionConfig, Vec<poller::PointResult>), String> {
+) -> Result<(DeviceMap, ConnectionConfig, PollRequest), String> {
     let map = load_map(path)?;
     let q = filter.map(str::to_lowercase);
     let wanted: Vec<usize> = (0..map.registers.len())
@@ -636,6 +675,17 @@ async fn poll_map(
         scale_registers: map.scale_registers(&wanted),
         reconnect: false,
     };
+    Ok((map, cfg, request))
+}
+
+/// Reads the registers of a map once. Returns the map, the connection it
+/// used and what each register gave (by position in the map).
+async fn poll_map(
+    conn: &Conn,
+    path: &str,
+    filter: Option<&str>,
+) -> Result<(DeviceMap, ConnectionConfig, Vec<poller::PointResult>), String> {
+    let (map, cfg, request) = map_request(conn, path, filter)?;
     let mut session = Session::connect(&cfg, None)
         .await
         .map_err(|e| format!("could not connect ({}): {e}", Conn::describe(&cfg)))?;
@@ -643,6 +693,136 @@ async fn poll_map(
     session.disconnect().await;
     results.sort_by_key(|r| r.index);
     Ok((map, cfg, results))
+}
+
+/// A time such as "500ms", "10s", "5m" or "1h"; a bare number is seconds.
+fn parse_duration(text: &str) -> Result<Duration, String> {
+    let t = text.trim();
+    let split = t
+        .find(|c: char| !c.is_ascii_digit() && c != '.')
+        .unwrap_or(t.len());
+    let (number, unit) = t.split_at(split);
+    let seconds = match unit {
+        "ms" => 0.001,
+        "" | "s" => 1.0,
+        "m" => 60.0,
+        "h" => 3600.0,
+        "d" => 86400.0,
+        _ => return Err(format!("not a time (500ms, 10s, 5m, 1h): {text}")),
+    };
+    number
+        .parse::<f64>()
+        .ok()
+        .and_then(|n| Duration::try_from_secs_f64(n * seconds).ok())
+        .filter(|d| !d.is_zero())
+        .ok_or_else(|| format!("not a time (500ms, 10s, 5m, 1h): {text}"))
+}
+
+struct LogOptions {
+    out: String,
+    every: Duration,
+    duration: Option<Duration>,
+    count: Option<u64>,
+    rotation: record::Rotation,
+    append: bool,
+    separator: char,
+}
+
+/// Records a map to CSV until the time or the row count is reached.
+async fn log_map(
+    conn: &Conn,
+    path: &str,
+    filter: Option<&str>,
+    options: LogOptions,
+) -> Result<(), String> {
+    let (map, cfg, mut request) = map_request(conn, path, filter)?;
+    // Write-only registers have nothing to record.
+    let indexes: Vec<usize> = request
+        .indexes
+        .iter()
+        .copied()
+        .filter(|&i| map.registers[i].access.readable())
+        .collect();
+    if indexes.is_empty() {
+        return Err("no registers to read".into());
+    }
+    request.registers = indexes.iter().map(|&i| map.registers[i].clone()).collect();
+    request.scale_registers = map.scale_registers(&indexes);
+    request.indexes = indexes.clone();
+    request.interval_ms = options.every.as_millis().try_into().unwrap_or(u64::MAX);
+    request.reconnect = true;
+
+    let registers: Vec<_> = indexes.iter().map(|&i| &map.registers[i]).collect();
+    let session = Session::connect(&cfg, None)
+        .await
+        .map_err(|e| format!("could not connect ({}): {e}", Conn::describe(&cfg)))?;
+    let recorder = record::Recorder::open(
+        Path::new(&options.out),
+        record::header(&registers, options.separator),
+        options.rotation,
+        options.append,
+        chrono::Local::now(),
+    )?;
+    eprintln!(
+        "Recording {} registers from {} to {} (Ctrl+C stops)",
+        registers.len(),
+        Conn::describe(&cfg),
+        recorder.path().display()
+    );
+    let recorder = RefCell::new(recorder);
+
+    let session = Arc::new(Mutex::new(Some(session)));
+    let done = Notify::new();
+    let outcome = RefCell::new((0u64, None::<String>));
+    let polling = poller::run(
+        session.clone(),
+        request,
+        |cycle| {
+            let mut state = outcome.borrow_mut();
+            if state.1.is_some() || options.count.is_some_and(|n| state.0 >= n) {
+                return;
+            }
+            let written = cycle.and_then(|c| {
+                let now = chrono::Local::now();
+                let row = record::row(now, &registers, &indexes, &c.results, options.separator);
+                recorder.borrow_mut().write(&row, now)
+            });
+            match written {
+                Ok(()) => state.0 += 1,
+                Err(e) => state.1 = Some(e),
+            }
+            if state.1.is_some() || options.count.is_some_and(|n| state.0 >= n) {
+                done.notify_one();
+            }
+        },
+        |event| match event {
+            poller::LinkEvent::Reconnecting {
+                attempt: 1, cause, ..
+            } => eprintln!(
+                "link lost{}; reconnecting",
+                cause.map(|c| format!(" ({c})")).unwrap_or_default()
+            ),
+            poller::LinkEvent::Restored => eprintln!("link restored"),
+            _ => {}
+        },
+    );
+    let time_up = async {
+        match options.duration {
+            Some(d) => tokio::time::sleep(d).await,
+            None => std::future::pending().await,
+        }
+    };
+    tokio::select! {
+        _ = polling => {}
+        _ = done.notified() => {}
+        _ = time_up => {}
+    }
+    if let Some(s) = session.lock().await.take() {
+        s.disconnect().await;
+    }
+    let (rows, error) = outcome.into_inner();
+    eprintln!("{rows} rows recorded");
+    error.map_or(Ok(()), Err)
 }
 
 async fn read_map(
@@ -1591,6 +1771,33 @@ async fn run(cli: Cli) -> Result<(), String> {
             } else {
                 print!("{}", map_text(&where_, &map, &rows));
             }
+        }
+        Command::Log {
+            conn,
+            map,
+            out,
+            filter,
+            every,
+            duration,
+            count,
+            max_mb,
+            daily,
+            append,
+            semicolon,
+        } => {
+            let options = LogOptions {
+                out,
+                every,
+                duration,
+                count,
+                rotation: record::Rotation {
+                    max_bytes: max_mb.map(|mb| mb * 1024 * 1024),
+                    daily,
+                },
+                append,
+                separator: if semicolon { ';' } else { ',' },
+            };
+            log_map(&conn, &map, filter.as_deref(), options).await?;
         }
         Command::Check {
             conn,

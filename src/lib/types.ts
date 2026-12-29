@@ -246,6 +246,15 @@ export interface PollRequest {
 
 export type ReferenceOutcome = "match" | "mismatch";
 
+/** One read of a device of the Devices tool. */
+export interface DeviceReport {
+  id: number;
+  duration_ms: number;
+  results: PointResult[];
+  /** The link could not be opened; `results` is then empty. */
+  error: string | null;
+}
+
 export interface PointResult {
   index: number;
   /** Result of the register's reference check, when it has one. */

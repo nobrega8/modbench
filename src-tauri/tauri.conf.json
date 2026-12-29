@@ -55,6 +55,13 @@
         "description": "Modbench simulator setup",
         "role": "Editor",
         "mimeType": "application/x-mbsim"
+      },
+      {
+        "ext": ["mbsession"],
+        "name": "Modbench Session",
+        "description": "Modbench session",
+        "role": "Editor",
+        "mimeType": "application/x-mbsession"
       }
     ]
   },

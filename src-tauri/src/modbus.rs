@@ -1038,6 +1038,18 @@ impl Session {
         }
     }
 
+    /// Talks to another unit on the same link, with its response timeout.
+    pub fn set_unit(&mut self, unit: u8, timeout_ms: u64) {
+        if unit != self.unit {
+            // Another device's silence says nothing about this one.
+            self.timeouts_in_row = 0;
+            self.unit = unit;
+            self.ctx.set_slave(Slave(unit));
+        }
+        self.last_failure = None;
+        self.timeout = Duration::from_millis(timeout_ms.max(1));
+    }
+
     pub fn set_logger(&mut self, logger: TrafficLogger) {
         self.logger = Some(logger);
     }

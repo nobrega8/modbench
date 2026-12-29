@@ -9,6 +9,16 @@ The Main page tests a device in three steps, from top to bottom:
   {The Main page with a manual request: step 1 set to Modbus TCP, step 2 reading
    10 holding registers, step 3 after a few cycles with the Read registers tab.}
 
+\section{Sessions}
+
+A session file (\file{.mbsession}) keeps the work of a bench: the connection,
+the request of step 2, the open maps, the registers switched off, byte order
+and chart of the map in use, and the list of the Devices tool. Save and open it
+with the two buttons next to the search box, from the command menu, or open it
+with a double-click. Maps are kept in the file too, for when a map file has
+moved. Opening a session stops the Devices tool and never sends anything to a
+device; it is refused while a test runs.
+
 \section{Step 1: Connection}
 
 \subsection{Interface}

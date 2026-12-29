@@ -5,6 +5,7 @@
   import { t, type Key } from "#lib/i18n.svelte.ts";
   import { slidePill } from "#lib/motion.ts";
   import { modelMatches } from "#lib/search.ts";
+  import { openSession, saveSession } from "#lib/session-actions.svelte.ts";
   import { bench, type Page, type ToolId } from "#lib/state.svelte.ts";
   import Icon, { type IconName } from "./Icon.svelte";
 
@@ -40,6 +41,7 @@
     "simulator",
     "gateway",
     "monitor",
+    "devices",
     "decoder",
     "frames",
     "player",
@@ -77,6 +79,21 @@
           bench.start();
         },
       });
+
+    actions.push(
+      {
+        id: "session:open",
+        label: t("session.open"),
+        icon: "folder",
+        run: openSession,
+      },
+      {
+        id: "session:save",
+        label: t("session.save"),
+        icon: "save",
+        run: saveSession,
+      },
+    );
 
     const pages: Item[] = PAGES.map((p) => ({
       id: `page:${p.id}`,
