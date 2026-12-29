@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 const LIBRARY_RAW: &str = "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/";
 /// The library's download API, which counts downloads per map and app name (no
 /// identifier is stored).
-const LIBRARY_API: &str = "https://mbmap-api.nobrega.me/v1/maps/";
+const LIBRARY_API: &str = "https://api.mbmap.com/v1/maps/";
 /// Shorter than the client's timeout: GitHub is still to be tried after it.
 const API_TIMEOUT: Duration = Duration::from_secs(8);
 const MAX_MAP_BYTES: usize = 4 * 1024 * 1024;
@@ -478,7 +478,7 @@ mod tests {
             api_url("maps/eastron/sdm630-di.mbmap.json")
                 .unwrap()
                 .as_str(),
-            "https://mbmap-api.nobrega.me/v1/maps/eastron/sdm630-di?app=modbench"
+            "https://api.mbmap.com/v1/maps/eastron/sdm630-di?app=modbench"
         );
         assert_eq!(api_url("maps/a/b.mbmap"), None);
         assert_eq!(api_url("maps/../b.mbmap.json"), None);
