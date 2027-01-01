@@ -209,6 +209,10 @@ pub struct Meta {
     /// How to read the identity with FC17 or FC43 (spec section 4.8).
     #[serde(default)]
     pub identify: Option<Identify>,
+    /// Reads with other function codes (spec section 4.11), as the JSON that
+    /// was read: checked and kept, not yet sent to the device.
+    #[serde(default)]
+    pub function_reads: Option<String>,
 }
 
 impl Meta {
@@ -1921,6 +1925,9 @@ pub fn to_string(map: &DeviceMap) -> String {
     }
     if let Some(identify) = &m.identify {
         top.push(("identify".into(), identify_json(identify)));
+    }
+    if let Some(reads) = &m.function_reads {
+        top.push(("function_reads".into(), reads.clone()));
     }
     for (k, v) in &m.extra {
         top.push((k.clone(), json_str(v)));

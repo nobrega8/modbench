@@ -6,3 +6,6 @@
 *.png binary
 *.ico binary
 *.icns binary
+
+# Version 1 fixtures, byte for byte (CRLF, BOM and invalid UTF-8 are tested)
+src-tauri/tests/fixtures/v1/tests/**/*.mbmap -text

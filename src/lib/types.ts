@@ -119,6 +119,8 @@ export interface Meta {
   sources?: Source[];
   /** How to read the device identity with FC17 or FC43 (spec 4.8). */
   identify?: Identify | null;
+  /** `function_reads` as JSON text: kept when saving, not read yet. */
+  function_reads?: string | null;
 }
 
 /** A document a map was built or checked from. */
