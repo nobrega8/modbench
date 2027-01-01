@@ -51,6 +51,9 @@ struct Index {
     maps: Vec<OnlineEntry>,
 }
 
+// ring's provider is deprecated for lacking post-quantum key exchange (see
+// `tls::provider`).
+#[allow(deprecated)]
 fn client() -> Result<Client, String> {
     // The process-wide TLS crypto provider; a no-op once one is installed.
     let _ = rustls::crypto::ring::default_provider().install_default();

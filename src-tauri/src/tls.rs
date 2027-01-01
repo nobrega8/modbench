@@ -38,6 +38,9 @@ pub struct TlsConfig {
     pub key: Option<String>,
 }
 
+// rustls deprecates ring's provider for lacking post-quantum key exchange.
+// aws-lc-rs, which has it, needs a C toolchain the armhf cross build lacks.
+#[allow(deprecated)]
 fn provider() -> Arc<CryptoProvider> {
     Arc::new(ring::default_provider())
 }
