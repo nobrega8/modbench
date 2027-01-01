@@ -40,7 +40,7 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
 rustls-pki-types = { version = "1", features = ["std"] }
 tauri-plugin-clipboard-manager = "2"
 # Lists the network interfaces to send from
-if-addrs = "0.15"
+if-addrs = "0.16"
 # Random token of the GUI control channel (already in the tree through tauri)
 getrandom = "0.4"
 # Local time in the recordings of `modbench-cli log` (already in the tree)
