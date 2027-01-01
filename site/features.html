@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Features · Modbench</title>
+    <meta
+      name="description"
+      content="Device maps, charts, safe writes, a Modbus simulator, scanners, decoders and a command line with MCP."
+    />
+    <link
+      rel="canonical"
+      href="https://nobrega8.github.io/modbench/features.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Features · Modbench" />
+    <meta
+      property="og:description"
+      content="Device maps, charts, safe writes, a Modbus simulator, scanners, decoders and a command line with MCP."
+    />
+    <meta
+      property="og:url"
+      content="https://nobrega8.github.io/modbench/features.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nobrega8.github.io/modbench/img/device-map.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#eeeef0"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="icon" type="image/png" href="img/app-icon.png" />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/theme-init.js"></script>
+  </head>
+  <body>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="app">
+      <a class="skip" href="#content">Skip to content</a>
+      <header class="titlebar">
+        <a class="brand" href="./"
+          ><img
+            src="img/app-icon.png"
+            alt=""
+            width="28"
+            height="28"
+          />Modbench</a
+        >
+        <nav class="tabs" aria-label="Pages">
+          <a class="tab" href="./"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#home" /></svg
+              ><span>Home</span></span
+            ></a
+          >
+          <a class="tab" href="features.html" aria-current="page"
+            ><i class="tab-ind" aria-hidden="true"></i
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#grid" /></svg
+              ><span>Features</span></span
+            ></a
+          >
+          <a class="tab" href="download.html"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#download" /></svg
+              ><span>Download</span></span
+            ></a
+          >
+          <a
+            class="tab"
+            href="https://raw.githubusercontent.com/nobrega8/modbench/main/manual/modbench-manual.pdf"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#book" /></svg
+              ><span>Manual</span></span
+            ></a
+          >
+        </nav>
+        <div class="titlebar-right">
+          <a
+            class="icon-btn"
+            href="https://github.com/nobrega8/modbench"
+            aria-label="Modbench on GitHub"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#github" /></svg
+          ></a>
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Switch theme"
+          >
+            <svg class="ic" aria-hidden="true">
+              <use href="icons.svg#theme" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main class="main" id="content">
+        <section class="panel page-head lit" data-reveal="fade">
+          <div>
+            <h1 data-decode aria-label="Features">
+              <span aria-hidden="true">Features</span>
+            </h1>
+            <p class="intro-text">
+              Everything for a Modbus device on one bench: read it, chart it,
+              write to it, or simulate it.
+            </p>
+          </div>
+          <nav class="seg" aria-label="Sections">
+            <a href="#maps">Maps</a><a href="#charts">Charts</a
+            ><a href="#write">Writes</a><a href="#simulator">Simulator</a
+            ><a href="#tools">Tools</a><a href="#cli">Command line</a>
+          </nav>
+        </section>
+
+        <div class="pair" id="maps" data-section>
+          <div class="panel about lit" data-reveal>
+            <h2>Device maps</h2>
+            <p class="summary">
+              Open a <code>.mbmap.json</code> and read every register by name.
+            </p>
+            <p class="body">
+              With types, byte and word order, scaling, units, bit fields and
+              state labels. Browse and download over 1,700 shared maps from
+              <a href="https://github.com/nobrega8/mbmap-library"
+                >mbmap-library</a
+              >.
+            </p>
+          </div>
+          <div class="panel preview lit" data-reveal="fade">
+            <div class="shot" style="view-transition-name: shot-map">
+              <img
+                class="dark"
+                src="img/device-map-dark.png"
+                width="1600"
+                height="1000"
+                alt="Modbench reading an energy meter through its device map"
+                loading="lazy"
+                decoding="async"
+              /><img
+                class="light"
+                src="img/device-map.png"
+                width="1600"
+                height="1000"
+                alt="Modbench reading an energy meter through its device map"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="panel lit" data-reveal>
+            <ul class="points">
+              <li>
+                <span
+                  >The FC column shows the function code each register is read
+                  with, and a right-click reads one with the other function
+                  (FC03 or FC04).</span
+                >
+              </li>
+              <li>
+                <span
+                  >Reference values catch a wrong address or byte order, and a
+                  map can declare which models and firmware versions it
+                  fits.</span
+                >
+              </li>
+              <li>
+                <span
+                  >The map builder writes a map from a manual, with the
+                  validator's messages on each row while you type.</span
+                >
+              </li>
+              <li>
+                <span
+                  >A map exports to Home Assistant, ESPHome, Telegraf, Node-RED
+                  or a CSV tag list.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <figure class="panel preview lit" data-reveal="fade">
+            <div class="shot">
+              <img
+                src="img/library.png"
+                width="1360"
+                height="860"
+                alt="The device library with vendor icons"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              Your device library, from files or the online library.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="panel band lit" id="charts" data-section data-reveal>
+          <div class="band-head">
+            <h2>Charts, frames and log</h2>
+            <p class="body">
+              Plot values over time, see the exact bytes of each request and
+              answer, and record every cycle to CSV. Charts zoom, pan and save
+              as PNG or SVG.
+            </p>
+          </div>
+          <div class="shot">
+            <img
+              src="img/chart.png"
+              width="1360"
+              height="860"
+              alt="Voltages and currents of a meter, one chart per unit"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+
+        <section class="panel band lit" id="write" data-section data-reveal>
+          <div class="band-head">
+            <h2>Write safely</h2>
+            <p class="body">
+              Typed controls for writable registers, limits from the map,
+              optional confirmation, and a read-only mode for a plant in
+              operation.
+            </p>
+          </div>
+          <div class="shot">
+            <img
+              src="img/write-values.png"
+              width="2611"
+              height="927"
+              alt="The writable registers of a meter, each with its own typed control"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+
+        <div class="pair" id="simulator" data-section>
+          <div class="panel about lit" data-reveal>
+            <h2>Simulator</h2>
+            <p class="summary">Try maps and programs without hardware.</p>
+            <p class="body">
+              Modbus devices inside Modbench, shaped after a map, on TCP, UDP or
+              a serial port.
+            </p>
+            <ul class="points">
+              <li>
+                <span
+                  >Generators make values move on their own: increment, sine,
+                  random or a copy of another address.</span
+                >
+              </li>
+              <li>
+                <span
+                  >Several devices answer their own unit IDs at one address,
+                  like devices behind a gateway.</span
+                >
+              </li>
+              <li>
+                <span
+                  >A setup saves to a <code>.mbsim</code> file and opens again
+                  with a double-click.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="panel preview lit" data-reveal="fade">
+            <div class="shot">
+              <img
+                src="img/simulator.png"
+                width="2800"
+                height="2106"
+                alt="The simulator with generators moving the values of a meter"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <section class="panel lit" id="tools" data-section data-reveal>
+          <h2>Tools</h2>
+          <ul class="tools">
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#search" /></svg
+              ><b>Find devices</b
+              ><span
+                >Scan for unit IDs, or for the baud rate, parity and stop bits
+                of a serial device.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#list-search" /></svg
+              ><b>Find addresses</b
+              ><span
+                >Discover which registers answer on a device without a
+                manual.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#id" /></svg
+              ><b>Identify</b
+              ><span>Read the vendor, product code and revision (FC43).</span>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#gateway" /></svg
+              ><b>Gateway</b
+              ><span
+                >Pass requests from clients on one link to a device on another,
+                with every request listed.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#eye" /></svg
+              ><b>Bus monitor</b
+              ><span
+                >Listen to an RS-485 line without sending a byte, and see each
+                request decoded.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#devices" /></svg
+              ><b>Devices</b
+              ><span
+                >Read several devices side by side, each with its own map.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#binary" /></svg
+              ><b>Data decoder</b
+              ><span>Hex as every type, in all four byte orders.</span>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#frame" /></svg
+              ><b>Frame decoder</b
+              ><span>Frames field by field, with CRC and LRC checks.</span>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#stats" /></svg
+              ><b>Statistics</b
+              ><span
+                >Failures by cause, response times per function code and a
+                suggested timeout.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#bell" /></svg
+              ><b>Alarms</b
+              ><span>Low and high limits on map registers, shown in red.</span>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#check" /></svg
+              ><b>Test sequence</b
+              ><span
+                >Commissioning steps on the map's registers, with an HTML
+                report.</span
+              >
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true">
+                <use href="icons.svg#play" /></svg
+              ><b>Trend player</b
+              ><span>Play back a CSV recording at up to 60× speed.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="pair">
+          <div class="panel lit" data-reveal>
+            <h3 class="label">Links</h3>
+            <ul class="chips">
+              <li>Serial RTU</li>
+              <li>Serial ASCII</li>
+              <li>Modbus TCP</li>
+              <li>Modbus UDP</li>
+              <li>RTU over TCP</li>
+              <li>RTU over UDP</li>
+              <li>Modbus/TCP Security (TLS, 802)</li>
+            </ul>
+          </div>
+          <div class="panel lit" data-reveal>
+            <h3 class="label">Address notations</h3>
+            <ul class="chips">
+              <li>0-based</li>
+              <li>1-based</li>
+              <li>Hex</li>
+              <li>Modicon 400101</li>
+              <li>IEC 61131-3 %MW100</li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="panel band lit" id="cli" data-section data-reveal>
+          <div class="band-head">
+            <h2>Command line and MCP</h2>
+            <p class="body">
+              <code>modbench-cli</code> reads devices without the UI and never
+              writes, except the write steps of a test sequence run with
+              <code>--allow-writes</code>. <code>modbench-cli mcp</code> serves
+              the same operations over
+              <a href="https://modelcontextprotocol.io">MCP</a>, so AI
+              assistants can read devices.
+            </p>
+          </div>
+          <div class="code">
+            <pre
+              tabindex="0"
+            ><code>modbench-cli read --tcp 192.168.1.10 holding 0x0405 1
+modbench-cli map --rtu COM3 --unit 18 device.mbmap.json --filter voltage
+modbench-cli scan --rtu COM3 --baud 9600 --from 1 --to 32
+modbench-cli simulate device.mbmap.json --strict
+modbench-cli monitor --rtu COM3 --baud 19200 --parity E   <span class="c"># listen, never send</span></code></pre>
+          </div>
+        </section>
+
+        <nav class="next" aria-label="Continue" data-reveal>
+          <a class="panel next-link lit" href="download.html"
+            ><span class="next-label">Next</span
+            ><span class="next-name">Download</span
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#arrow-right" /></svg
+          ></a>
+        </nav>
+      </main>
+      <footer class="statusbar">
+        <span>© {{year}} Afonso Nóbrega</span>
+        <a href="https://github.com/nobrega8/modbench/blob/main/LICENSE"
+          >GPL-3.0</a
+        >
+        <span class="sp"></span>
+        <a href="https://github.com/nobrega8/modbench/releases"
+          >Release notes</a
+        >
+        <a href="https://github.com/nobrega8/mbmap-library">Device maps</a>
+        <a href="https://nobrega.me/project/modbench">nobrega.me</a>
+      </footer>
+    </div>
+    <script src="js/bg.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/shots.js"></script>
+  </body>
+</html>

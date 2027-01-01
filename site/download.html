@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download · Modbench</title>
+    <meta
+      name="description"
+      content="Installers for Windows, macOS and Linux, an APT repository and an Arch package. Free and open source."
+    />
+    <link
+      rel="canonical"
+      href="https://nobrega8.github.io/modbench/download.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Download · Modbench" />
+    <meta
+      property="og:description"
+      content="Installers for Windows, macOS and Linux, an APT repository and an Arch package. Free and open source."
+    />
+    <meta
+      property="og:url"
+      content="https://nobrega8.github.io/modbench/download.html"
+    />
+    <meta
+      property="og:image"
+      content="https://nobrega8.github.io/modbench/img/device-map.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#eeeef0"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="icon" type="image/png" href="img/app-icon.png" />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/theme-init.js"></script>
+  </head>
+  <body>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="app">
+      <a class="skip" href="#content">Skip to content</a>
+      <header class="titlebar">
+        <a class="brand" href="./"
+          ><img
+            src="img/app-icon.png"
+            alt=""
+            width="28"
+            height="28"
+          />Modbench</a
+        >
+        <nav class="tabs" aria-label="Pages">
+          <a class="tab" href="./"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#home" /></svg
+              ><span>Home</span></span
+            ></a
+          >
+          <a class="tab" href="features.html"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#grid" /></svg
+              ><span>Features</span></span
+            ></a
+          >
+          <a class="tab" href="download.html" aria-current="page"
+            ><i class="tab-ind" aria-hidden="true"></i
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#download" /></svg
+              ><span>Download</span></span
+            ></a
+          >
+          <a
+            class="tab"
+            href="https://raw.githubusercontent.com/nobrega8/modbench/main/manual/modbench-manual.pdf"
+            ><span class="tab-label"
+              ><svg class="ic" aria-hidden="true">
+                <use href="icons.svg#book" /></svg
+              ><span>Manual</span></span
+            ></a
+          >
+        </nav>
+        <div class="titlebar-right">
+          <a
+            class="icon-btn"
+            href="https://github.com/nobrega8/modbench"
+            aria-label="Modbench on GitHub"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#github" /></svg
+          ></a>
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Switch theme"
+          >
+            <svg class="ic" aria-hidden="true">
+              <use href="icons.svg#theme" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main class="main" id="content">
+        <section class="panel page-head lit" data-reveal="fade">
+          <div>
+            <h1 data-decode aria-label="Download">
+              <span aria-hidden="true">Download</span>
+            </h1>
+            <p class="intro-text">
+              Version {{version}}. Small installers, about 2 MB on Windows, and
+              updates built in.
+              <a href="https://github.com/nobrega8/modbench/releases"
+                >Release notes</a
+              >
+            </p>
+          </div>
+        </section>
+
+        <div class="tiles">
+          <a
+            class="panel tile lit"
+            data-os="windows"
+            data-reveal
+            href="https://github.com/nobrega8/modbench/releases/latest"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#windows" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Windows<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>Windows 10 and 11.</p>
+              <small>x64-setup.exe · .msi</small>
+            </div></a
+          >
+          <a
+            class="panel tile lit"
+            data-os="mac"
+            data-reveal
+            href="https://github.com/nobrega8/modbench/releases/latest"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#apple" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >macOS<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>
+                macOS 10.15 and later, Apple silicon and Intel. The first time,
+                right-click the app and choose Open.
+              </p>
+              <small>universal.dmg</small>
+            </div></a
+          >
+          <a
+            class="panel tile lit"
+            data-os="linux"
+            data-reveal
+            href="https://github.com/nobrega8/modbench/releases/latest"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#linux" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Linux<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>
+                PCs and 64-bit ARM boards, such as the Raspberry Pi. A .deb for
+                32-bit Raspberry Pi OS.
+              </p>
+              <small>.AppImage · .deb · .pkg.tar.zst</small>
+            </div></a
+          >
+        </div>
+
+        <section class="panel band lit" data-reveal>
+          <div class="band-head">
+            <h2>Install with APT</h2>
+            <p class="body">
+              Debian 12 and 13, Ubuntu 22.04 and later, Raspberry Pi OS Bookworm
+              or later; <code>amd64</code>, <code>arm64</code> and
+              <code>armhf</code>. Updates then come with
+              <code>apt upgrade</code>.
+            </p>
+          </div>
+          <div class="code">
+            <div class="code-bar">
+              <span>Debian, Ubuntu, Raspberry Pi OS</span
+              ><button type="button" class="copy">
+                <svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#copy" /></svg
+                ><span>Copy</span>
+              </button>
+            </div>
+            <pre
+              tabindex="0"
+            ><code>curl -fsSL https://nobrega8.github.io/modbench/key.asc | sudo gpg --dearmor -o /usr/share/keyrings/modbench.gpg
+echo "deb [signed-by=/usr/share/keyrings/modbench.gpg] https://nobrega8.github.io/modbench stable main" | sudo tee /etc/apt/sources.list.d/modbench.list
+sudo apt update &amp;&amp; sudo apt install modbench</code></pre>
+          </div>
+        </section>
+
+        <div class="pair">
+          <div class="panel about lit" data-reveal>
+            <h2>Arch Linux</h2>
+            <p class="body">
+              For x86_64. No repository needed, and the same command updates.
+            </p>
+            <div class="code">
+              <div class="code-bar">
+                <span>Arch</span
+                ><button type="button" class="copy">
+                  <svg class="ic" aria-hidden="true">
+                    <use href="icons.svg#copy" /></svg
+                  ><span>Copy</span>
+                </button>
+              </div>
+              <pre
+                tabindex="0"
+              ><code>sudo pacman -U https://github.com/nobrega8/modbench/releases/latest/download/modbench-x86_64.pkg.tar.zst</code></pre>
+            </div>
+          </div>
+          <div class="panel about lit" data-reveal>
+            <h2>Serial ports on Linux</h2>
+            <p class="body">
+              Add yourself to the <code>dialout</code> group, then log in again.
+            </p>
+            <div class="code">
+              <div class="code-bar">
+                <span>Once</span
+                ><button type="button" class="copy">
+                  <svg class="ic" aria-hidden="true">
+                    <use href="icons.svg#copy" /></svg
+                  ><span>Copy</span>
+                </button>
+              </div>
+              <pre
+                tabindex="0"
+              ><code>sudo usermod -aG dialout $USER</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tiles four">
+          <a
+            class="panel tile lit"
+            data-reveal
+            href="https://github.com/nobrega8/modbench/issues/new/choose"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#bug" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Report a bug<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>Something broken or missing.</p>
+            </div></a
+          >
+          <a
+            class="panel tile lit"
+            data-reveal
+            href="https://github.com/nobrega8/mbmap-library/blob/main/CONTRIBUTING.md"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#map-plus" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Add a map<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>Add or fix a device map.</p>
+            </div></a
+          >
+          <a
+            class="panel tile lit"
+            data-reveal
+            href="https://github.com/nobrega8/modbench"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#star" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Star<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>It helps others find Modbench.</p>
+            </div></a
+          >
+          <a
+            class="panel tile lit"
+            data-reveal
+            href="https://buymeacoffee.com/nobrega8"
+            ><svg class="ic" aria-hidden="true">
+              <use href="icons.svg#coffee" />
+            </svg>
+            <div>
+              <span class="tile-title"
+                >Support<svg class="ic" aria-hidden="true">
+                  <use href="icons.svg#arrow-up-right" /></svg
+              ></span>
+              <p>Buy Me a Coffee.</p>
+            </div></a
+          >
+        </div>
+      </main>
+      <footer class="statusbar">
+        <span>© {{year}} Afonso Nóbrega</span>
+        <a href="https://github.com/nobrega8/modbench/blob/main/LICENSE"
+          >GPL-3.0</a
+        >
+        <span class="sp"></span>
+        <a href="https://github.com/nobrega8/modbench/releases"
+          >Release notes</a
+        >
+        <a href="https://github.com/nobrega8/mbmap-library">Device maps</a>
+        <a href="https://nobrega.me/project/modbench">nobrega.me</a>
+      </footer>
+    </div>
+    <script src="js/bg.js"></script>
+    <script src="js/ui.js"></script>
+  </body>
+</html>
