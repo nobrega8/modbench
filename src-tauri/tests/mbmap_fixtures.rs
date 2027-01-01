@@ -1,7 +1,7 @@
 //! Checks the `.mbmap` parser against the shared fixtures in mbmap-library,
-//! the same ones its Python validator uses: `tests/` for format version 2
-//! and `legacy/v1/tests/` for the deprecated version 1, which Modbench still
-//! opens.
+//! the same ones its Python validator uses (`tests/`, format version 2), and
+//! against `tests/fixtures/v1/` for the deprecated version 1, which Modbench
+//! still opens.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -39,6 +39,12 @@ fn read_expected(entry: &Value, key: &str) -> Expected {
             (at, pair[1].as_str().unwrap().to_string())
         })
         .collect()
+}
+
+/// The version 1 fixtures. They were the library's `legacy/v1`, which it moved
+/// off its main branch.
+fn v1_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v1")
 }
 
 /// Checks every fixture listed in `dir/expected.json`; returns how many.
@@ -103,7 +109,7 @@ fn parser_matches_shared_fixtures() {
 
 #[test]
 fn parser_matches_version_1_fixtures() {
-    let count = check_suite(&library_dir().join("legacy/v1/tests"), 1);
+    let count = check_suite(&v1_dir().join("tests"), 1);
     assert!(count >= 30, "fixtures look incomplete ({count})");
 }
 
@@ -167,6 +173,6 @@ fn library_example_matches_its_version_1_source() {
     let read = |p: PathBuf| mbmap::parse(&std::fs::read(p).unwrap()).map.unwrap();
     assert_eq!(
         read(lib.join("examples/example-corp/em-100.mbmap.json")),
-        read(lib.join("legacy/v1/examples/example-corp/em-100.mbmap"))
+        read(v1_dir().join("examples/example-corp/em-100.mbmap"))
     );
 }

@@ -478,6 +478,7 @@ pub(crate) fn read(text: &str, ck: &mut Checker) -> Option<(Meta, Vec<RawRow>)> 
     let mut file_order: (Option<bool>, Option<bool>) = (None, None);
     let mut registers: Option<&Vec<J>> = None;
     let mut identify: Option<(String, &J)> = None;
+    let mut function_reads: Option<(String, &J)> = None;
 
     for (key, value) in &entries {
         let at = child("", key);
@@ -615,6 +616,7 @@ pub(crate) fn read(text: &str, ck: &mut Checker) -> Option<(Meta, Vec<RawRow>)> 
             }
             ("registers", J::Arr(items)) => registers = Some(items),
             ("identify", other) => identify = Some((at, other)),
+            ("function_reads", other) => function_reads = Some((at, other)),
             ("models", J::Arr(items)) => {
                 if items.is_empty() {
                     ck.error(
@@ -690,6 +692,9 @@ pub(crate) fn read(text: &str, ck: &mut Checker) -> Option<(Meta, Vec<RawRow>)> 
     if let Some((at, value)) = identify {
         meta.identify = read_identify(ck, &at, value, &meta);
     }
+    if let Some((at, value)) = function_reads {
+        meta.function_reads = read_function_reads(ck, &at, value, &meta);
+    }
     if meta.firmware_range().is_inverted() {
         ck.error(
             Loc::pointer("/firmware_min"),
@@ -730,6 +735,119 @@ pub(crate) fn read(text: &str, ck: &mut Checker) -> Option<(Meta, Vec<RawRow>)> 
         })
         .collect();
     Some((meta, rows))
+}
+
+/// The `function_reads` list (spec section 4.11). Modbench does not send these
+/// requests yet: it checks the list and keeps it as written. Every problem is
+/// reported as `bad-function-read`, at the key that breaks the rule.
+fn read_function_reads(ck: &mut Checker, at: &str, value: &J, meta: &Meta) -> Option<String> {
+    let J::Arr(reads) = value else {
+        wrong_type(ck, at, "an array", value);
+        return None;
+    };
+    let errors_before = ck.out.len();
+    let bad = |ck: &mut Checker, pointer: String, message: &str| {
+        ck.error(Loc::pointer(pointer), "bad-function-read", message.into());
+    };
+    fn get<'a>(entries: &'a [(String, J)], key: &str) -> Option<&'a J> {
+        entries.iter().find(|(k, _)| k == key).map(|(_, v)| v)
+    }
+    // The name and description that a read and a field share.
+    let texts = |ck: &mut Checker, at: &str, entries: &[(String, J)]| {
+        if !matches!(get(entries, "name"), Some(J::Str(s)) if !s.trim().is_empty()) {
+            bad(ck, child(at, "name"), "a non-empty name is required");
+        }
+        if !matches!(get(entries, "description"), None | Some(J::Str(_))) {
+            bad(ck, child(at, "description"), "description must be a string");
+        }
+    };
+    let whole = |v: &J, min: u64, max: u64| match v {
+        J::Num(n) => n.as_u64().filter(|n| (min..=max).contains(n)),
+        _ => None,
+    };
+    if reads.is_empty() {
+        bad(
+            ck,
+            at.into(),
+            "function_reads cannot be empty; leave it out",
+        );
+    }
+    let mut status_seen = false;
+    for (i, read) in reads.iter().enumerate() {
+        let here = child(at, &i.to_string());
+        let J::Obj(entries) = read else {
+            bad(ck, here, "a read must be an object");
+            continue;
+        };
+        texts(ck, &here, entries);
+        // The list of functions is closed: only FC07, which takes no data.
+        match get(entries, "function").and_then(|v| whole(v, 7, 7)) {
+            None => bad(
+                ck,
+                child(&here, "function"),
+                "function must be 7 (Read Exception Status)",
+            ),
+            Some(_) if status_seen => {
+                bad(ck, child(&here, "function"), "function 7 is listed twice")
+            }
+            Some(_) => status_seen = true,
+        }
+        if get(entries, "request").is_some() {
+            bad(ck, child(&here, "request"), "a read takes no request data");
+        }
+        let fields_at = child(&here, "fields");
+        let fields = match get(entries, "fields") {
+            Some(J::Arr(fields)) if !fields.is_empty() => fields,
+            _ => {
+                bad(ck, fields_at, "fields must be a non-empty array");
+                continue;
+            }
+        };
+        for (j, field) in fields.iter().enumerate() {
+            let there = child(&fields_at, &j.to_string());
+            let J::Obj(keys) = field else {
+                bad(ck, there, "a field must be an object");
+                continue;
+            };
+            texts(ck, &there, keys);
+            let bit = get(keys, "bit");
+            let low = bit.and_then(|v| whole(v, 0, 7));
+            if bit.is_some() && low.is_none() {
+                bad(
+                    ck,
+                    child(&there, "bit"),
+                    "bit must be a whole number from 0 to 7",
+                );
+            }
+            if let Some(width) = get(keys, "bits") {
+                if bit.is_none() {
+                    bad(ck, child(&there, "bits"), "bits needs a bit");
+                } else if whole(width, 1, 8).is_none_or(|w| low.is_some_and(|b| b + w > 8)) {
+                    bad(
+                        ck,
+                        child(&there, "bits"),
+                        "bit + bits must stay within the 8 bits of the byte",
+                    );
+                }
+            }
+            let enum_at = child(&there, "enum");
+            match get(keys, "enum") {
+                None => {}
+                Some(J::Str(name)) => {
+                    if !meta.enums.iter().any(|(n, _)| n == name) {
+                        bad(ck, enum_at, "no enum table of that name");
+                    }
+                }
+                Some(table @ J::Obj(_)) => {
+                    if enum_table(&mut Checker::default(), &enum_at, table).is_none() {
+                        bad(ck, enum_at, "enum is not a valid table");
+                    }
+                }
+                Some(_) => bad(ck, enum_at, "enum must be a table name or an object"),
+            }
+        }
+    }
+    (ck.out.len() == errors_before).then(|| value.to_json())
 }
 
 /// The `identify` block (spec section 4.8). Every problem is reported

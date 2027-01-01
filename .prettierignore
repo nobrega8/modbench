@@ -8,3 +8,4 @@ package-lock.json
 *.mbmap
 vendor/
 *.wxs
+src-tauri/tests/fixtures/
